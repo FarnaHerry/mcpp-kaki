@@ -103,8 +103,17 @@ Dictionary ItemDatabase::get_item_info(const StringName &p_id) const {
 	d["buff_id"] = it->buff_id;
 	d["learn_skill"] = it->learn_skill;
 	d["learn_artifact"] = it->learn_artifact;
+	d["currency_tier"] = it->currency_tier;
+	d["breakthrough_bonus"] = it->breakthrough_bonus;
 	d["plantable"] = it->plantable;
 	d["grow_seconds"] = it->grow_seconds;
+	d["equip_slot"] = (int)it->equip_slot;
+	d["attack_bonus"] = it->attack_bonus;
+	d["defense_bonus"] = it->defense_bonus;
+	d["speed_bonus"] = it->speed_bonus;
+	Array elem_resist;
+	for (int i = 0; i < 8; i++) elem_resist.push_back(it->elem_resist[i]);
+	d["elem_resist"] = elem_resist;
 	return d;
 }
 
@@ -128,11 +137,13 @@ void ItemDatabase::_register_items() {
 		Item pill;
 		pill.id = "healing_pill";
 		pill.name = LOC("回春丹");
-		pill.description = LOC("恢复 30 点生命值。基础疗伤丹药。");
+		pill.description = LOC("以止血草炼就的入门丹药，恢复 30 点生命。");
 		pill.type = Item::CONSUMABLE;
 		pill.max_stack = 20;
 		pill.grade = 1;
 		pill.heal_amount = 30.0f;
+		pill.buy_price = 30;
+		pill.sell_price = 15;
 		_items[pill.id] = pill;
 	}
 
@@ -141,11 +152,13 @@ void ItemDatabase::_register_items() {
 		Item pill;
 		pill.id = "qi_pill";
 		pill.name = LOC("聚气丹");
-		pill.description = LOC("吸收后恢复 50 点灵力。修炼者日常必备。");
+		pill.description = LOC("凝聚灵气的丹药，恢复 50 点灵力。");
 		pill.type = Item::CONSUMABLE;
 		pill.max_stack = 30;
 		pill.grade = 1;
 		pill.mana_amount = 50.0f;
+		pill.buy_price = 40;
+		pill.sell_price = 20;
 		_items[pill.id] = pill;
 	}
 
@@ -154,11 +167,13 @@ void ItemDatabase::_register_items() {
 		Item pill;
 		pill.id = "foundation_pill";
 		pill.name = LOC("筑基丹");
-		pill.description = LOC("突破时提升 20% 成功率。筑基期以下有效。");
+		pill.description = LOC("助人筑基的灵丹，突破时提升 20% 成功率（筑基期以下有效）。");
 		pill.type = Item::CONSUMABLE;
 		pill.max_stack = 5;
 		pill.grade = 2;
 		pill.breakthrough_bonus = 0.2f;
+		pill.buy_price = 200;
+		pill.sell_price = 100;
 		_items[pill.id] = pill;
 	}
 
@@ -169,7 +184,7 @@ void ItemDatabase::_register_items() {
 		Item stone;
 		stone.id = "spirit_stone";
 		stone.name = LOC("下品灵石");
-		stone.description = LOC("蕴含灵气的晶石，修炼界的通用货币（下品）。");
+		stone.description = LOC("蕴含灵气的晶石，修炼界的通用货币（下品）。1 中品 = 10 下品。");
 		stone.type = Item::MATERIAL;
 		stone.max_stack = 999;
 		stone.currency_tier = 0;
@@ -179,7 +194,7 @@ void ItemDatabase::_register_items() {
 		Item stone;
 		stone.id = "spirit_stone_mid";
 		stone.name = LOC("中品灵石");
-		stone.description = LOC("灵韵更纯的灵石，1 中品 = 10 下品。");
+		stone.description = LOC("灵韵更纯的灵石。1 中品 = 10 下品，1 上品 = 10 中品。");
 		stone.type = Item::MATERIAL;
 		stone.max_stack = 999;
 		stone.grade = 1;
@@ -190,7 +205,7 @@ void ItemDatabase::_register_items() {
 		Item stone;
 		stone.id = "spirit_stone_high";
 		stone.name = LOC("上品灵石");
-		stone.description = LOC("高阶修士流通的灵石，1 上品 = 10 中品。");
+		stone.description = LOC("高阶修士流通的灵石。1 上品 = 10 中品，1 极品 = 10 上品。");
 		stone.type = Item::MATERIAL;
 		stone.max_stack = 999;
 		stone.grade = 2;
@@ -201,7 +216,7 @@ void ItemDatabase::_register_items() {
 		Item stone;
 		stone.id = "spirit_stone_peak";
 		stone.name = LOC("极品灵石");
-		stone.description = LOC("万中无一的灵石，1 极品 = 10 上品。");
+		stone.description = LOC("万中无一的灵石，多存于仙家洞府。1 极品 = 10 上品。");
 		stone.type = Item::MATERIAL;
 		stone.max_stack = 999;
 		stone.grade = 3;
@@ -226,11 +241,13 @@ void ItemDatabase::_register_items() {
 		Item sword;
 		sword.id = "iron_sword";
 		sword.name = LOC("铁剑");
-		sword.description = LOC("普通的铁制长剑。可在锻造铺升级。");
+		sword.description = LOC("凡铁铸就的长剑。装备：攻击+10。");
 		sword.type = Item::EQUIPMENT;
 		sword.equip_slot = Item::SLOT_WEAPON;
 		sword.max_stack = 1;
-		sword.attack_bonus = 5.0f;
+		sword.attack_bonus = 10.0f;
+		sword.buy_price = 150;
+		sword.sell_price = 75;
 		_items[sword.id] = sword;
 	}
 
@@ -239,11 +256,13 @@ void ItemDatabase::_register_items() {
 		Item robe;
 		robe.id = "protect_robe";
 		robe.name = LOC("护体法衣");
-		robe.description = LOC("附有简单防护法阵的衣袍。");
+		robe.description = LOC("附有简单防护法阵的衣袍。装备：防御+8。");
 		robe.type = Item::EQUIPMENT;
 		robe.equip_slot = Item::SLOT_ARMOR;
 		robe.max_stack = 1;
-		robe.defense_bonus = 3.0f;
+		robe.defense_bonus = 8.0f;
+		robe.buy_price = 200;
+		robe.sell_price = 100;
 		_items[robe.id] = robe;
 	}
 
@@ -254,12 +273,14 @@ void ItemDatabase::_register_items() {
 		Item peach;
 		peach.id = "xian_tao";
 		peach.name = LOC("仙桃");
-		peach.description = LOC("花果山桃林所结灵果，三千年一熟。食之气血充盈，修为精进。");
+		peach.description = LOC("花果山桃林所结灵果，三千年一熟。食之回血 50%，修为+300。");
 		peach.type = Item::CONSUMABLE;
 		peach.max_stack = 10;
 		peach.grade = 3;
 		peach.heal_pct = 0.5f;
 		peach.energy_amount = 300.0f;
+		peach.buy_price = 500;
+		peach.sell_price = 250;
 		_items[peach.id] = peach;
 	}
 
@@ -281,12 +302,12 @@ void ItemDatabase::_register_items() {
 		Item rod;
 		rod.id = "ding_hai_shen_zhen";
 		rod.name = LOC("定海神针铁");
-		rod.description = LOC("大禹治水时测定江海深浅的神铁，重一万三千五百斤。大圣归去后沉寂东海之滨，静待有缘。");
+		rod.description = LOC("大禹治水时测定江海深浅的神铁，重一万三千五百斤。装备：攻击+40。大圣归去后沉寂东海之滨。");
 		rod.type = Item::EQUIPMENT;
 		rod.equip_slot = Item::SLOT_WEAPON;
 		rod.max_stack = 1;
 		rod.grade = 2;
-		rod.attack_bonus = 25.0f;
+		rod.attack_bonus = 40.0f;
 		_items[rod.id] = rod;
 	}
 
@@ -322,24 +343,24 @@ void ItemDatabase::_register_items() {
 		Item it;
 		it.id = "qing_feng_gu_jian";
 		it.name = LOC("青锋古剑");
-		it.description = LOC("古剑冢守灵的佩剑，千年剑气未散。装备：攻击+15。");
+		it.description = LOC("古剑冢守灵的佩剑，千年剑气未散。装备：攻击+25。");
 		it.type = Item::EQUIPMENT;
 		it.equip_slot = Item::SLOT_WEAPON;
 		it.max_stack = 1;
 		it.grade = 2;
-		it.attack_bonus = 15.0f;
+		it.attack_bonus = 25.0f;
 		_items[it.id] = it;
 	}
 	{
 		Item it;
 		it.id = "she_li_zi";
 		it.name = LOC("舍利子");
-		it.description = LOC("大雁塔地宫供奉的佛骨舍利，佛光护体。装备：防御+10。");
+		it.description = LOC("大雁塔地宫供奉的佛骨舍利，佛光护体。装备：防御+20。");
 		it.type = Item::EQUIPMENT;
 		it.equip_slot = Item::SLOT_ACCESSORY;
 		it.max_stack = 1;
 		it.grade = 2;
-		it.defense_bonus = 10.0f;
+		it.defense_bonus = 20.0f;
 		_items[it.id] = it;
 	}
 	{
@@ -381,9 +402,110 @@ void ItemDatabase::_register_items() {
 		_items[it.id] = it;
 	}
 
+	// ---- 后加物品兜底（与 items.json 同步，缺 DataLoader 时不得丢物品）----
+	{
+		Item it;
+		it.id = "dan_zha";
+		it.name = LOC("丹渣");
+		it.description = LOC("炉火失控后炉底仅存的焦黑残渣，药性尽毁。聊胜于无，可售予坊市换一枚下品灵石。");
+		it.type = Item::MATERIAL;
+		it.max_stack = 99;
+		it.sell_price = 1;
+		_items[it.id] = it;
+	}
+	{
+		Item it;
+		it.id = "ding_hai_zhu";
+		it.name = LOC("定海珠");
+		it.description = LOC("东海龙宫藏珍阁镇阁之宝，龙王三太子私藏的上古定海神珠，澜沧止水、万水辟易。装备：水元素抗性+25%（强于避水珠）。");
+		it.type = Item::EQUIPMENT;
+		it.equip_slot = Item::SLOT_ACCESSORY;
+		it.max_stack = 1;
+		it.grade = 3;
+		it.elem_resist[3] = 0.25f;
+		_items[it.id] = it;
+	}
+	{
+		Item it;
+		it.id = "lei_wen_pei";
+		it.name = LOC("雷纹佩");
+		it.description = LOC("凌霄殿飞檐之上秘藏的雷纹玉佩，雷部天将遗物，佩之雷音不侵。装备：雷元素抗性+20%（雷兽雷弹、渡劫雷灾可减）。");
+		it.type = Item::EQUIPMENT;
+		it.equip_slot = Item::SLOT_ACCESSORY;
+		it.max_stack = 1;
+		it.grade = 2;
+		it.elem_resist[6] = 0.2f;
+		_items[it.id] = it;
+	}
+	{
+		Item it;
+		it.id = "long_gu";
+		it.name = LOC("龙骨");
+		it.description = LOC("上古巨兽骸骨，历经万年仍含龙元之力。玄龙丹主材（巨兽遗骸/玄冰窟）。");
+		it.type = Item::MATERIAL;
+		it.max_stack = 99;
+		it.grade = 2;
+		it.buy_price = 200;
+		it.sell_price = 100;
+		_items[it.id] = it;
+	}
+	{
+		Item it;
+		it.id = "pan_tao";
+		it.name = LOC("蟠桃");
+		it.description = LOC("王母娘娘蟠桃园仙果，九千年一熟，紫纹缃核。食之回血 100%，修为+5000，饱食+50。");
+		it.type = Item::CONSUMABLE;
+		it.max_stack = 3;
+		it.grade = 4;
+		it.heal_pct = 1.0f;
+		it.energy_amount = 5000.0f;
+		it.fullness_amount = 50.0f;
+		_items[it.id] = it;
+	}
+	{
+		Item it;
+		it.id = "xuan_bing_shen";
+		it.name = LOC("玄冰参");
+		it.description = LOC("玄冰窟寒泉之畔所生参王，冰髓凝神，百邪不侵。玄龙丹主材；洞天可种（600s）。");
+		it.type = Item::MATERIAL;
+		it.max_stack = 99;
+		it.grade = 2;
+		it.plantable = true;
+		it.grow_seconds = 600;
+		it.buy_price = 80;
+		it.sell_price = 40;
+		_items[it.id] = it;
+	}
+	{
+		Item it;
+		it.id = "xuan_long_dan";
+		it.name = LOC("玄龙丹");
+		it.description = LOC("龙骨与玄冰参淬炼的渡劫灵丹。攻防+20%，持续 900s。");
+		it.type = Item::CONSUMABLE;
+		it.max_stack = 9;
+		it.grade = 3;
+		it.buff_id = "buff_xuan_long";
+		it.buy_price = 1000;
+		it.sell_price = 180;
+		_items[it.id] = it;
+	}
+	{
+		Item it;
+		it.id = "zhan_tan_gong_de_xiang";
+		it.name = LOC("旃檀功德香");
+		it.description = LOC("大雷音寺遗址心猿石像座前供奉的功德香，旃檀佛光缭绕未散。服之修为+5000，全元素抗性+15%，持续 600s。");
+		it.type = Item::CONSUMABLE;
+		it.max_stack = 3;
+		it.grade = 3;
+		it.energy_amount = 5000.0f;
+		it.buff_id = "buff_zhan_tan";
+		it.sell_price = 800;
+		_items[it.id] = it;
+	}
+
 	// ---- 草药（MATERIAL，design/alchemy.md 第二节）----
 
-	auto herb = [&](const char *id, const char *name, const char *desc, int grade, int grow_s) {
+	auto herb = [&](const char *id, const char *name, const char *desc, int grade, int grow_s, int buy, int sell) {
 		Item h;
 		h.id = id;
 		h.name = LOC(name);
@@ -394,15 +516,17 @@ void ItemDatabase::_register_items() {
 		// 全部可种植；成熟时间与品级解耦显式给出（凡 60s / 灵 180s / 地 600s 为惯例）
 		h.plantable = true;
 		h.grow_seconds = grow_s;
+		h.buy_price = buy;
+		h.sell_price = sell;
 		_items[h.id] = h;
 	};
-	herb("zhi_xue_cao", "止血草", "最常见的药草，捣汁可止血生肌。回春丹主材。", 0, 60);
-	herb("ju_ling_cao", "聚灵草", "叶脉含灵气脉络，凝聚天地灵气。聚气丹主材。", 0, 60);
-	herb("bing_xin_lian", "冰心莲", "生于高寒之地的雪莲，触手生凉。冰心丹主材。", 2, 180);
-	herb("chi_yan_hua", "赤焰花", "洞穴深处吞吐地火的红花。赤焰丹主材。", 2, 180);
-	herb("jin_gang_teng", "金刚藤", "攀于绝壁的铁色藤蔓，坚逾精钢。金刚丹主材。", 2, 180);
-	herb("wu_dao_cha", "悟道茶", "传说古修坐化处生出的茶树，一叶一悟。悟道丹主材。", 2, 600);
-	herb("qian_nian_ling_zhi", "千年灵芝", "千年灵木根际所生紫芝，药力浑厚。大还丹主材。", 2, 600);
+	herb("zhi_xue_cao", "止血草", "最常见的药草，捣汁可止血生肌。回春丹主材；洞天可种（60s）。", 0, 60, 20, 10);
+	herb("ju_ling_cao", "聚灵草", "叶脉含灵气脉络，凝聚天地灵气。聚气丹主材；洞天可种（60s）。", 0, 60, 25, 12);
+	herb("bing_xin_lian", "冰心莲", "生于高寒之地的雪莲，触手生凉。冰心丹主材；洞天可种（180s）。", 2, 180, 30, 15);
+	herb("chi_yan_hua", "赤焰花", "洞穴深处吞吐地火的红花。赤焰丹主材；洞天可种（180s）。", 2, 180, 35, 17);
+	herb("jin_gang_teng", "金刚藤", "攀于绝壁的铁色藤蔓，坚逾精钢。金刚丹主材；洞天可种（180s）。", 2, 180, 35, 17);
+	herb("wu_dao_cha", "悟道茶", "传说古修坐化处生出的茶树，一叶一悟。悟道丹主材；洞天可种（600s）。", 2, 600, 60, 30);
+	herb("qian_nian_ling_zhi", "千年灵芝", "千年灵木根际所生紫芝，药力浑厚。大还丹主材；洞天可种（600s）。", 2, 600, 100, 50);
 
 	// ---- 新丹药（CONSUMABLE，design/alchemy.md 第三节配方产物）----
 
@@ -411,11 +535,13 @@ void ItemDatabase::_register_items() {
 		Item pill;
 		pill.id = "bing_xin_dan";
 		pill.name = LOC("冰心丹");
-		pill.description = LOC("服之百脉清凉，水寒不侵。水抗+15%，持续 300 息。");
+		pill.description = LOC("服之百脉清凉，水寒不侵。水抗+15%，持续 300s（冰心莲炼就）。");
 		pill.type = Item::CONSUMABLE;
 		pill.max_stack = 10;
 		pill.grade = 1;
 		pill.buff_id = "buff_bing_xin";
+		pill.buy_price = 120;
+		pill.sell_price = 40;
 		_items[pill.id] = pill;
 	}
 
@@ -424,11 +550,13 @@ void ItemDatabase::_register_items() {
 		Item pill;
 		pill.id = "chi_yan_dan";
 		pill.name = LOC("赤焰丹");
-		pill.description = LOC("地火炼就，服之气血沸腾。攻击+15%，持续 300 息。");
+		pill.description = LOC("地火炼就，服之气血沸腾。攻击+15%，持续 300s（赤焰花炼就）。");
 		pill.type = Item::CONSUMABLE;
 		pill.max_stack = 10;
 		pill.grade = 1;
 		pill.buff_id = "buff_chi_yan";
+		pill.buy_price = 120;
+		pill.sell_price = 40;
 		_items[pill.id] = pill;
 	}
 
@@ -437,11 +565,13 @@ void ItemDatabase::_register_items() {
 		Item pill;
 		pill.id = "jin_gang_dan";
 		pill.name = LOC("金刚丹");
-		pill.description = LOC("金铁之气淬体，刀枪难伤。防御+20%，持续 300 息。");
+		pill.description = LOC("金铁之气淬体，刀枪难伤。防御+20%，持续 300s（金刚藤炼就）。");
 		pill.type = Item::CONSUMABLE;
 		pill.max_stack = 10;
 		pill.grade = 1;
 		pill.buff_id = "buff_jin_gang";
+		pill.buy_price = 120;
+		pill.sell_price = 40;
 		_items[pill.id] = pill;
 	}
 
@@ -450,11 +580,13 @@ void ItemDatabase::_register_items() {
 		Item pill;
 		pill.id = "wu_dao_dan";
 		pill.name = LOC("悟道丹");
-		pill.description = LOC("一叶一悟，豁然开朗。修为+200。");
+		pill.description = LOC("一叶一悟，豁然开朗。修为+200（悟道茶炼就）。");
 		pill.type = Item::CONSUMABLE;
 		pill.max_stack = 5;
 		pill.grade = 2;
 		pill.energy_amount = 200.0f;
+		pill.buy_price = 80;
+		pill.sell_price = 40;
 		_items[pill.id] = pill;
 	}
 
@@ -463,12 +595,14 @@ void ItemDatabase::_register_items() {
 		Item pill;
 		pill.id = "da_huan_dan";
 		pill.name = LOC("大还丹");
-		pill.description = LOC("生死人肉白骨。恢复 50% 生命，修为+100。");
+		pill.description = LOC("生死人肉白骨。恢复 50% 生命，修为+100（千年灵芝+冰心莲炼就）。");
 		pill.type = Item::CONSUMABLE;
 		pill.max_stack = 5;
 		pill.grade = 2;
 		pill.heal_pct = 0.5f;
 		pill.energy_amount = 100.0f;
+		pill.buy_price = 300;
+		pill.sell_price = 60;
 		_items[pill.id] = pill;
 	}
 
@@ -477,31 +611,35 @@ void ItemDatabase::_register_items() {
 		Item food;
 		food.id = "brown_rice";
 		food.name = LOC("糙米饭");
-		food.description = LOC("凡间粗粮，聊以果腹。饱食度+15。");
+		food.description = LOC("凡间粗粮，聊以果腹。饱食度+15，防御+5%（600s）。");
 		food.type = Item::CONSUMABLE;
 		food.max_stack = 99;
 		food.grade = 0;
 		food.fullness_amount = 15.0f;
 		food.buff_id = "buff_fullness_low";
+		food.buy_price = 10;
+		food.sell_price = 5;
 		_items[food.id] = food;
 	}
 	{
 		Item food;
 		food.id = "dry_ration";
 		food.name = LOC("干粮");
-		food.description = LOC("行军口粮，耐饥顶饱。饱食度+25。");
+		food.description = LOC("行军口粮，耐饥顶饱。饱食度+25，攻击+5%（600s）。");
 		food.type = Item::CONSUMABLE;
 		food.max_stack = 50;
 		food.grade = 0;
 		food.fullness_amount = 25.0f;
 		food.buff_id = "buff_fullness_mid";
+		food.buy_price = 15;
+		food.sell_price = 7;
 		_items[food.id] = food;
 	}
 	{
 		Item food;
 		food.id = "spirit_rice";
 		food.name = LOC("灵米");
-		food.description = LOC("灵田所产，一粒抵三餐。饱食度+40；洞天可种（180s 成熟）。");
+		food.description = LOC("灵田所产，一粒抵三餐。饱食度+40，攻防+8%（900s）；洞天可种（180s）。");
 		food.type = Item::CONSUMABLE;
 		food.max_stack = 30;
 		food.grade = 1;
@@ -509,6 +647,8 @@ void ItemDatabase::_register_items() {
 		food.buff_id = "buff_fullness_high";
 		food.plantable = true;
 		food.grow_seconds = 180;
+		food.buy_price = 50;
+		food.sell_price = 25;
 		_items[food.id] = food;
 	}
 
@@ -517,7 +657,7 @@ void ItemDatabase::_register_items() {
 		Item fruit;
 		fruit.id = "ren_shen_guo";
 		fruit.name = LOC("人参果");
-		fruit.description = LOC("五庄观镇观灵果，三千年一熟。食之气满神足，修为大涨。");
+		fruit.description = LOC("五庄观镇观灵果，三千年一熟。食之回血 80%，修为+800，攻防+15%（900s）。");
 		fruit.type = Item::CONSUMABLE;
 		fruit.max_stack = 9;
 		fruit.grade = 4;
@@ -525,6 +665,8 @@ void ItemDatabase::_register_items() {
 		fruit.energy_amount = 800.0f;
 		fruit.fullness_amount = 100.0f;
 		fruit.buff_id = "buff_ren_shen_guo";
+		fruit.buy_price = 600;
+		fruit.sell_price = 300;
 		_items[fruit.id] = fruit;
 	}
 
@@ -533,7 +675,7 @@ void ItemDatabase::_register_items() {
 		Item fan;
 		fan.id = "ba_jiao_shan";
 		fan.name = LOC("芭蕉扇");
-		fan.description = LOC("铁扇公主之物，一扇风起火灭。使用得法宝（风刃+扇灭环境火）。");
+		fan.description = LOC("铁扇公主之物，一扇风起火灭。使用得法宝（风刃+灭火开道）。");
 		fan.type = Item::CONSUMABLE;
 		fan.max_stack = 1;
 		fan.grade = 2;
@@ -559,7 +701,7 @@ void ItemDatabase::_register_items() {
 		Item scroll;
 		scroll.id = "ba_gua_lu";
 		scroll.name = LOC("八卦炉残篇");
-		scroll.description = LOC("兜率宫八卦炉残片所化，炉中六丁神火余温犹存。使用得法宝（辅助·攻+15%）。");
+		scroll.description = LOC("兜率宫八卦炉残片所化，炉中六丁神火余温犹存。使用得法宝（辅助·攻+15%）。化神境赐。");
 		scroll.type = Item::CONSUMABLE;
 		scroll.max_stack = 1;
 		scroll.grade = 2;
@@ -572,7 +714,7 @@ void ItemDatabase::_register_items() {
 		Item scroll;
 		scroll.id = "kun_xian_sheng";
 		scroll.name = LOC("捆仙绳残篇");
-		scroll.description = LOC("惧留孙捆仙绳仿品图谱，金丝绞成，仙神难脱。使用得法宝（攻击·瞬身锁敌一击）。");
+		scroll.description = LOC("惧留孙捆仙绳仿品图谱，金丝绞成，仙神难脱。使用得法宝（攻击·瞬身锁敌束缚一击）。炼虚境赐。");
 		scroll.type = Item::CONSUMABLE;
 		scroll.max_stack = 1;
 		scroll.grade = 2;
@@ -585,7 +727,7 @@ void ItemDatabase::_register_items() {
 		Item scroll;
 		scroll.id = "ding_feng_zhu";
 		scroll.name = LOC("定风珠残篇");
-		scroll.description = LOC("灵吉菩萨定风珠余晖所凝，赑风近身自息。使用得法宝（辅助·风抗+30%）。");
+		scroll.description = LOC("灵吉菩萨定风珠余晖所凝，赑风近身自息。使用得法宝（辅助·风抗+30%）。合体境赐。");
 		scroll.type = Item::CONSUMABLE;
 		scroll.max_stack = 1;
 		scroll.grade = 2;
