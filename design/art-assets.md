@@ -62,7 +62,8 @@ python3 tools/pixelart/ascii_view.py --module enemy_sprites --group boss --state
 | 地形 | **12 种 16×16 可平铺 tile** | `terrain_sprites.py` → `terrain_visual.gd`；保留 Polygon2D 几何，设置独立 tile + UV + repeat |
 | 弹体 | **物理 + 金木水火土雷风，8×4=32 帧** | `projectile_sprites.py` → `projectile_visual.gd`；根 rotation 导向，元素绑定已注册 |
 | 普攻/技能 FX | **8 类 / 40 帧**：剑气、旋风、升龙、突进、闪现、增益、护盾、剑扇 | `fx_sprites.py` → `fx_visual.gd`（普攻）+ `skill_fx_visual.gd`（SkillSystem EffectKind），末帧自动回收 |
-| 场景背景 | **12 套 480×270**：洲/云海/地府/洞天/洞穴/海底/火窟/宫殿 | `background_sprites.py` → `background_visual.gd`；CanvasLayer -100，覆盖 WC.setup、洞天及 Portal 进房 |
+| 环境/渡劫 FX | **7 类 / 38 帧循环**：岩浆、极寒、弱水、罡风、落雷预警、折线劈落、三灾护体 | `environment_sprites.py` → `environment_visual.gd`；按碰撞矩形裁切平铺，FireZone 灭火同步隐藏，云海与 TribulationController 雷柱共用预警/劈落切换 |
+| 场景背景 | **12 套 480×270 三层视差**：合成回退图 + 天空/远山/近景透明层 | `background_sprites.py` → `background_visual.gd` + `parallax_layer.gd`；CanvasLayer -100，中/近层 0.12×/0.28× 横移，3×480px 无缝回卷，覆盖 WC.setup、洞天及 Portal 进房 |
 | UI 物品图标 | 49 物品图标复用到背包/仓库/商店格子 | GridList 条目新增 `item_id`，独立 PNG + TextureRect；非物品/未知 id 保持纯文字 |
 
 统一约束：素材缺失/未知 id 保留原占位；只清空指定 `Polygon2D.polygon`，不隐藏含子节点的父节点；
@@ -77,13 +78,16 @@ python3 tools/pixelart/prop_sprites.py
 python3 tools/pixelart/terrain_sprites.py
 python3 tools/pixelart/projectile_sprites.py
 python3 tools/pixelart/fx_sprites.py
+python3 tools/pixelart/environment_sprites.py
 python3 tools/pixelart/background_sprites.py
 godot --headless --editor --import
 ```
 
 对应 harness：`test_world_art.gd`（9 断言）、`test_prop_visual.gd`（8）、
 `test_terrain_visual.gd`（4）、`test_combat_art.gd`（5）、`test_grid_item_icons.gd`（3）、
-`test_skill_fx.gd`（3）、`test_background_visual.gd`（4）。
+`test_skill_fx.gd`（3）、`test_background_visual.gd`（8）、`test_environment_visual.gd`（12）。
+原 12 张 `bg_*.png` 合成背景保持逐像素不变；分层素材缺失时继续使用合成图回退。
+环境层仅在帧号变化时批量换帧；不足 32px 的岩浆 tile 从源帧底部取样，避免矮池只剩顶部余烬。
 
 ## 落地实况（v3：白衣仙子主角 9 状态动作帧）
 
@@ -162,10 +166,19 @@ docs/art/player_preview.png                      ×6 目视大图（目录含 .g
 6. **确定性**：同参数重复渲染逐字节一致。
 7. **用色统计**：报告每态用色数（当前 47~109，明暗派生所致）。
 
+### 城镇素材与过渡带
+
+- `tools/pixelart/town_sprites.py` 确定性生成 **村舍/树木/灯柱/道路 4 类静态 PNG**，
+  输出 `assets/textures/town/{manifest.json,*.png}`；`validate.py --module town_sprites` 复用同一校验器。
+- `scripts/art/town_visual.gd` 按 manifest 的底边锚点装配，节点带 `town_visual` 元数据，纯视觉无碰撞。
+- `WorldCommon.create_town` 自动创建 `TownTransitionZone`：外框含安全区、左右各扩 120px、高 180px。
+  **纯过渡带 = 外框内且非 SafeZone**；只生成背景素材，不生成敌人、NPC、采集物或交互设施。
+  内圈仍独占休整、房屋、名牌与 NPC；村舍缺 PNG 时保留原多边形回退。
+
 ### 已知限制 / 下一轮可做
 
-- **背景精修**：12 套完整远景已覆盖洲/房间；后续可增加多层视差、天气与建筑动画。
-- **环境/渡劫 FX**：技能 EffectKind 已有统一短帧管线；三灾、岩浆、极寒、弱水等环境表现仍可逐区增强。
+- **背景精修**：12 套三层视差已覆盖洲/房间；后续可增加天气过渡与建筑动画。
+- **环境精修**：三灾、岩浆、极寒、弱水与罡风已有统一循环帧管线；后续可继续增加天气过渡与区域建筑动画。
 - **调色板量化**：当前明暗为连续乘法派生，用色数偏多；若要严格像素画色阶，
   可改为「基础色 → 3 档色阶」吸附（`pixel_lib` 已集中收尾，改一处即可）。
 - **图集打包**：单帧 PNG 与图集并存；帧多了再考虑只留图集。地形是例外——运行期必须用独立 tile 才能安全 repeat。
