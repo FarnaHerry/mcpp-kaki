@@ -78,9 +78,9 @@ func _process(delta) -> bool:
 		0:
 			_press("menu") # ESC 开菜单
 			_step = 1
-		1, 2, 3, 4, 5, 6, 7, 8: # E ×8 → 设置页
-			_press_key(KEY_E)
-			_step += 1
+		1, 2, 3: # Q ×3，背包 → 个人信息 → 图鉴 → 设置
+			_press_key(KEY_Q)
+			_step = 9 if _step == 3 else _step + 1
 		9:
 			_check(_has_label("—— 设置 ——"), "设置页打开")
 			_check(_has_label("窗口模式"), "窗口模式行存在")

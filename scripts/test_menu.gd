@@ -54,27 +54,30 @@ func _process(delta) -> bool:
 			_press("menu")
 			print("[TEST] ESC open: paused=", paused, " (expect true)")
 			_step = 1
-		1, 2, 3, 4, 5, 6, 7, 8: # E 切 8 页: 背包→能力→功法→技能→法宝→宗门→云游→炼丹→设置
+		1, 2, 3, 4, 5, 6, 7, 8: # 背包经熔炼炉到任务页
 			_press_key(KEY_E)
-			print("[TEST] page E ", _step)
 			_step += 1
 		9:
-			_check(_has_label("—— 设置 ——"), "设置页打开")
-			_press("down") # 选语言行（sel=1）——正是此前拦截 Q/E 的行
+			_check(_has_label("—— 任务 ——"), "熔炼炉之后为任务页")
+			_press_key(KEY_E)
 			_step = 10
 		10:
-			_check(_has_label("—— 设置 ——"), "设置页仍在（sel=1 语言行）")
-			_press_key(KEY_E) # 回归：被选中行时 Q/E 翻页必须生效（设置 8 → 回卷背包 0）
+			_check(_has_label("—— 设置 ——"), "设置页打开")
+			_press("down") # 选语言行（sel=1）——正是此前拦截 Q/E 的行
 			_step = 11
 		11:
-			_check(not _has_label("—— 设置 ——"), "Q/E 在被选中的音量/语言行仍可翻页（离开设置）")
-			_check(_has_label("Q/E 切换页"), "回到背包页（提示行 Q/E 切换页）")
+			_check(_has_label("—— 设置 ——"), "设置页仍在（sel=1 语言行）")
+			_press_key(KEY_E) # 回归：被选中行时 Q/E 翻页必须生效（设置 → 图鉴）
 			_step = 12
 		12:
-			_press("menu") # ESC 关闭（I 背包独立键已移除）
-			print("[TEST] ESC close: paused=", paused, " (expect false)")
+			_check(not _has_label("—— 设置 ——"), "Q/E 在被选中的音量/语言行仍可翻页（离开设置）")
+			_check(_has_label("—— 图鉴 ——"), "从设置页翻到图鉴页")
 			_step = 13
 		13:
+			_press("menu") # ESC 关闭（I 背包独立键已移除）
+			print("[TEST] ESC close: paused=", paused, " (expect false)")
+			_step = 14
+		14:
 			print("[TEST] final state: paused=", paused, " (expect false)")
 			if _fail == 0:
 				print("[TEST] DONE")
