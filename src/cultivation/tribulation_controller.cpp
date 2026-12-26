@@ -8,9 +8,11 @@ module;
 #include <godot_cpp/classes/capsule_shape2d.hpp>
 #include <godot_cpp/classes/collision_shape2d.hpp>
 #include <godot_cpp/classes/file_access.hpp>
+#include <godot_cpp/classes/gd_script.hpp>
 #include <godot_cpp/classes/json.hpp>
 #include <godot_cpp/classes/label.hpp>
 #include <godot_cpp/classes/polygon2d.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
@@ -140,6 +142,10 @@ namespace godot {
 		if (_player) {
 			_player->input_inverted = true; // 赑风：神魂颠倒（按阵风周期重掷）
 			_player->set_modulate(Color(0.75f, 0.8f, 1.0f)); // 风扰蓝 tint
+			Ref<GDScript> environment_visual =
+				ResourceLoader::get_singleton()->load("res://scripts/art/environment_visual.gd");
+			if (environment_visual.is_valid())
+				environment_visual->call("attach_player", _player); // 阴火余烬 + 赑风弧 + 雷光，纯表现
 		}
 		set_process(true);
 	}
@@ -322,6 +328,8 @@ namespace godot {
 					}
 					if (bolt.visual)
 						bolt.visual->set_color(Color(1, 1, 1, 1));
+					if (bolt.fx)
+						bolt.fx->call("set_struck", true);
 				}
 				++it;
 			} else if (_time >= bolt.remove_at) {
@@ -372,6 +380,10 @@ namespace godot {
 		add_child(visual);
 
 		LightningBolt bolt;
+		Ref<GDScript> environment_visual =
+			ResourceLoader::get_singleton()->load("res://scripts/art/environment_visual.gd");
+		if (environment_visual.is_valid())
+			bolt.fx = Object::cast_to<Node>(environment_visual->call("attach_bolt", visual, p_domain, false));
 		bolt.visual = visual;
 		bolt.x = x;
 		bolt.half_w = p_half_w;
@@ -455,6 +467,11 @@ namespace godot {
 			return;
 		_player->input_inverted = false;
 		_player->set_modulate(Color(1, 1, 1, 1));
+		Node *fx = _player->get_node_or_null("TribulationFx");
+		if (fx) {
+			_player->remove_child(fx);
+			fx->queue_free();
+		}
 	}
 
 	void TribulationController::_clear_bolts() {

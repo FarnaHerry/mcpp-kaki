@@ -8,6 +8,7 @@ func _ready():
 	set_deferred("monitoring", true)
 	connect("body_entered", _on_body_entered)
 	connect("body_exited", _on_body_exited)
+	load("res://scripts/art/environment_visual.gd").call("attach", self, "water")
 
 func _on_body_entered(body):
 	if body.name == "Player":

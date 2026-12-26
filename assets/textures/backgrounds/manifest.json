@@ -2,87 +2,183 @@
   "generator": "tools/pixelart/background_sprites.py",
   "styles": {
     "beijulu": {
+      "mid_texture": "bg_beijulu_mid.png",
+      "near_texture": "bg_beijulu_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_beijulu_sky.png",
       "texture": "bg_beijulu.png"
     },
     "cave": {
+      "mid_texture": "bg_cave_mid.png",
+      "near_texture": "bg_cave_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_cave_sky.png",
       "texture": "bg_cave.png"
     },
     "difu": {
+      "mid_texture": "bg_difu_mid.png",
+      "near_texture": "bg_difu_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_difu_sky.png",
       "texture": "bg_difu.png"
     },
     "dongsheng": {
+      "mid_texture": "bg_dongsheng_mid.png",
+      "near_texture": "bg_dongsheng_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_dongsheng_sky.png",
       "texture": "bg_dongsheng.png"
     },
     "dongtian": {
+      "mid_texture": "bg_dongtian_mid.png",
+      "near_texture": "bg_dongtian_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_dongtian_sky.png",
       "texture": "bg_dongtian.png"
     },
     "fire": {
+      "mid_texture": "bg_fire_mid.png",
+      "near_texture": "bg_fire_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_fire_sky.png",
       "texture": "bg_fire.png"
     },
     "nanzhanbu": {
+      "mid_texture": "bg_nanzhanbu_mid.png",
+      "near_texture": "bg_nanzhanbu_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_nanzhanbu_sky.png",
       "texture": "bg_nanzhanbu.png"
     },
     "palace": {
+      "mid_texture": "bg_palace_mid.png",
+      "near_texture": "bg_palace_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_palace_sky.png",
       "texture": "bg_palace.png"
     },
     "tianjie": {
+      "mid_texture": "bg_tianjie_mid.png",
+      "near_texture": "bg_tianjie_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_tianjie_sky.png",
       "texture": "bg_tianjie.png"
     },
     "water": {
+      "mid_texture": "bg_water_mid.png",
+      "near_texture": "bg_water_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_water_sky.png",
       "texture": "bg_water.png"
     },
     "xiniuhe": {
+      "mid_texture": "bg_xiniuhe_mid.png",
+      "near_texture": "bg_xiniuhe_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_xiniuhe_sky.png",
       "texture": "bg_xiniuhe.png"
     },
     "yunhai": {
+      "mid_texture": "bg_yunhai_mid.png",
+      "near_texture": "bg_yunhai_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
       "size": [
         480,
         270
       ],
+      "sky_texture": "bg_yunhai_sky.png",
       "texture": "bg_yunhai.png"
     }
   }

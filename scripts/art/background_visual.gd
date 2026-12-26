@@ -49,6 +49,16 @@ static func attach(root: Node, style := "") -> CanvasLayer:
 	var texture := load(DIR + String(data["styles"][style]["texture"])) as Texture2D
 	if texture == null:
 		return null
+	var entry: Dictionary = data["styles"][style]
+	var parallax_textures: Array[Texture2D] = []
+	for key in ["sky_texture", "mid_texture", "near_texture"]:
+		var path := DIR + String(entry.get(key, ""))
+		var part := load(path) as Texture2D if entry.has(key) and ResourceLoader.exists(path) else null
+		if part == null:
+			parallax_textures.clear()
+			break
+		parallax_textures.append(part)
+	var rates: Array = entry.get("parallax", [0.0, 0.12, 0.28])
 	var layer := CanvasLayer.new()
 	layer.name = NODE_NAME
 	layer.layer = -100
@@ -58,6 +68,14 @@ static func attach(root: Node, style := "") -> CanvasLayer:
 	image.size = Vector2(480, 270)
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(image)
+	if parallax_textures.size() == 3 and rates.size() == 3:
+		image.texture = parallax_textures[0]
+		for i in range(1, 3):
+			var parallax = load("res://scripts/art/parallax_layer.gd").new()
+			parallax.name = "BackgroundMid" if i == 1 else "BackgroundNear"
+			parallax.setup(parallax_textures[i], float(rates[i]))
+			layer.add_child(parallax)
+	layer.set_meta("layered", parallax_textures.size() == 3 and rates.size() == 3)
 	root.add_child(layer)
 	layer.set_meta("style", style)
 	return layer

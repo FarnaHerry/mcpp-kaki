@@ -107,6 +107,7 @@ func _make_wind(x: float) -> void:
 	vis.color = Color(0.7, 0.85, 1.0, 0.18)
 	vis.polygon = PackedVector2Array([Vector2(-45, -210), Vector2(45, -210), Vector2(45, 210), Vector2(-45, 210)])
 	area.add_child(vis)
+	load("res://scripts/art/environment_visual.gd").call("attach", area, "wind")
 	_wind_areas.append(area)
 
 func _make_bolt(x: float) -> void:
@@ -116,6 +117,7 @@ func _make_bolt(x: float) -> void:
 	warn.position = Vector2(x, 0)
 	warn.visible = false
 	add_child(warn)
+	load("res://scripts/art/environment_visual.gd").call("attach_bolt", warn, false, false)
 	_bolt_warn.append(warn)
 	var strike = Polygon2D.new()
 	strike.color = Color(1.0, 1.0, 0.85, 0.9)
@@ -123,6 +125,7 @@ func _make_bolt(x: float) -> void:
 	strike.position = Vector2(x, 0)
 	strike.visible = false
 	add_child(strike)
+	load("res://scripts/art/environment_visual.gd").call("attach_bolt", strike, false, true)
 	_bolt_strike.append(strike)
 	_bolt_hit.append(false)
 

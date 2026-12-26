@@ -12,6 +12,7 @@ func _ready():
 	set_collision_mask_value(3, true)
 	set_deferred("monitoring", true)
 	add_to_group("fire_zones")
+	load("res://scripts/art/environment_visual.gd").call("attach", self, "fire")
 	set_physics_process(true)
 
 func _physics_process(delta):

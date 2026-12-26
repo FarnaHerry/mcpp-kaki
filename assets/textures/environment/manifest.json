@@ -1,0 +1,50 @@
+{
+  "effects": {
+    "cold": {
+      "count": 6,
+      "fps": 8,
+      "loop": true,
+      "row": 1
+    },
+    "fire": {
+      "count": 6,
+      "fps": 10,
+      "loop": true,
+      "row": 0
+    },
+    "thunder_strike": {
+      "count": 4,
+      "fps": 20,
+      "loop": true,
+      "row": 5
+    },
+    "thunder_warn": {
+      "count": 4,
+      "fps": 10,
+      "loop": true,
+      "row": 4
+    },
+    "tribulation": {
+      "count": 6,
+      "fps": 12,
+      "loop": true,
+      "row": 6
+    },
+    "water": {
+      "count": 6,
+      "fps": 8,
+      "loop": true,
+      "row": 2
+    },
+    "wind": {
+      "count": 6,
+      "fps": 12,
+      "loop": true,
+      "row": 3
+    }
+  },
+  "frame_size": 32,
+  "generator": "tools/pixelart/environment_sprites.py",
+  "sheet": "environment_sheet.png",
+  "sheet_cols": 6
+}

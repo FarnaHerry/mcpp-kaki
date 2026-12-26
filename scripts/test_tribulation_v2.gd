@@ -89,6 +89,7 @@ func _process(delta) -> bool:
 		9:
 			_check(_boss_bar_name() == "天罚使", "HUD Boss 血条=天罚使")
 			_check(_p().call("is_input_inverted") == true, "风灾并发：进场即控制反转")
+			_check(_p().get_node_or_null("TribulationFx") != null, "三灾并发：玩家阴火/赑风循环视觉已挂载")
 			_hp_before = float(_p().call("get_current_health"))
 			_hp_last = _hp_before
 			_hp_dips = 0
@@ -112,6 +113,8 @@ func _process(delta) -> bool:
 					if c is Polygon2D:
 						has_bolt = true
 			_check(has_bolt, "雷灾并发：场上有落雷预警/雷柱")
+			_check(tc != null and not tc.find_children("LightningFx", "Node2D", true, false).is_empty(),
+				"真实渡劫雷柱已接预警/劈落像素动画")
 			_step = 17
 		17:
 			# 斩天罚使 → 渡劫成
@@ -124,6 +127,7 @@ func _process(delta) -> bool:
 		20:
 			_check(int(cs.call("get_realm_index")) == 10, "斩天罚使→渡劫成功→真仙 realm=10")
 			_check(not _p().call("is_input_inverted") == true, "渡劫毕：控制反转已还原")
+			_check(_p().get_node_or_null("TribulationFx") == null, "渡劫毕：三灾玩家视觉已清理")
 			_step = 21
 		21, 22, 23, 24:
 			# 推进 outro overlay

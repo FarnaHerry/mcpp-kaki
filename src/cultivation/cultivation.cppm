@@ -822,6 +822,7 @@ protected:
 private:
 	struct LightningBolt {
 		Polygon2D *visual = nullptr;
+		Node *fx = nullptr; // 纯表现子节点；随 visual 释放，不参与命中判定
 		float x = 0.0f;
 		float half_w = THUNDER_HIT_HALF_W; // 雷柱半宽（雷域圈更宽）
 		double strike_at = 0.0;
