@@ -1,4 +1,5 @@
 extends Area2D
+const LOC := preload("res://scripts/loc.gd")
 ## 傀儡（洞天 v5 经营）：灵石购买激活（CurrencySystem 四阶钱包，下品基准），
 ## 激活后 X 切换双模式（状态自持于 DongtianManager 随档持久化）：
 ##   驻守模式——所有生长中灵田地块生长速度 +50%（Manager 生长计时统一挂钩）；
@@ -18,6 +19,8 @@ var _bubble_t := 0.0
 var _line_idx := 0
 var _bubble: Label = null
 var _bubble_bg: ColorRect = null
+var _name_label: Label = null
+var _bubble_key := ""
 var _eye: Polygon2D = null # 傀儡眼：沉睡暗/激活亮（视觉状态缓存避免每帧改色）
 var _awake := false
 
@@ -33,6 +36,10 @@ func _ready():
 	connect("body_entered", _on_body_entered)
 	connect("body_exited", _on_body_exited)
 	_build_visuals()
+	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
+	if bus:
+		bus.connect("language_changed", _on_language_changed)
+	_on_language_changed("")
 	set_process(true)
 
 func _build_visuals():
@@ -57,15 +64,15 @@ func _build_visuals():
 	_eye.color = Color(0.2, 0.16, 0.12, 1) # 沉睡：暗
 	_eye.polygon = PackedVector2Array([-3, -17, 3, -17, 3, -15, -3, -15])
 	add_child(_eye)
-	var name_label = Label.new()
-	name_label.name = "NpcName"
-	name_label.text = "傀儡"
-	name_label.add_theme_font_size_override("font_size", 7)
-	name_label.add_theme_color_override("font_color", Color(0.95, 0.92, 0.8, 1))
-	name_label.position = Vector2(-40, -38)
-	name_label.size = Vector2(80, 10)
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(name_label)
+	_name_label = Label.new()
+	_name_label.name = "NpcName"
+	_name_label.text = "傀儡"
+	_name_label.add_theme_font_size_override("font_size", 7)
+	_name_label.add_theme_color_override("font_color", Color(0.95, 0.92, 0.8, 1))
+	_name_label.position = Vector2(-40, -38)
+	_name_label.size = Vector2(80, 10)
+	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_name_label)
 	# 对话气泡（隐藏，X 时显示）
 	_bubble_bg = ColorRect.new()
 	_bubble_bg.name = "BubbleBg"
@@ -168,22 +175,30 @@ func _refresh_prompt():
 		var cost := int(mgr.call("get_puppet_cost"))
 		var cur = _cur()
 		if cur and int(cur.call("get_total")) >= cost:
-			_prompt("[X] 唤醒傀儡 · 下品×%d" % cost, true)
+			_prompt(LOC.localize("[X] 唤醒傀儡 · 下品×%d") % cost, true)
 		else:
-			_prompt("唤醒傀儡 需下品×%d（灵石不足）" % cost, true)
+			_prompt(LOC.localize("唤醒傀儡 需下品×%d（灵石不足）") % cost, true)
 		return
 	if _mode() == 1:
 		# 随行模式：战死修复期提示冷却
 		var cd := float(mgr.call("get_puppet_cooldown"))
 		if cd > 0.0:
-			_prompt("傀儡战毁修复中 · %d息" % int(ceil(cd)), true)
+			_prompt(LOC.localize("傀儡战毁修复中 · %d息") % int(ceil(cd)), true)
 		else:
 			_prompt("[X] 傀儡换岗 · 驻守灵田（当前：随行出战）", true)
 	else:
 		_prompt("[X] 傀儡换岗 · 随行出战（当前：驻守灵田）", true)
 
+func _on_language_changed(_locale: String):
+	_name_label.text = LOC.localize("傀儡")
+	if _bubble_t > 0.0:
+		_bubble.text = LOC.localize(_bubble_key)
+	if _player_inside:
+		_refresh_prompt()
+
 func _say(text: String):
-	_bubble.text = text
+	_bubble_key = text
+	_bubble.text = LOC.localize(text)
 	_bubble.visible = true
 	_bubble_bg.visible = true
 	_bubble_t = 2.5
@@ -191,4 +206,4 @@ func _say(text: String):
 func _prompt(text: String, show: bool):
 	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
 	if bus:
-		bus.emit_signal("interaction_prompt", text, show)
+		bus.emit_signal("interaction_prompt", LOC.localize(text), show)

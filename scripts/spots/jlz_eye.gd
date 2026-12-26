@@ -1,4 +1,5 @@
 extends Area2D
+const LOC := preload("res://scripts/loc.gd")
 ## 阵眼（洞天 v4 聚灵阵升级）：贴近显示下一级价格，
 ## X 升级聚灵阵（两级，每级打坐倍率 +0.5；上品×5 / 上品×15）。
 ## StorageChest/RefineSpot 交互模板（幽灵 enter 守卫 + 同空间离开才清提示）。
@@ -61,7 +62,7 @@ func _process(d):
 
 func _cost_text(_level: int) -> String:
 	# 价格一律下品基准（500/1500），话术按上品展示（×5 / ×15）
-	return "上品×%d" % (int(_mgr().call("get_jlz_upgrade_cost")) / 100)
+	return LOC.localize("上品×%d") % (int(_mgr().call("get_jlz_upgrade_cost")) / 100)
 
 func _interact():
 	var mgr = _mgr()
@@ -72,9 +73,9 @@ func _interact():
 		_prompt("聚灵阵已至极限", true)
 		return
 	if bool(mgr.call("upgrade_jlz")):
-		_result("聚灵阵升级 · 打坐倍率+0.5（当前+%.1f）" % float(mgr.call("get_jlz_bonus")))
+		_result(LOC.localize("聚灵阵升级 · 打坐倍率+0.5（当前+%.1f）") % float(mgr.call("get_jlz_bonus")))
 	else:
-		_result("灵石不足（需%s）" % _cost_text(level))
+		_result(LOC.localize("灵石不足（需%s）") % _cost_text(level))
 
 func _refresh_prompt():
 	var mgr = _mgr()
@@ -87,14 +88,14 @@ func _refresh_prompt():
 	var cost = int(mgr.call("get_jlz_upgrade_cost"))
 	var cur = _cur()
 	if cur and int(cur.call("get_total")) >= cost:
-		_prompt("[X] 升级聚灵阵（+%.1f→+%.1f）· %s" % [level * 0.5, (level + 1) * 0.5, _cost_text(level)], true)
+		_prompt(LOC.localize("[X] 升级聚灵阵（+%.1f→+%.1f）· %s") % [level * 0.5, (level + 1) * 0.5, _cost_text(level)], true)
 	else:
-		_prompt("升级聚灵阵 需%s（灵石不足）" % _cost_text(level), true)
+		_prompt(LOC.localize("升级聚灵阵 需%s（灵石不足）") % _cost_text(level), true)
 
 func _prompt(text: String, show: bool):
 	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
 	if bus:
-		bus.emit_signal("interaction_prompt", text, show)
+		bus.emit_signal("interaction_prompt", LOC.localize(text), show)
 
 func _result(msg: String):
 	_prompt(msg, true)

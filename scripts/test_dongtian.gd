@@ -79,10 +79,12 @@ func _process(delta) -> bool:
 			_step = 2
 		2:
 			_entry_pos = _player().global_position
+			_player().set("suppressed_realm", 3) # 模拟离开压制秘境后的残留
 			_press("dongtian")
 			_step = 3
 		3:
 			_check(_dt().call("is_inside") == true, "炼虚按 O 进入洞天")
+			_check(int(_player().get("suppressed_realm")) == -1, "进入洞天清除秘境压制残留")
 			_check(_player().get_parent().name == "Dongtian", "玩家已挂载进洞天场景")
 			_check(_hud_has("—— 洞天"), "进入横幅：洞天")
 			var cam = root.find_child("CameraRoom2D", true, false)

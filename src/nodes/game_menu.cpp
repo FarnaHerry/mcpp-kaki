@@ -20,6 +20,8 @@ module;
 
 #include "../utils/text.h"
 #include "../core/currency_system.h"
+#include "../core/game_manager.h"
+#include "../core/quest_system.h"
 
 #include <godot_cpp/classes/audio_server.hpp>
 #include <godot_cpp/classes/color_rect.hpp>
@@ -53,7 +55,7 @@ import mcpp_kaki.inventory;
 import mcpp_kaki.utils;
 namespace godot {
 
-static const char *TAB_NAMES[] = { "个人信息", "背包", "能力", "功法", "技能", "法宝", "宗门", "云游", "熔炼炉", "设置", "图鉴" };
+static const char *TAB_NAMES[] = { "个人信息", "背包", "能力", "功法", "技能", "法宝", "宗门", "云游", "熔炼炉", "任务", "设置", "图鉴" };
 
 void GameMenu::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("reload_keybinds"), &GameMenu::reload_keybinds);
@@ -81,7 +83,7 @@ void GameMenu::_ready() {
 		Label *t = memnew(Label);
 		t->set_text(LOC(TAB_NAMES[i]));
 		t->add_theme_font_size_override("font_size", 9);
-		t->set_position(Vector2(42 + i * 40, 12));
+		t->set_position(Vector2(34 + i * 36, 12));
 		_tabs_layer->add_child(t);
 		_tab_labels[i] = t;
 	}
@@ -261,6 +263,11 @@ void GameMenu::_rebuild_page() {
 			if (_inv_panel) _inv_panel->close();
 			_build_forge_page();
 			_set_hint(LOC("Q/E 切页  ↑/↓←/→ 选配方  X 炼制/铸造  ↑到顶进侧边栏"));
+			break;
+		case PAGE_QUEST:
+			if (_inv_panel) _inv_panel->close();
+			_build_quest_page();
+			_set_hint(LOC("Q/E 切换页  ↑/↓←/→ 选任务  ESC 关闭"));
 			break;
 		case PAGE_SETTINGS:
 			if (_inv_panel) _inv_panel->close();
@@ -2264,7 +2271,83 @@ void GameMenu::_handle_forge_upgrade_input() {
 }
 
 // ============================================================
-// 图鉴页（Bestiary）：ESC 第 11 页（设置页之后），←/→ 切分类（物品/敌人/装备），
+// 任务页：已接取任务列表 + 目标进度/发布人/奖励详情。
+// ============================================================
+
+void GameMenu::_build_quest_page() {
+	auto add_line = [&](const String &text, float x, float y, int size, const Color &c) {
+		Label *l = memnew(Label);
+		l->set_text(text);
+		l->add_theme_font_size_override("font_size", size);
+		l->add_theme_color_override("font_color", c);
+		l->set_position(Vector2(x, y));
+		add_child(l);
+		_page_nodes.push_back(l);
+	};
+	add_line(LOC("—— 任务 ——"), 195.0f, 36.0f, 13, Color(1.0f, 0.9f, 0.5f));
+
+	GameManager *gm = GameManager::get_singleton();
+	QuestSystem *quests = gm ? gm->get_quests() : nullptr;
+	if (!quests) {
+		add_line(LOC("（任务系统尚未就绪）"), 70.0f, 80.0f, 9, Color(0.45f, 0.45f, 0.45f));
+		return;
+	}
+	Array list = quests->get_quest_list(true);
+	if (list.is_empty()) {
+		add_line(LOC("（尚未接取任务，与带有 ! 标记的 NPC 交谈）"), 70.0f, 80.0f, 9, Color(0.55f, 0.55f, 0.55f));
+		return;
+	}
+	_quest_sel = CLAMP(_quest_sel, 0, (int)list.size() - 1);
+	Array cells;
+	for (int i = 0; i < list.size(); i++) {
+		Dictionary row = list[i];
+		int state = int(row.get("state", 0));
+		String state_name = state == QuestSystem::COMPLETED ? LOC("已完成") :
+			(state == QuestSystem::READY ? LOC("可交付") : LOC("进行中"));
+		Dictionary cell;
+		cell["text"] = state_name + " " + LOC(String(row.get("title", "")));
+		cell["color"] = state == QuestSystem::COMPLETED ? Color(0.5f, 0.5f, 0.5f) :
+			(state == QuestSystem::READY ? Color(0.55f, 1.0f, 0.65f) : Color(0.9f, 0.9f, 0.85f));
+		cells.push_back(cell);
+	}
+	GridList *grid = memnew(GridList);
+	grid->set_position(Vector2(40, 62));
+	grid->set_size(Vector2(400, 82));
+	add_child(grid);
+	grid->set_columns(2);
+	grid->set_cell_size(Vector2(200, 26));
+	grid->set_items(cells);
+	grid->set_selected(_quest_sel);
+	_page_nodes.push_back(grid);
+
+	Dictionary selected = list[_quest_sel];
+	add_line(LOC(String(selected.get("description", ""))), 40.0f, 152.0f, 9, Color(0.85f, 0.85f, 0.85f));
+	add_line(LOC("目标：") + LOC(String(selected.get("objective", ""))), 40.0f, 172.0f, 10, Color(1.0f, 0.9f, 0.55f));
+	add_line(LOC("发布人：") + LOC(String(selected.get("giver", ""))), 40.0f, 190.0f, 9, Color(0.65f, 0.75f, 0.9f));
+	add_line(LOC("奖励：") + LOC(String(selected.get("reward", ""))), 40.0f, 208.0f, 9, Color(0.75f, 0.9f, 0.75f));
+}
+
+void GameMenu::_handle_quest_input() {
+	GameManager *gm = GameManager::get_singleton();
+	QuestSystem *quests = gm ? gm->get_quests() : nullptr;
+	if (!quests)
+		return;
+	Array list = quests->get_quest_list(true);
+	if (list.is_empty())
+		return;
+	Input *input = Input::get_singleton();
+	int old = _quest_sel;
+	if (input->is_action_just_pressed("up")) _quest_sel -= 2;
+	if (input->is_action_just_pressed("down")) _quest_sel += 2;
+	if (input->is_action_just_pressed("left")) _quest_sel--;
+	if (input->is_action_just_pressed("right")) _quest_sel++;
+	_quest_sel = CLAMP(_quest_sel, 0, (int)list.size() - 1);
+	if (_quest_sel != old)
+		_rebuild_page();
+}
+
+// ============================================================
+// 图鉴页（Bestiary）：ESC 第 12 页（设置页之后），←/→ 切分类（物品/敌人/装备），
 // ↑/↓ 选条目，X 循环备注标记（无 → ★重要 → 待收集 → 已收集 → 无），详情行显示名称/描述/来源。
 // 备注保存在 Player._notes Dictionary，持久化到存档 pd["bestiary"]["notes"]。
 // ============================================================
@@ -3299,6 +3382,9 @@ void GameMenu::_process(double p_delta) {
 			break;
 		case PAGE_TRAVEL:
 			_handle_travel_input();
+			break;
+		case PAGE_QUEST:
+			_handle_quest_input();
 			break;
 		case PAGE_SETTINGS:
 			_handle_settings_input();

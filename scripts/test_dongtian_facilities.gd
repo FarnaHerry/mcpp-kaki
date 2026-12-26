@@ -78,6 +78,7 @@ func _process(delta) -> bool:
 
 	match _step:
 		0:
+			root.find_child("Localization", true, false).call("set_language", "zh")
 			for e in get_nodes_in_group("enemies"):
 				e.queue_free()
 			_cult().call("set_free_breakthrough", true)
@@ -102,6 +103,15 @@ func _process(delta) -> bool:
 		2:
 			_check(_hud_has("灵泉打坐"), "贴近提示：[X] 灵泉打坐（含聚灵阵倍率）")
 			_check(_hud_has("聚灵阵×2.0"), "打坐点提示含聚灵阵×2.0（炼虚）")
+			root.find_child("Localization", true, false).call("set_language", "en")
+			_step = 56
+		56:
+			_check(_hud_has("Spirit Spring Meditation") and _hud_has("Array ×2.0"),
+				"英文灵泉提示：模板与动态倍率均翻译")
+			root.find_child("Localization", true, false).call("set_language", "zh")
+			_step = 57
+		57:
+			_check(_hud_has("灵泉打坐"), "切回中文后灵泉提示即时恢复")
 			_energy_before = float(_cult().call("get_current_energy"))
 			_press("interact") # X 入坐（模拟 cultivate 走既有打坐管线）
 			_step = 3
@@ -127,6 +137,13 @@ func _process(delta) -> bool:
 		7:
 			_check(_panel() != null and bool(_panel().call("is_open")), "X 打开丹房炼丹面板")
 			_check(self.paused, "面板打开时暂停")
+			root.find_child("Localization", true, false).call("set_language", "en")
+			_step = 58
+		58:
+			_check(_panel()._title.text == "—— Pill Lab ——", "丹房标题随语言切换")
+			_check("Success" in _panel()._detail.text, "英文丹方详情含成功率")
+			_check(_panel()._mats.text.begins_with("Materials "), "英文材料行")
+			_check("Select" in _panel()._msg.text, "英文丹房操作提示")
 			# 选回春丹（healing_pill：止血草×3）——按 id 定位，防配方顺序变动
 			var recipes: Array = _player().call("get_alchemy").call("get_recipe_list")
 			var idx := -1
@@ -136,11 +153,18 @@ func _process(delta) -> bool:
 					break
 			_check(idx >= 0, "丹方列表含回春丹")
 			_panel()._grid.call("set_selected", idx)
-			_press("interact") # X 炼制
-			_step = 8
+			Input.action_press("interact") # 持有 X 一帧；同帧 press+release 会在两帧重复 just_pressed
+			_step = 59
+		59:
+			Input.action_release("interact")
+			_step = 8 # 与原背包检查同拍读取结果，避免 Node _process 先后序造成提前断言
 		8:
+			_check("Crafted" in _panel()._msg.text, "英文炼丹成功话术（实际 %s）" % _panel()._msg.text)
+			var result_color: Color = _panel()._msg.get_theme_color("font_color")
+			_check(result_color.g > result_color.r, "英文成功话术仍用绿色（按 craft 返回值着色，实际 %s）" % result_color)
 			_check(_inv_count("healing_pill") == 1, "炼成回春丹入包")
 			_check(_inv_count("zhi_xue_cao") == 0, "材料止血草 ×3 已消耗")
+			root.find_child("Localization", true, false).call("set_language", "zh")
 			_press("menu") # ESC 关闭面板
 			_step = 9
 		9:
@@ -152,7 +176,16 @@ func _process(delta) -> bool:
 			_step = 10
 		10:
 			_check(_hud_has("聚灵草"), "贴近提示：[X] 采集 ·聚灵草")
+			root.find_child("Localization", true, false).call("set_language", "en")
+			_step = 60
+		60:
+			_check(_hud_has("Gather ·Spiritgrass"), "英文灵植提示含翻译后名称")
 			_press("interact")
+			_step = 61
+		61:
+			_check(_hud_has("Gathered Spiritgrass×2") and _hud_has("Qi +2"),
+				"英文采集结果：名称、数量与练气收益")
+			root.find_child("Localization", true, false).call("set_language", "zh")
 			_step = 11
 		11:
 			_check(_inv_count("ju_ling_cao") == 2, "采得聚灵草 ×2 入包")

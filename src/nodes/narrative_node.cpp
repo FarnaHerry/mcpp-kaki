@@ -1,6 +1,7 @@
 #include "narrative_node.h"
 #include "player.h"
 #include "../core/game_manager.h"
+#include "../core/quest_system.h"
 #include "../utils/text.h"
 
 #include <godot_cpp/classes/collision_shape2d.hpp>
@@ -35,6 +36,8 @@ void NarrativeNode::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_once_flag"), &NarrativeNode::get_once_flag);
 	ClassDB::bind_method(D_METHOD("set_color", "color"), &NarrativeNode::set_color);
 	ClassDB::bind_method(D_METHOD("get_color"), &NarrativeNode::get_color);
+	ClassDB::bind_method(D_METHOD("set_quest_id", "id"), &NarrativeNode::set_quest_id);
+	ClassDB::bind_method(D_METHOD("get_quest_id"), &NarrativeNode::get_quest_id);
 	ClassDB::bind_method(D_METHOD("is_overlay_open"), &NarrativeNode::is_overlay_open);
 	ClassDB::bind_method(D_METHOD("get_current_line"), &NarrativeNode::get_current_line);
 	ClassDB::bind_method(D_METHOD("_on_body_entered", "body"), &NarrativeNode::_on_body_entered);
@@ -48,6 +51,7 @@ void NarrativeNode::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "precheck_method"), "set_precheck_method", "get_precheck_method");
 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "once_flag"), "set_once_flag", "get_once_flag");
 	ADD_PROPERTY(PropertyInfo(Variant::COLOR, "color"), "set_color", "get_color");
+	ADD_PROPERTY(PropertyInfo(Variant::STRING, "quest_id"), "set_quest_id", "get_quest_id");
 }
 
 void NarrativeNode::_ready() {
@@ -56,6 +60,11 @@ void NarrativeNode::_ready() {
 
 	if (_prompt.is_empty())
 		_prompt = LOC("[X] 交谈");
+	if (!_quest_id.is_empty() && _title.is_empty()) {
+		GameManager *gm = GameManager::get_singleton();
+		if (gm && gm->get_quests())
+			_title = gm->get_quests()->get_giver(_quest_id);
+	}
 
 	set_collision_layer_value(1, false);
 	set_collision_mask_value(3, true);
@@ -95,6 +104,15 @@ void NarrativeNode::_ready() {
 	Ref<GDScript> npc_visual = ResourceLoader::get_singleton()->load("res://scripts/art/npc_visual.gd");
 	if (npc_visual.is_valid())
 		npc_visual->call("attach", this, robe, Variant(), hat, 10.0f);
+
+	if (!_quest_id.is_empty()) {
+		_quest_marker = memnew(Label);
+		_quest_marker->set_name("QuestMarker");
+		_quest_marker->set_position(Vector2(-4, -45));
+		_quest_marker->add_theme_font_size_override("font_size", 16);
+		_quest_marker->add_theme_color_override("font_color", Color(1.0f, 0.85f, 0.25f));
+		add_child(_quest_marker);
+	}
 
 	// 叙事 overlay 期间暂停世界，本节点仍需处理输入
 	set_process_mode(PROCESS_MODE_ALWAYS);
@@ -186,6 +204,15 @@ void NarrativeNode::_show_prompt(bool p_show) {
 }
 
 void NarrativeNode::_process(double p_delta) {
+	if (_quest_marker) {
+		GameManager *gm = GameManager::get_singleton();
+		QuestSystem *quests = gm ? gm->get_quests() : nullptr;
+		int state = quests ? quests->get_quest_state(_quest_id) : QuestSystem::NOT_ACCEPTED;
+		_quest_marker->set_visible(!_overlay_open && state != QuestSystem::COMPLETED);
+		_quest_marker->set_text(state == QuestSystem::READY ? "?" : "!");
+		_quest_marker->add_theme_color_override("font_color",
+			state == QuestSystem::READY ? Color(0.45f, 1.0f, 0.55f) : Color(1.0f, 0.85f, 0.25f));
+	}
 	if (_overlay_open) {
 		if (Input::get_singleton()->is_action_just_pressed("interact") ||
 			Input::get_singleton()->is_action_just_pressed("ui_accept")) {
@@ -203,6 +230,14 @@ void NarrativeNode::_process(double p_delta) {
 
 void NarrativeNode::_interact() {
 	GameManager *gm = GameManager::get_singleton();
+
+	// 任务 NPC：对话内容和完成后的动作都由任务当前状态决定。
+	if (gm && gm->get_quests() && !_quest_id.is_empty()) {
+		PackedStringArray quest_lines = gm->get_quests()->get_dialogue(_quest_id);
+		if (!quest_lines.is_empty())
+			_play(quest_lines, false);
+		return;
+	}
 
 	// 首轮已完成后：播 after_lines（不再 precheck/回调）
 	if (gm && !_once_flag.is_empty() && gm->has_flag(_once_flag) && !_after_lines.is_empty()) {
@@ -236,8 +271,8 @@ void NarrativeNode::_play(const PackedStringArray &p_lines, bool p_repeat) {
 	_was_paused = get_tree()->is_paused();
 	get_tree()->set_pause(true);
 
-	_title_label->set_text(_title);
-	_body_label->set_text(_active[0]);
+	_title_label->set_text(LOC(_title));
+	_body_label->set_text(LOC(_active[0]));
 	_overlay->set_visible(true);
 	_show_prompt(false); // 叙事期间收起交互提示
 }
@@ -248,7 +283,7 @@ void NarrativeNode::_advance() {
 		_close();
 		return;
 	}
-	_body_label->set_text(_active[_line_idx]);
+	_body_label->set_text(LOC(_active[_line_idx]));
 }
 
 void NarrativeNode::_close() {
@@ -258,7 +293,9 @@ void NarrativeNode::_close() {
 	get_tree()->set_pause(_was_paused);
 
 	GameManager *gm = GameManager::get_singleton();
-	if (!_repeat_mode) {
+	if (!_repeat_mode && gm && gm->get_quests() && !_quest_id.is_empty())
+		gm->get_quests()->advance_quest(_quest_id);
+	if (!_repeat_mode && _quest_id.is_empty()) {
 		if (gm && !_once_flag.is_empty())
 			gm->set_flag(_once_flag, true);
 		if (gm && !_gm_method.is_empty() && gm->has_method(_gm_method))

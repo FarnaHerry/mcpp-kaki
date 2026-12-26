@@ -1,4 +1,5 @@
 extends Area2D
+const LOC := preload("res://scripts/loc.gd")
 ## 药童（洞天 v5 经营）：贴近 [X] 托付灵田——委托后药童自动收获成熟地块
 ## （收获物入洞天仓库，仓库满则留在地块；玩家不在洞天也照看），再按 X 收回委托。
 ## 委托状态自持于 DongtianManager 随档持久化。
@@ -16,6 +17,8 @@ var _bubble_t := 0.0
 var _line_idx := 0
 var _bubble: Label = null
 var _bubble_bg: ColorRect = null
+var _name_label: Label = null
+var _bubble_key := ""
 
 func _ready():
 	set_collision_layer_value(1, false)
@@ -29,6 +32,10 @@ func _ready():
 	connect("body_entered", _on_body_entered)
 	connect("body_exited", _on_body_exited)
 	_build_visuals()
+	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
+	if bus:
+		bus.connect("language_changed", _on_language_changed)
+	_on_language_changed("")
 	set_process(true)
 
 func _build_visuals():
@@ -52,15 +59,15 @@ func _build_visuals():
 	hair.color = Color(0.16, 0.12, 0.1, 1)
 	hair.polygon = PackedVector2Array([-5, -19, -2, -19, -4, -23, 2, -19, 5, -19, 4, -23])
 	add_child(hair)
-	var name_label = Label.new()
-	name_label.name = "NpcName"
-	name_label.text = "药童"
-	name_label.add_theme_font_size_override("font_size", 7)
-	name_label.add_theme_color_override("font_color", Color(0.95, 0.92, 0.8, 1))
-	name_label.position = Vector2(-40, -38)
-	name_label.size = Vector2(80, 10)
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(name_label)
+	_name_label = Label.new()
+	_name_label.name = "NpcName"
+	_name_label.text = "药童"
+	_name_label.add_theme_font_size_override("font_size", 7)
+	_name_label.add_theme_color_override("font_color", Color(0.95, 0.92, 0.8, 1))
+	_name_label.position = Vector2(-40, -38)
+	_name_label.size = Vector2(80, 10)
+	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_name_label)
 	# 对话气泡（隐藏，X 时显示）
 	_bubble_bg = ColorRect.new()
 	_bubble_bg.name = "BubbleBg"
@@ -141,8 +148,16 @@ func _refresh_prompt():
 	else:
 		_prompt("[X] 托付灵田给药童", true)
 
+func _on_language_changed(_locale: String):
+	_name_label.text = LOC.localize("药童")
+	if _bubble_t > 0.0:
+		_bubble.text = LOC.localize(_bubble_key)
+	if _player_inside:
+		_refresh_prompt()
+
 func _say(text: String):
-	_bubble.text = text
+	_bubble_key = text
+	_bubble.text = LOC.localize(text)
 	_bubble.visible = true
 	_bubble_bg.visible = true
 	_bubble_t = 2.5
@@ -150,4 +165,4 @@ func _say(text: String):
 func _prompt(text: String, show: bool):
 	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
 	if bus:
-		bus.emit_signal("interaction_prompt", text, show)
+		bus.emit_signal("interaction_prompt", LOC.localize(text), show)

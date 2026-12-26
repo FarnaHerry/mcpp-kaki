@@ -442,7 +442,7 @@ private:
 export class GameMenu : public CanvasLayer {
 	GDCLASS(GameMenu, CanvasLayer)
 
-	enum Page { PAGE_PROFILE = 0, PAGE_INVENTORY, PAGE_ABILITY, PAGE_GONGFA, PAGE_SKILL, PAGE_ARTIFACT, PAGE_SECT, PAGE_TRAVEL, PAGE_ALCHEMY, PAGE_SETTINGS, PAGE_BESTIARY, PAGE_COUNT };
+	enum Page { PAGE_PROFILE = 0, PAGE_INVENTORY, PAGE_ABILITY, PAGE_GONGFA, PAGE_SKILL, PAGE_ARTIFACT, PAGE_SECT, PAGE_TRAVEL, PAGE_ALCHEMY, PAGE_QUEST, PAGE_SETTINGS, PAGE_BESTIARY, PAGE_COUNT };
 
 	CanvasLayer *_tabs_layer = nullptr;
 	Label *_tab_labels[PAGE_COUNT] = {};
@@ -537,7 +537,12 @@ export class GameMenu : public CanvasLayer {
 	void _save_keybinds();
 	String _keybind_key_text(const String &p_action) const;
 
-	// 图鉴页（ESC 第 11 页，设置页之后）：分类 0物品 1敌人 2装备
+	// 任务页：已接取/可交付/已完成任务列表与目标、奖励详情
+	int _quest_sel = 0;
+	void _build_quest_page();
+	void _handle_quest_input();
+
+	// 图鉴页（ESC 第 12 页，设置页之后）：分类 0物品 1敌人 2装备
 	int _bestiary_cat = 0;
 	int _bestiary_sel = 0;
 	bool _bestiary_cat_focus = false; // 分类焦点模式：↑ 顶行进，←/→ 切分类，↓/X 返回内容

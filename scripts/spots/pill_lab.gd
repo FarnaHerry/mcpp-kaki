@@ -1,4 +1,5 @@
 extends Area2D
+const LOC := preload("res://scripts/loc.gd")
 ## 丹房（洞天设施补全）：贴近显示「[X] 丹房炼丹」，
 ## X 打开 PillLabPanel（就地炼丹，复用 AlchemySystem，打开暂停）。
 ## StorageChest/JlzEye 交互模板（幽灵 enter 守卫 + 同空间离开才清提示）。
@@ -74,4 +75,4 @@ func _process(d):
 func _prompt(text: String, show: bool):
 	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
 	if bus:
-		bus.emit_signal("interaction_prompt", text, show)
+		bus.emit_signal("interaction_prompt", LOC.localize(text), show)

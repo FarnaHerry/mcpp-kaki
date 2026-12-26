@@ -101,6 +101,11 @@ func _ready():
 	# 自家小世界：不压制（-1），显式还原防残留
 	call_deferred("_suppress_player", -1)
 
+func _suppress_player(realm: int):
+	var p = get_tree().current_scene.find_child("Player", true, false)
+	if p:
+		p.set("suppressed_realm", realm)
+
 # 灵兽闯阵：Manager 判定触发后回调（realm 已按玩家-1 算好）。返回实际生成数。
 func spawn_invasion(realm: int) -> int:
 	var count: int = 1 + randi() % 2

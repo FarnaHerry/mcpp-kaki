@@ -1,4 +1,5 @@
 extends Area2D
+const LOC := preload("res://scripts/loc.gd")
 ## 灵泉打坐点（洞天设施补全）：灵泉旁 X 入坐打坐——复用 Player Q 打坐管线
 ## （站定回灵+修为，倍率吃聚灵阵 get_dongtian_meditate_mult），再按 X/移动收功。
 ## StorageChest/JlzEye 交互模板（幽灵 enter 守卫 + 同空间离开才清提示）。
@@ -59,7 +60,7 @@ func _process(d):
 	if _refresh_t <= 0.0:
 		_refresh_t = 0.3
 		var mult := float(_player.call("get_dongtian_meditate_mult"))
-		_prompt("[X] 灵泉打坐 · 聚灵阵×%s" % String.num(mult, 2), true)
+		_prompt(LOC.localize("[X] 灵泉打坐 · 聚灵阵×%s") % String.num(mult, 2), true)
 	if Input.is_action_just_pressed("interact"):
 		_tap_cultivate()
 
@@ -72,4 +73,4 @@ func _tap_cultivate():
 func _prompt(text: String, show: bool):
 	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
 	if bus:
-		bus.emit_signal("interaction_prompt", text, show)
+		bus.emit_signal("interaction_prompt", LOC.localize(text), show)

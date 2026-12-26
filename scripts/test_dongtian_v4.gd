@@ -62,6 +62,7 @@ func _process(delta) -> bool:
 
 	match _step:
 		0:
+			root.find_child("Localization", true, false).call("set_language", "zh")
 			for e in get_nodes_in_group("enemies"):
 				e.queue_free()
 			_cult().call("set_free_breakthrough", true)
@@ -87,6 +88,12 @@ func _process(delta) -> bool:
 			_step = 2
 		2:
 			_check(_hud_has("扩张灵田") and _hud_has("500"), "扩张碑提示：价格下品×500")
+			root.find_child("Localization", true, false).call("set_language", "en")
+			_step = 57
+		57:
+			_check(_hud_has("Expand Spirit Field") and _hud_has("Low-grade ×500"),
+				"英文扩张碑提示：动态地块序号与价格")
+			root.find_child("Localization", true, false).call("set_language", "zh")
 			_press("interact")
 			_step = 3
 		3:
@@ -109,6 +116,12 @@ func _process(delta) -> bool:
 			_step = 6
 		6:
 			_check(_hud_has("升级聚灵阵") and _hud_has("上品×5"), "阵眼提示：上品×5")
+			root.find_child("Localization", true, false).call("set_language", "en")
+			_step = 59
+		59:
+			_check(_hud_has("Upgrade Spirit Array") and _hud_has("High-grade ×5"),
+				"英文阵眼提示：动态倍率与上品价格")
+			root.find_child("Localization", true, false).call("set_language", "zh")
 			_press("interact")
 			_step = 7
 		7:

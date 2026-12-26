@@ -88,6 +88,7 @@ func _process(delta) -> bool:
 
 	match _step:
 		0:
+			root.find_child("Localization", true, false).call("set_language", "zh")
 			for e in get_nodes_in_group("enemies"):
 				e.queue_free()
 			_cult().call("set_free_breakthrough", true)
@@ -117,9 +118,22 @@ func _process(delta) -> bool:
 			_step = 2
 		2:
 			_check(_hud_has("唤醒傀儡"), "贴近傀儡提示：[X] 唤醒傀儡")
+			root.find_child("Localization", true, false).call("set_language", "en")
+			_step = 56
+		56:
+			_check(_hud_has("Awaken Puppet") and _hud_has("Low-grade ×1500"),
+				"英文傀儡提示：动态价格")
+			_check(_kuilei().get_node("NpcName").text == "Puppet", "傀儡常驻标签随语言切换")
 			# 备料：聚灵草（生长 60s，驻守加速后 40s）
 			_player().call("pickup_item", "ju_ling_cao", 2)
 			_press("interact") # X 购买激活
+			_step = 57
+		57:
+			_check(_kuilei().get("_bubble").text == "Puppet on field duty: spirit plant growth +50%.",
+				"英文傀儡台词气泡")
+			root.find_child("Localization", true, false).call("set_language", "zh")
+			_check(_kuilei().get_node("NpcName").text == "傀儡"
+				and _kuilei().get("_bubble").text == "傀儡驻守灵田，灵植生长加速五成。", "傀儡标签与气泡即时切回中文")
 			_step = 3
 		3:
 			# ---- ② 激活 → 驻守生长加速 ----
@@ -152,9 +166,9 @@ func _process(delta) -> bool:
 				_check(p.get_parent() == _dongtian_scene(), "傀儡挂在洞天场景同层")
 				_check(not p.is_in_group("shen_wai_clones"), "傀儡不占身外化身上限组")
 				var hp_ratio := float(p.call("get_max_health")) / float(_player().call("get_max_health"))
-				_check(abs(hp_ratio - 0.4) < 0.001, "傀儡 HP=玩家×40%（实际 %s）" % String.num(hp_ratio, 2))
+				_check(abs(hp_ratio - 0.4) < 0.001, "傀儡 HP=玩家×40%%（实际 %s）" % String.num(hp_ratio, 2))
 				var atk_ratio := float(p.call("get_attack_damage")) / float(_player().call("get_effective_attack"))
-				_check(abs(atk_ratio - 0.4) < 0.001, "傀儡攻=玩家×40%（实际 %s）" % String.num(atk_ratio, 2))
+				_check(abs(atk_ratio - 0.4) < 0.001, "傀儡攻=玩家×40%%（实际 %s）" % String.num(atk_ratio, 2))
 				# ---- ④ 战死冷却 ----
 				p.call("take_damage", 99999.0, null)
 			_step = 6

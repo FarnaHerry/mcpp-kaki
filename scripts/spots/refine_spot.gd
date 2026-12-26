@@ -1,4 +1,5 @@
 extends Area2D
+const LOC := preload("res://scripts/loc.gd")
 ## 炼体圣地（北俱芦洲·南天门，design/world-map.md v5「炼体圣地」）：
 ## 贴近显 "[X] 炼体"，交互 → 炼体 buff（防+20% 600s）+ 少量修为。
 ## StorageChest/SceneGate 交互模板（幽灵 enter 守卫 + 同空间离开才清提示）。
@@ -17,6 +18,9 @@ func _ready():
 	connect("body_entered", _on_body_entered)
 	connect("body_exited", _on_body_exited)
 	load("res://scripts/art/prop_visual.gd").call("attach", self, "refine_spot")
+	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
+	if bus:
+		bus.connect("language_changed", _on_language_changed)
 	set_process(true)
 
 func _on_body_entered(body):
@@ -54,15 +58,19 @@ func _refine():
 	_player.call("gain_spiritual_energy", 10.0)
 	_result("玄冰淬体 · 炼体：防御+20%（600s）")
 
+func _on_language_changed(_locale: String):
+	if _player_inside:
+		_prompt(true)
+
 func _prompt(show: bool):
 	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
 	if bus:
-		bus.emit_signal("interaction_prompt", "[X] 炼体" if show else "", show)
+		bus.emit_signal("interaction_prompt", LOC.localize("[X] 炼体") if show else "", show)
 
 func _result(msg: String):
 	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
 	if bus == null:
 		return
-	bus.emit_signal("interaction_prompt", msg, true)
+	bus.emit_signal("interaction_prompt", LOC.localize(msg), true)
 	var timer = get_tree().create_timer(2.5)
 	timer.timeout.connect(func(): bus.emit_signal("interaction_prompt", "", false))

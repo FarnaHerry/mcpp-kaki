@@ -1,4 +1,5 @@
 extends CanvasLayer
+const LOC := preload("res://scripts/loc.gd")
 ## 丹房炼丹面板（洞天设施补全）：复刻 GameMenu 炼丹页卡片式布局，
 ## 复用 AlchemySystem get_recipe_list/craft，就地炼丹不用回 GameMenu。
 ## ↑/↓←/→ 选丹方  X 炼制  ESC/O 关闭；打开暂停，关闭还原原暂停状态。
@@ -7,6 +8,7 @@ extends CanvasLayer
 const GRID_COLS := 3
 
 var _open := false
+var _open_frame := -1
 var _restore_pause := false
 var _player: Node = null
 var _recipes: Array = []
@@ -14,6 +16,7 @@ var _grid: Control = null
 var _detail: Label = null
 var _mats: Label = null
 var _msg: Label = null
+var _title: Label = null
 
 func _ready():
 	name = "PillLabPanel"
@@ -25,8 +28,11 @@ func _ready():
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
-	var title := _line("—— 丹房 · 炼丹 ——", 185, 36, 13, Color(1.0, 0.9, 0.5))
-	title.size.x = 140
+	_title = _line(LOC.localize("—— 丹房 · 炼丹 ——"), 185, 36, 13, Color(1.0, 0.9, 0.5))
+	_title.size.x = 140
+	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
+	if bus:
+		bus.connect("language_changed", _on_language_changed)
 
 	_grid = ClassDB.instantiate("GridList")
 	_grid.position = Vector2(40, 66)
@@ -57,6 +63,7 @@ func is_open() -> bool:
 func open_panel(player: Node):
 	_player = player
 	_open = true
+	_open_frame = Engine.get_process_frames()
 	_restore_pause = get_tree().paused
 	get_tree().paused = true
 	_msg.text = "" # 重置结果话术 → 回到操作提示
@@ -97,8 +104,14 @@ func _process(_d):
 		moved = true
 	if moved:
 		_refresh_detail()
-	if Input.is_action_just_pressed("interact"):
+	if Input.is_action_just_pressed("interact") and Engine.get_process_frames() != _open_frame:
 		_craft_selected()
+
+func _on_language_changed(_locale: String):
+	_title.text = LOC.localize("—— 丹房 · 炼丹 ——")
+	_msg.text = "" # 成败话术保留原语言会混杂；重取配方后回到操作提示
+	if _open:
+		_refresh()
 
 func _craft_selected():
 	var al = _alchemy()
@@ -108,11 +121,10 @@ func _craft_selected():
 	if sel < 0 or sel >= _recipes.size():
 		return
 	var id = _recipes[sel]["id"]
-	al.call("craft", id)
-	var msg := String(al.call("get_last_message"))
-	_msg.text = msg
+	var crafted := bool(al.call("craft", id))
+	_msg.text = String(al.call("get_last_message"))
 	_msg.add_theme_color_override("font_color",
-		Color(0.6, 1.0, 0.6) if msg.contains("炼成") else Color(1.0, 0.5, 0.5))
+		Color(0.6, 1.0, 0.6) if crafted else Color(1.0, 0.5, 0.5))
 	_refresh() # 材料消耗后重算卡片配色（保留选中）
 
 func _refresh():
@@ -138,24 +150,24 @@ func _refresh():
 
 func _refresh_detail():
 	if _recipes.is_empty():
-		_detail.text = "（丹炉未备）"
+		_detail.text = LOC.localize("（丹炉未备）")
 		_mats.text = ""
 		return
 	var sel := clampi(int(_grid.call("get_selected")), 0, _recipes.size() - 1)
 	var r: Dictionary = _recipes[sel]
-	_detail.text = "%s  %s  成率 %d%%" % [String(r["name"]), String(r["effect"]), int(round(float(r.get("success_rate", 1.0)) * 100.0))]
+	_detail.text = LOC.localize("%s  %s  成率 %d%%") % [LOC.localize(String(r["name"])), LOC.localize(String(r["effect"])), int(round(float(r.get("success_rate", 1.0)) * 100.0))]
 	if bool(r["realm_locked"]):
-		_detail.text += "  （金丹起）"
-	var mat_line := "材料 "
+		_detail.text += LOC.localize("  （金丹起）")
+	var mat_line := LOC.localize("材料 ")
 	var mats: Array = r["mats"]
 	for j in mats.size():
 		var m: Dictionary = mats[j]
 		if j > 0:
 			mat_line += " + "
-		mat_line += "%s×%d(%d)" % [String(m["name"]), int(m["need"]), int(m["have"])]
+		mat_line += LOC.localize("%s×%d(%d)") % [LOC.localize(String(m["name"])), int(m["need"]), int(m["have"])]
 	_mats.text = mat_line
 	_mats.add_theme_color_override("font_color",
 		Color(0.45, 0.45, 0.45) if bool(r["can_craft"]) else Color(1.0, 0.5, 0.5))
 	if _msg.text.is_empty():
-		_msg.text = "↑/↓←/→ 选丹方  X 炼制  ESC/O 关闭。炼制亦修行：每炉喂练气 +5。"
+		_msg.text = LOC.localize("↑/↓←/→ 选丹方  X 炼制  ESC/O 关闭。炼制亦修行：每炉喂练气 +5。")
 		_msg.add_theme_color_override("font_color", Color(0.45, 0.45, 0.45))

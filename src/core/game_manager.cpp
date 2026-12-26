@@ -2,6 +2,7 @@
 import mcpp_kaki.core;
 #include "soul_ledger_system.h"
 #include "currency_system.h"
+#include "quest_system.h"
 #include "../nodes/player.h"
 #include "../nodes/camera_room_2d.h"
 #include "../nodes/dongtian_manager.h"
@@ -43,6 +44,11 @@ void GameManager::_ready() {
 
 	// Create SaveSystem
 	_save_system = memnew(SaveSystem);
+
+	// 任务系统由 GameManager 持有，旅行换场时经存档桥恢复
+	_quests = memnew(QuestSystem);
+	_quests->set_name("QuestSystem");
+	add_child(_quests);
 
 	// 跨场景旅行桥：新场景启动，取出旧场景留下的全量存档（等 Player 创建后在 _process 应用）
 	if (!_bridge_storage().is_empty()) {
@@ -111,6 +117,7 @@ void GameManager::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("_enter_difu_from_death"), &GameManager::_enter_difu_from_death);
 	ClassDB::bind_method(D_METHOD("set_soul_ledger", "ledger"), &GameManager::set_soul_ledger);
 	ClassDB::bind_method(D_METHOD("get_soul_ledger"), &GameManager::get_soul_ledger);
+	ClassDB::bind_method(D_METHOD("get_quests"), &GameManager::get_quests);
 	ClassDB::bind_method(D_METHOD("enter_difu", "full_health"), &GameManager::enter_difu, DEFVAL(false));
 	ClassDB::bind_method(D_METHOD("huan_yang"), &GameManager::huan_yang);
 	ClassDB::bind_method(D_METHOD("request_scene_change", "scene_path", "spawn_pos"),
@@ -186,6 +193,8 @@ void GameManager::resume_game() {
 
 void GameManager::set_player(Player *p_player) {
 	_player = p_player;
+	if (_quests)
+		_quests->set_player(p_player);
 }
 
 void GameManager::set_camera(CameraRoom2D *p_camera) {
@@ -530,6 +539,11 @@ Dictionary GameManager::collect_save_data() const {
 		data["currency"] = CurrencySystem::get_singleton()->save_to_dict();
 	}
 
+	// ---- 任务 ----
+	if (_quests) {
+		data["quests"] = _quests->save_to_dict();
+	}
+
 	// ---- 持久化标记（Boss 击杀/一次性事件/结局）----
 	data["flags"] = _flags;
 
@@ -740,6 +754,11 @@ void GameManager::_apply_save_dict(const Dictionary &data) {
 	Dictionary sl_data = data.get("soul_ledger", Dictionary());
 	if (!sl_data.is_empty() && _soul_ledger) {
 		_soul_ledger->load_from_dict(sl_data);
+	}
+
+	// ---- Restore 任务（背包/钱包已恢复，采集进度按实际物品数量校准）----
+	if (_quests) {
+		_quests->load_from_dict(data.get("quests", Dictionary()));
 	}
 
 	// 读档/重生后清除伤害来源（防悬垂；死亡判定只在瞬时用）

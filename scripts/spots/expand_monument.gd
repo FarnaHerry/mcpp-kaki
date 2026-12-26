@@ -1,4 +1,5 @@
 extends Area2D
+const LOC := preload("res://scripts/loc.gd")
 ## 扩张碑（洞天 v4 扩张经营）：贴近显示下一块灵田价格，
 ## X 购买扩张（6 → 最多 12 块，价格递增，走 CurrencySystem 四阶钱包）。
 ## StorageChest/RefineSpot 交互模板（幽灵 enter 守卫 + 同空间离开才清提示）。
@@ -77,9 +78,9 @@ func _interact():
 		var host = get_parent()
 		if host and host.has_method("refresh_plots"):
 			host.call("refresh_plots")
-		_result("灵田扩张 · 第%d块开垦完成" % int(mgr.call("get_plot_count")))
+		_result(LOC.localize("灵田扩张 · 第%d块开垦完成") % int(mgr.call("get_plot_count")))
 	else:
-		_result("灵石不足（需下品×%d）" % cost)
+		_result(LOC.localize("灵石不足（需下品×%d）") % cost)
 
 func _refresh_prompt():
 	var mgr = _mgr()
@@ -92,14 +93,14 @@ func _refresh_prompt():
 	var cost = int(mgr.call("get_expand_cost"))
 	var cur = _cur()
 	if cur and int(cur.call("get_total")) >= cost:
-		_prompt("[X] 扩张灵田（第%d块）· 下品×%d" % [count + 1, cost], true)
+		_prompt(LOC.localize("[X] 扩张灵田（第%d块）· 下品×%d") % [count + 1, cost], true)
 	else:
-		_prompt("扩张灵田 需下品×%d（灵石不足）" % cost, true)
+		_prompt(LOC.localize("扩张灵田 需下品×%d（灵石不足）") % cost, true)
 
 func _prompt(text: String, show: bool):
 	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
 	if bus:
-		bus.emit_signal("interaction_prompt", text, show)
+		bus.emit_signal("interaction_prompt", LOC.localize(text), show)
 
 func _result(msg: String):
 	_prompt(msg, true)

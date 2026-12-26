@@ -1,4 +1,5 @@
 extends Area2D
+const LOC := preload("res://scripts/loc.gd")
 ## 灵植采集点（洞天设施补全）：固定草药（聚灵草/千年灵芝），X 采集入包+喂练气，
 ## 采后枯萎，现实时间刷新（状态自持于 DongtianManager，场景卸载不丢）。
 ## StorageChest/JlzEye 交互模板（幽灵 enter 守卫 + 同空间离开才清提示）。
@@ -89,23 +90,23 @@ func _interact():
 	if spot.is_empty():
 		return
 	if bool(mgr.call("gather_herb_spot", spot_index)):
-		_result("采得 %s×%d（练气+2）" % [String(spot["herb_name"]), int(spot["qty"])])
+		_result(LOC.localize("采得 %s×%d（练气+2）") % [LOC.localize(String(spot["herb_name"])), int(spot["qty"])])
 	else:
-		_result("灵植生长中 · 约%d秒后成熟" % int(spot.get("remaining", 0)))
+		_result(LOC.localize("灵植生长中 · 约%d秒后成熟") % int(spot.get("remaining", 0)))
 
 func _refresh_prompt():
 	var spot := _spot()
 	if spot.is_empty():
 		return
 	if bool(spot.get("available", true)):
-		_prompt("[X] 采集 ·%s" % String(spot["herb_name"]), true)
+		_prompt(LOC.localize("[X] 采集 ·%s") % LOC.localize(String(spot["herb_name"])), true)
 	else:
-		_prompt("灵植生长中 · 约%d秒" % int(spot.get("remaining", 0)), true)
+		_prompt(LOC.localize("灵植生长中 · 约%d秒") % int(spot.get("remaining", 0)), true)
 
 func _prompt(text: String, show: bool):
 	var bus = get_tree().current_scene.get_node_or_null("SignalBus")
 	if bus:
-		bus.emit_signal("interaction_prompt", text, show)
+		bus.emit_signal("interaction_prompt", LOC.localize(text), show)
 
 func _result(msg: String):
 	_prompt(msg, true)

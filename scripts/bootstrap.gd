@@ -54,6 +54,9 @@ func _setup_game():
 			"花果山桃熟了，仙桃补身。",
 		]},
 	])
+	# 任务 NPC：对话/接取/交付由 data/quests.json 与 QuestSystem 驱动。
+	WC.spawn_quest_npc(self, Vector2(625, 210), "luoxia_exterminate")
+	WC.spawn_quest_npc(self, Vector2(780, 210), "herb_gathering")
 
 	# ---- Item Pickups ----
 	WC.spawn_item_pickup(self, Vector2(250, 220), "healing_pill", 1)

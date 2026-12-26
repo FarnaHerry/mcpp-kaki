@@ -104,6 +104,7 @@ func _process(delta) -> bool:
 
 	match _step:
 		0:
+			root.find_child("Localization", true, false).call("set_language", "zh")
 			for e in get_nodes_in_group("enemies"):
 				e.queue_free()
 			_cult().call("set_free_breakthrough", true)
@@ -131,14 +132,27 @@ func _process(delta) -> bool:
 			_step = 2
 		2:
 			_check(_hud_has("托付灵田给药童"), "贴近药童提示：[X] 托付灵田给药童")
+			root.find_child("Localization", true, false).call("set_language", "en")
+			_step = 56
+		56:
+			_check(_hud_has("Entrust Spirit Fields"), "英文药童交互提示")
+			_check(_yaotong().get_node("NpcName").text == "Herb Attendant", "药童常驻标签随语言切换")
 			# 备料：聚灵草×3（生长 60s），播种地块 0 并拨快成熟
 			_player().call("pickup_item", "ju_ling_cao", 3)
 			_check(bool(_dt().call("plant", 0)) == true, "地块 0 播种聚灵草")
+			_press("interact") # X 委托
+			_step = 57
+		57:
+			_check(_yaotong().get("_bubble").text == "Leave the spirit fields to me, Master Herbalist.",
+				"英文药童台词气泡")
+			root.find_child("Localization", true, false).call("set_language", "zh")
+			_check(_yaotong().get_node("NpcName").text == "药童"
+				and _yaotong().get("_bubble").text == "灵田交给我，药师放心。", "药童标签与气泡即时切回中文")
 			_dt().call("debug_age_plot", 0, 70.0)
 			var p0: Dictionary = _dt().call("get_plot", 0)
 			_check(bool(p0.get("mature", false)) == true, "地块 0 已成熟（待收）")
-			_press("interact") # X 委托
 			_step = 3
+			_next = _t # 下一帧进入原采收等待，避免新增语言步骤挤掉 1.2s 播报窗口
 		3:
 			# ---- ② 委托 → 自动收获入仓库 ----
 			_check(bool(_dt().call("is_yaotong_hired")) == true, "X 后委托生效")

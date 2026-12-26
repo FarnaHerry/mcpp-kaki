@@ -14,6 +14,7 @@ namespace godot {
 class Player;
 class CameraRoom2D;
 class SoulLedgerSystem;
+class QuestSystem;
 class Timer;
 
 // Global game manager — autoload singleton.
@@ -79,6 +80,9 @@ public:
 	// ---- 生死簿（地府死亡路由用）----
 	void set_soul_ledger(SoulLedgerSystem *p_ledger);
 	SoulLedgerSystem *get_soul_ledger() const { return _soul_ledger; }
+
+	// ---- 任务（NPC 对话、GameMenu 任务页、存档桥共用）----
+	QuestSystem *get_quests() const { return _quests; }
 
 	// 地府场景常量
 	static constexpr const char *DIFU_SCENE = "res://scenes/continents/difu.tscn";
@@ -146,6 +150,7 @@ private:
 	SignalBus *_signal_bus = nullptr;
 	SaveSystem *_save_system = nullptr;
 	SoulLedgerSystem *_soul_ledger = nullptr;
+	QuestSystem *_quests = nullptr;
 
 	// Checkpoint
 	Vector2 _respawn_pos;

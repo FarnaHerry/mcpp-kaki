@@ -87,8 +87,8 @@ func _process(delta) -> bool:
 		4:
 			_next = _t + 0.2
 			_release_action("menu")
-			# 翻到图鉴页（Q/E 翻页，共 9 次 E 从背包到图鉴）
-			for i in range(9):
+			# 翻到图鉴页（Q/E 翻页，共 10 次 E 从背包经任务页到图鉴）
+			for i in range(10):
 				_press_key(KEY_E)
 		5:
 			_next = _t + 0.3

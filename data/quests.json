@@ -1,0 +1,65 @@
+[
+  {
+    "id": "luoxia_exterminate",
+    "title": "村外除患",
+    "giver": "王村长",
+    "description": "村外的山魈滋扰路人，替村民除去此患。",
+    "objective": {
+      "type": "kill",
+      "target": "shan_xiao",
+      "count": 1
+    },
+    "rewards": {
+      "cultivation": 30,
+      "spirit_stones": 20,
+      "items": {
+        "healing_pill": 1
+      }
+    },
+    "offer_lines": [
+      "村外有山魈作乱，过往行商苦不堪言。",
+      "若你肯出手除去它，村中必有酬谢。"
+    ],
+    "active_lines": [
+      "山魈仍在村外游荡，务必小心。"
+    ],
+    "ready_lines": [
+      "好！山路总算能安生些了，这些谢礼请收下。"
+    ],
+    "done_lines": [
+      "托你的福，村里近日安宁多了。"
+    ]
+  },
+  {
+    "id": "herb_gathering",
+    "title": "采集止血草",
+    "giver": "采药人",
+    "description": "采药人需要三株止血草配药，可在落霞村外围寻得。",
+    "objective": {
+      "type": "collect",
+      "target": "zhi_xue_cao",
+      "count": 3,
+      "consume": true
+    },
+    "rewards": {
+      "cultivation": 40,
+      "spirit_stones": 15,
+      "items": {
+        "qi_pill": 1
+      }
+    },
+    "offer_lines": [
+      "我正缺三株止血草配药，附近草坡便能寻到。",
+      "采来交给我，酬劳绝不会少。"
+    ],
+    "active_lines": [
+      "止血草叶缘泛红，采满三株再来找我。"
+    ],
+    "ready_lines": [
+      "正是这三株！药材够了，谢礼拿好。"
+    ],
+    "done_lines": [
+      "药已经配好了，日后行走山野多加小心。"
+    ]
+  }
+]

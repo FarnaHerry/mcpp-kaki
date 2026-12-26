@@ -118,6 +118,13 @@ void SignalBus::_bind_methods() {
 	                      PropertyInfo(Variant::STRING, "item_id"),
 	                      PropertyInfo(Variant::INT, "quantity")));
 
+	// ---- 任务（接取/进度/交付）----
+	ADD_SIGNAL(MethodInfo("quest_updated",
+	                      PropertyInfo(Variant::STRING, "quest_id"),
+	                      PropertyInfo(Variant::INT, "state")));
+	ADD_SIGNAL(MethodInfo("quest_completed",
+	                      PropertyInfo(Variant::STRING, "quest_id")));
+
 	// ---- 生死簿 / 地府 ----
 	ADD_SIGNAL(MethodInfo("lifespan_changed",
 	                      PropertyInfo(Variant::INT, "ledger_lifespan"),
@@ -225,6 +232,7 @@ void Localization::set_language(const String &p_lang) {
 void Localization::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_language", "lang"), &Localization::set_language);
 	ClassDB::bind_method(D_METHOD("get_language"), &Localization::get_language);
+	ClassDB::bind_method(D_METHOD("translate", "key"), &Localization::translate);
 }
 
 } // namespace godot

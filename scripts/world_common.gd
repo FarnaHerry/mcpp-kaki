@@ -262,6 +262,15 @@ static func _on_portal_prompt(text: String, show: bool, hint: Label) -> void:
 	hint.visible = show
 
 # ---- 内容 helper ----
+static func spawn_quest_npc(root: Node, pos: Vector2, quest_id: String) -> Node:
+	var npc = ClassDB.instantiate("NarrativeNode")
+	if not npc: return null
+	npc.name = "Quest_" + quest_id
+	npc.position = pos
+	npc.set("quest_id", quest_id)
+	root.add_child(npc)
+	return npc
+
 static func spawn_herb(root: Node, pos: Vector2, herb_id: String, qty: int) -> void:
 	var herb = ClassDB.instantiate("HerbNode")
 	if not herb: return

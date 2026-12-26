@@ -51,6 +51,9 @@ public:
 	String get_once_flag() const { return _once_flag; }
 	void set_color(const Color &p_color) { _color = p_color; }
 	Color get_color() const { return _color; }
+	// 任务 NPC：quest_id 非空时，对话行/接取/交付全部由 QuestSystem 按状态驱动。
+	void set_quest_id(const String &p_id) { _quest_id = p_id; }
+	String get_quest_id() const { return _quest_id; }
 
 	// 测试/脚本用：当前 overlay 是否打开、正显示的行文
 	bool is_overlay_open() const { return _overlay_open; }
@@ -69,6 +72,7 @@ private:
 	String _gm_method;
 	String _precheck_method;
 	String _once_flag;
+	String _quest_id;
 	Color _color = Color(0.9f, 0.8f, 0.4f, 1.0f);
 
 	// overlay 状态
@@ -76,6 +80,7 @@ private:
 	Label *_title_label = nullptr;
 	Label *_body_label = nullptr;
 	Label *_hint_label = nullptr;
+	Label *_quest_marker = nullptr;
 	bool _overlay_open = false;
 	bool _was_paused = false;
 	int _line_idx = 0;
