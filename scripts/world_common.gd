@@ -289,6 +289,9 @@ static func spawn_item_pickup(root: Node, pos: Vector2, item_id: String, qty: in
 	root.add_child(pickup)
 
 static func spawn_enemy(root: Node, pos: Vector2, color: Color, speed: float, detect_range: float, ename := "") -> Node:
+	# 城镇外框（含安全区）不刷怪；房间/洞天挂子场景，坐标重叠不拦截。
+	if root.get_tree() and root == root.get_tree().current_scene and TownTransitionZone.is_point_in_transition(pos):
+		return null
 	var enemy = ClassDB.instantiate("Enemy")
 	if not enemy: return null
 	if ename != "":
@@ -314,6 +317,9 @@ static func spawn_enemy(root: Node, pos: Vector2, color: Color, speed: float, de
 # 特殊标志（no_drops/show_hp_bar/is_soul_reaper）与 boss_died 连接、精灵缩放仍由调用点负责。
 # elite_tier/affix：显式精英化（0=普通）；未显式时按定义 elite_chance 自动掷词缀精英。
 static func spawn_enemy_by_id(root: Node, pos: Vector2, enemy_id: String, ename := "", elite_tier := 0, affix := "") -> Node:
+	# 与旧 spawn_enemy 同一防线：世界层城镇外框不刷怪，子场景房间豁免。
+	if root.get_tree() and root == root.get_tree().current_scene and TownTransitionZone.is_point_in_transition(pos):
+		return null
 	var enemy = ClassDB.instantiate("Enemy")
 	if not enemy: return null
 	if ename != "":
@@ -355,15 +361,23 @@ static func make_landmark(root: Node, x: float, y: float, text: String, color :=
 	root.add_child(l)
 	return l
 
-# ---- 城镇安全区（每洲城镇：敌人不索敌 + 玩家缓速休整 + NPC）----
+# ---- 城镇（外圈过渡区禁怪/纯背景；内圈安全区休整 + NPC）----
 # npcs: [{name,color,lines(PackedStringArray),heal(bool),dx(float)}]，heal 型 X=全恢复歇息
 static func create_town(root: Node, x: float, half_w: float, town_name: String, npcs: Array, ground_y := 238.0) -> void:
+	# 外框包含安全区，左右各扩 120px。房间/洞天不调用本函数，世界坐标隔离仅用于大陆层。
+	var transition = ClassDB.instantiate("TownTransitionZone")
+	transition.name = "TownTransition_" + town_name
+	transition.position = Vector2(x, ground_y - 90)
+	root.add_child(transition)
+	transition.call("setup", Vector2((half_w + 120.0) * 2.0, 180), town_name)
+	_create_town_transition_visuals(root, x, half_w, ground_y)
+
 	var zone = ClassDB.instantiate("SafeZone")
 	zone.name = "SafeZone_" + town_name
 	zone.position = Vector2(x, ground_y - 60)
 	root.add_child(zone)
 	zone.call("setup", Vector2(half_w * 2.0, 120), town_name)
-	# 村舍 ×2（分立两端，与 NPC 错位）+ 名牌
+	# 村舍 ×2（分立两端，与 NPC 错位）+ 名牌：城镇内容仍限内圈。
 	make_house(root, Vector2(x - half_w * 0.78, ground_y))
 	make_house(root, Vector2(x + half_w * 0.78, ground_y))
 	make_landmark(root, x - float(town_name.length()) * 7.0, ground_y - 158, town_name, Color(1.0, 0.85, 0.55, 1))
@@ -374,8 +388,24 @@ static func create_town(root: Node, x: float, half_w: float, town_name: String, 
 		root.add_child(npc)
 		npc.call("setup", str(d.get("name", "路人")), d.get("color", Color(0.5, 0.5, 0.62)), d.get("lines", []), bool(d.get("heal", false)))
 
-# 村舍（纯视觉：墙 + 屋顶 + 门）
+# 外圈只刷新背景类素材：道路/树木/灯柱，无敌人、NPC、采集物或交互设施。
+static func _create_town_transition_visuals(root: Node, x: float, half_w: float, ground_y: float) -> void:
+	var tv = load("res://scripts/art/town_visual.gd")
+	var outer := half_w + 120.0
+	var road_x := x - outer + 32.0
+	while road_x <= x + outer:
+		tv.call("attach", root, "road", Vector2(road_x, ground_y + 2), 0)
+		road_x += 64.0
+	for side in [-1, 1]:
+		tv.call("attach", root, "tree", Vector2(x + side * (half_w + 58.0), ground_y), -3)
+		tv.call("attach", root, "tree", Vector2(x + side * (half_w + 100.0), ground_y), -3)
+		tv.call("attach", root, "lantern", Vector2(x + side * (half_w + 14.0), ground_y), -1)
+
+# 村舍（优先像素素材；素材缺失时保留原墙/屋顶/门多边形回退）
 static func make_house(root: Node, base: Vector2) -> void:
+	var visual = load("res://scripts/art/town_visual.gd").call("attach", root, "house", base, -1)
+	if visual != null:
+		return
 	var wall = Polygon2D.new()
 	wall.name = "HouseWall"
 	wall.color = Color(0.42, 0.33, 0.24, 1)

@@ -1,5 +1,6 @@
 #include "safe_zone.h"
 
+#include "town_transition_zone.h"
 #include "../utils/text.h"
 
 #include <godot_cpp/classes/collision_shape2d.hpp>
@@ -101,6 +102,9 @@ void SafeZone::_on_body_exited(Node2D *p_body) {
 	if (p_body->get_name() != StringName("Player"))
 		return;
 	_player_inside = false;
+	// 离开内圈但仍在外圈：只是停止休整，不恢复敌袭提示；外圈出口负责最终警告。
+	if (TownTransitionZone::is_point_in_transition(p_body->get_global_position()))
+		return;
 	_say(LOC("已离开安全区，妖兽重新窥伺"), 1.5f);
 }
 

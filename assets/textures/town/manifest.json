@@ -1,0 +1,49 @@
+{
+  "generator": "tools/pixelart/town_sprites.py",
+  "sprites": {
+    "house": {
+      "anchor": [
+        32,
+        60
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "texture": "house.png"
+    },
+    "lantern": {
+      "anchor": [
+        12,
+        44
+      ],
+      "size": [
+        24,
+        48
+      ],
+      "texture": "lantern.png"
+    },
+    "road": {
+      "anchor": [
+        32,
+        11
+      ],
+      "size": [
+        64,
+        16
+      ],
+      "texture": "road.png"
+    },
+    "tree": {
+      "anchor": [
+        24,
+        60
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "texture": "tree.png"
+    }
+  }
+}

@@ -3,6 +3,7 @@
 #include "../core/enemy_database.h"
 #include "../utils/text.h"
 #include "safe_zone.h"
+#include "town_transition_zone.h"
 
 
 #include <cmath>
@@ -663,6 +664,26 @@ namespace godot {
 		if (Engine::get_singleton()->is_editor_hint() || !state_machine)
 			return;
 
+		// 城镇外框禁怪：误入者解除当前动作并沿最近水平出口自然离开。
+		// 仅世界层生效；房间/洞天父节点不是 current_scene，坐标重叠不受影响。
+		float town_exit = 0.0f;
+		if (get_parent() == get_tree()->get_current_scene() && !state_machine->is_state(EnemyStates::Death))
+			town_exit = TownTransitionZone::get_exit_direction_x(get_global_position());
+		if (town_exit != 0.0f) {
+			if (!state_machine->is_state(EnemyStates::Idle))
+				state_machine->transition_to(EnemyStates::Idle);
+			Vector2 vel = get_velocity();
+			vel.x = town_exit * Math::max(move_speed, 60.0f);
+			if (hover_movement()) {
+				vel.y = 0.0f;
+			} else {
+				vel.y += get_gravity() * p_delta;
+			}
+			set_velocity(vel);
+			move_and_slide();
+			return;
+		}
+
 		// 威压慑服：定身不动（跳过状态机），只受重力
 		if (_suppress_t > 0.0) {
 			Vector2 vel = get_velocity();
@@ -935,11 +956,14 @@ namespace godot {
 
 	bool Enemy::can_see_player() const {
 		if (!_player_target) return false;
-		// 城镇安全区：玩家或自身在区内均不索敌（chase 自然退回 idle/patrol）。
+		// 城镇安全区+过渡外框：玩家或自身在区内均不索敌。
+		// 玩家踏入外圈即让 chase/attack 退回 idle；误入敌人由 _physics_process 引导离开。
 		// 仅世界层生效——Portal 房间挂洲原点（坐标带重叠），房间内一律正常索敌。
 		if (_player_target->get_parent() == get_tree()->get_current_scene() &&
 				(SafeZone::is_point_safe(_player_target->get_global_position()) ||
-						SafeZone::is_point_safe(get_global_position())))
+						SafeZone::is_point_safe(get_global_position()) ||
+						TownTransitionZone::is_point_in_transition(_player_target->get_global_position()) ||
+						TownTransitionZone::is_point_in_transition(get_global_position())))
 			return false;
 		float dist = get_global_position().distance_to(_player_target->get_global_position());
 		return dist <= detection_radius;

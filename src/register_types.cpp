@@ -23,6 +23,7 @@ import mcpp_kaki.core;
 #include "nodes/narrative_node.h"
 #include "nodes/shop_keeper.h"
 #include "nodes/safe_zone.h"
+#include "nodes/town_transition_zone.h"
 #include "nodes/town_npc.h"
 #include "nodes/teleport_array.h"
 #include "nodes/item_pickup.h"
@@ -53,6 +54,7 @@ void initialize_mcpp_kaki_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(NarrativeNode);
 	GDREGISTER_CLASS(ShopKeeper);
 	GDREGISTER_CLASS(SafeZone);
+	GDREGISTER_CLASS(TownTransitionZone);
 	GDREGISTER_CLASS(TownNpc);
 	GDREGISTER_CLASS(TeleportArray);
 	GDREGISTER_CLASS(HitBox);
