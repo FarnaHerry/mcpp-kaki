@@ -17,13 +17,12 @@ bridge_dep_bmis() {
     local n=0 d pcm flat
     for d in target/*/*/pcm.cache; do
         [ -d "$d" ] || continue
-        for pcm in "$d"/*/*.pcm; do
-            [ -e "$pcm" ] || continue
+        while IFS= read -r -d '' pcm; do
             flat="$d/$(basename "$pcm")"
             [ -e "$flat" ] && continue
             ln -sfn "${pcm#"$d"/}" "$flat"
             n=$((n + 1))
-        done
+        done < <(find "$d" -mindepth 2 -type f -name '*.pcm' -print0)
     done
     echo "[mcpp-build] 已扁平化 $n 个依赖 BMI（缓存布局 workaround）"
 }
