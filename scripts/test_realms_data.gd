@@ -89,7 +89,6 @@ func _process(delta) -> bool:
 			_check(int(cult.call("get_max_energy")) == 9, "凡人经验上限=9")
 			_check(_feq(cult.call("get_damage_multiplier"), 1.0), "凡人攻乘区=1")
 			var raw = ClassDB.instantiate("CultivationSystem")
-			root.add_child(raw)
 			raw.call("set_realm", 2) # 筑基
 			_check(String(raw.call("get_realm_name")) == "筑基", "境界名=筑基（LOC 查键不破）")
 			_check(_feq(raw.call("get_max_mana"), 200.0), "筑基灵力底数=200")
