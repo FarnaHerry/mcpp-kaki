@@ -136,7 +136,10 @@ func _refresh():
 	_recipes = al.call("get_recipe_list")
 	var items: Array = []
 	for r in _recipes:
-		var cell := {"text": String(r["name"])}
+		var cell := {
+			"text": String(r["name"]),
+			"item_id": String(r.get("id", "")),
+		}
 		if bool(r["realm_locked"]):
 			cell["dim"] = true # 境界未达：灰显
 			cell["color"] = Color(0.5, 0.5, 0.5, 1.0)

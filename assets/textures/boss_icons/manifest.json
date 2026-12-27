@@ -1,0 +1,85 @@
+{
+  "bosses": {
+    "chi_tong_mo_lang": {
+      "col": 0,
+      "row": 0
+    },
+    "di_xin_huo_lin": {
+      "col": 1,
+      "row": 0
+    },
+    "gui_xu_xuan_gui": {
+      "col": 2,
+      "row": 0
+    },
+    "han_yuan_jun": {
+      "col": 3,
+      "row": 0
+    },
+    "jian_zhong_shou_ling": {
+      "col": 4,
+      "row": 0
+    },
+    "jiu_tian_lei_zun": {
+      "col": 0,
+      "row": 1
+    },
+    "ju_ling_shen": {
+      "col": 1,
+      "row": 1
+    },
+    "kun_peng_can_ling": {
+      "col": 2,
+      "row": 1
+    },
+    "long_wang_san_tai_zi": {
+      "col": 3,
+      "row": 1
+    },
+    "pan_si_da_xian": {
+      "col": 4,
+      "row": 1
+    },
+    "shou_ta_jin_gang": {
+      "col": 0,
+      "row": 2
+    },
+    "tai_qing_lu_ling": {
+      "col": 1,
+      "row": 2
+    },
+    "tian_fa_shi": {
+      "col": 2,
+      "row": 2
+    },
+    "wan_nian_bing_po": {
+      "col": 3,
+      "row": 2
+    },
+    "xin_yuan_shi_xiang": {
+      "col": 4,
+      "row": 2
+    },
+    "xuan_ming": {
+      "col": 0,
+      "row": 3
+    },
+    "xue_hai_xiu_luo_wang": {
+      "col": 1,
+      "row": 3
+    },
+    "you_gu_chi_long": {
+      "col": 2,
+      "row": 3
+    },
+    "zhen_shou_jiang": {
+      "col": 3,
+      "row": 3
+    }
+  },
+  "frame_size": 24,
+  "generator": "tools/pixelart/boss_icon_sprites.py",
+  "sheet": "boss_icons_sheet.png",
+  "sheet_cols": 5,
+  "sheet_rows": 4
+}

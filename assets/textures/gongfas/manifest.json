@@ -1,0 +1,45 @@
+{
+  "frame_size": 16,
+  "generator": "tools/pixelart/gongfa_icon_sprites.py",
+  "gongfas": {
+    "da_pin_tian_xian_jue": {
+      "col": 0,
+      "row": 0
+    },
+    "jin_gang_jue": {
+      "col": 1,
+      "row": 0
+    },
+    "long_xiang_gong": {
+      "col": 2,
+      "row": 0
+    },
+    "mang_niu_jin": {
+      "col": 0,
+      "row": 1
+    },
+    "tai_qing_jing": {
+      "col": 1,
+      "row": 1
+    },
+    "tai_xuan_jing": {
+      "col": 2,
+      "row": 1
+    },
+    "tie_bu_shan": {
+      "col": 0,
+      "row": 2
+    },
+    "tu_na_jue": {
+      "col": 1,
+      "row": 2
+    },
+    "zi_xia_gong": {
+      "col": 2,
+      "row": 2
+    }
+  },
+  "sheet": "gongfa_sheet.png",
+  "sheet_cols": 3,
+  "sheet_rows": 3
+}

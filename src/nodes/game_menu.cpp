@@ -5,6 +5,9 @@ module;
 #include <godot_cpp/classes/color_rect.hpp>
 #include <godot_cpp/classes/input_event.hpp>
 #include <godot_cpp/classes/label.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/classes/texture2d.hpp>
+#include <godot_cpp/classes/texture_rect.hpp>
 #include <godot_cpp/classes/canvas_layer.hpp>
 #include <godot_cpp/classes/polygon2d.hpp>
 #include <godot_cpp/classes/node2d.hpp>
@@ -56,6 +59,31 @@ import mcpp_kaki.utils;
 namespace godot {
 
 static const char *TAB_NAMES[] = { "个人信息", "背包", "能力", "功法", "技能", "法宝", "宗门", "云游", "熔炼炉", "任务", "设置", "图鉴" };
+
+static Ref<Texture2D> _load_icon_tex(const String &p_path) {
+	if (p_path.is_empty())
+		return Ref<Texture2D>();
+	ResourceLoader *loader = ResourceLoader::get_singleton();
+	if (!loader || !loader->exists(p_path))
+		return Ref<Texture2D>();
+	return loader->load(p_path);
+}
+
+static TextureRect *_make_icon_rect(Node *p_parent, std::vector<CanvasItem *> &p_nodes,
+		const Ref<Texture2D> &p_tex, const Vector2 &p_pos, const Vector2 &p_size) {
+	if (!p_tex.is_valid())
+		return nullptr;
+	TextureRect *tr = memnew(TextureRect);
+	tr->set_texture(p_tex);
+	tr->set_expand_mode(TextureRect::EXPAND_IGNORE_SIZE);
+	tr->set_stretch_mode(TextureRect::STRETCH_KEEP_ASPECT_CENTERED);
+	tr->set_mouse_filter(Control::MOUSE_FILTER_IGNORE);
+	tr->set_position(p_pos);
+	tr->set_size(p_size);
+	p_parent->add_child(tr);
+	p_nodes.push_back(tr);
+	return tr;
+}
 
 void GameMenu::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("reload_keybinds"), &GameMenu::reload_keybinds);
@@ -385,6 +413,7 @@ void GameMenu::_build_ability_page() {
 				continue;
 			bool unlocked = def->innate || (am && am->has_ability(StringName(def->id)));
 			Dictionary cell;
+			cell["icon_path"] = "res://assets/textures/abilities/ability_" + String(def->id) + ".png";
 			if (unlocked) {
 				cell["text"] = LOC("✓") + LOC(def->name);
 				cell["color"] = Color(0.55f, 0.95f, 0.55f, 1.0f);
@@ -500,14 +529,26 @@ void GameMenu::_build_gongfa_page() {
 	add_line(LOC("— 炼体 —"), 70.0f, 60.0f, 10, head_c);
 	Color body_line1_c = body_c;
 	PackedStringArray body_lines = slot_text(GongfaSystem::SCHOOL_BODY, body_line1_c);
+	float body_text_x = 70.0f;
+	if (gf && !gf->get_slot(GongfaSystem::SCHOOL_BODY).empty()) {
+		Ref<Texture2D> btex = _load_icon_tex("res://assets/textures/gongfas/gongfa_" + String(gf->get_slot(GongfaSystem::SCHOOL_BODY).id) + ".png");
+		if (_make_icon_rect(this, _page_nodes, btex, Vector2(70.0f, 75.0f), Vector2(16.0f, 16.0f)))
+			body_text_x = 90.0f;
+	}
 	for (int i = 0; i < body_lines.size(); i++) {
-		add_line(body_lines[i], 70.0f, 76.0f + i * 14, 9, i == 0 ? body_line1_c : body_c);
+		add_line(body_lines[i], body_text_x, 76.0f + i * 14, 9, i == 0 ? body_line1_c : body_c);
 	}
 	add_line(LOC("— 练气 —"), 280.0f, 60.0f, 10, head_c);
 	Color qi_line1_c = body_c;
 	PackedStringArray qi_lines = slot_text(GongfaSystem::SCHOOL_QI, qi_line1_c);
+	float qi_text_x = 280.0f;
+	if (gf && !gf->get_slot(GongfaSystem::SCHOOL_QI).empty()) {
+		Ref<Texture2D> qtex = _load_icon_tex("res://assets/textures/gongfas/gongfa_" + String(gf->get_slot(GongfaSystem::SCHOOL_QI).id) + ".png");
+		if (_make_icon_rect(this, _page_nodes, qtex, Vector2(280.0f, 75.0f), Vector2(16.0f, 16.0f)))
+			qi_text_x = 300.0f;
+	}
 	for (int i = 0; i < qi_lines.size(); i++) {
-		add_line(qi_lines[i], 280.0f, 76.0f + i * 14, 9, i == 0 ? qi_line1_c : body_c);
+		add_line(qi_lines[i], qi_text_x, 76.0f + i * 14, 9, i == 0 ? qi_line1_c : body_c);
 	}
 
 	// 加成总览
@@ -661,6 +702,9 @@ void GameMenu::_build_skill_page() {
 			Dictionary cell;
 			cell["text"] = LOC(String(k.get("name", "")));
 			cell["color"] = type_color(int(k.get("type", 0)));
+			String sid = String(k.get("id", ""));
+			if (!sid.is_empty())
+				cell["icon_path"] = "res://assets/textures/skills/skill_" + sid + ".png";
 			items.push_back(cell);
 		}
 		GridList *grid = memnew(GridList);
@@ -689,6 +733,9 @@ void GameMenu::_build_skill_page() {
 			cell["text"] = LOC(String(k.get("name", ""))) + LOC(" ") + LOC(PAS_NAMES[ps]) +
 				LOC("+") + String::num_int64(pct) + LOC("%");
 			cell["color"] = Color(0.7f, 0.9f, 0.7f, 1.0f);
+			String sid = String(k.get("id", ""));
+			if (!sid.is_empty())
+				cell["icon_path"] = "res://assets/textures/skills/skill_" + sid + ".png";
 			pas_items.push_back(cell);
 		}
 		if (pas_items.is_empty()) {
@@ -821,6 +868,9 @@ void GameMenu::_build_artifact_page() {
 					cell["text"] = String("[") + KEYS[i] + "] " + LOC(String(info.get("name", ""))) +
 						LOC(" ×") + String::num(float(info.get("coeff", 1.0f)), 2);
 					cell["color"] = i == 0 ? benming_c : body_c;
+					String aid = String(info.get("id", ""));
+					if (!aid.is_empty())
+						cell["icon_path"] = "res://assets/textures/artifacts/artifact_" + aid + ".png";
 				}
 			}
 			slot_items.push_back(cell);
@@ -870,6 +920,9 @@ void GameMenu::_build_artifact_page() {
 				}
 			}
 		}
+		_make_icon_rect(this, _page_nodes,
+				_load_icon_tex("res://assets/textures/artifacts/artifact_" + String(sel_id) + ".png"),
+				Vector2(110.0f, 121.0f), Vector2(16.0f, 16.0f));
 		add_line(detail, 130.0f, 124.0f, 9, sel_c);
 
 		// 温养进度行（选中项）
@@ -897,6 +950,9 @@ void GameMenu::_build_artifact_page() {
 			cell["text"] = txt;
 			cell["color"] = int(k.get("kind", 0)) == int(ArtifactSystem::KIND_ATTACK)
 				? Color(0.9f, 0.9f, 0.9f, 1.0f) : Color(0.7f, 0.9f, 0.7f, 1.0f);
+			String aid = String(oid);
+			if (!aid.is_empty())
+				cell["icon_path"] = "res://assets/textures/artifacts/artifact_" + aid + ".png";
 			items.push_back(cell);
 		}
 		GridList *grid = memnew(GridList);
@@ -1065,6 +1121,9 @@ void GameMenu::_build_sect_page() {
 	if (sect && sect->in_sect()) {
 		// 已入门：信息总览
 		Dictionary info = sect->get_sect_info();
+		_make_icon_rect(this, _page_nodes,
+				_load_icon_tex("res://assets/textures/sects/sect_" + String(info.get("id", "")) + ".png"),
+				Vector2(42.0f, 56.0f), Vector2(24.0f, 24.0f));
 		add_line(String(info["name"]) + LOC("  ") + String(info["rank_name"]), 70.0f, 58.0f, 11, head_c);
 		add_line(String(info["desc"]), 70.0f, 76.0f, 8, dim_c);
 		int contrib = info["contribution"];
@@ -1109,6 +1168,9 @@ void GameMenu::_build_sect_page() {
 			Dictionary c = list[i];
 			bool is_sel = (i == _sect_sel);
 			float y = 76.0f + i * 34;
+			_make_icon_rect(this, _page_nodes,
+					_load_icon_tex("res://assets/textures/sects/sect_" + String(c.get("id", "")) + ".png"),
+					Vector2(42.0f, y), Vector2(24.0f, 24.0f));
 			add_line((is_sel ? LOC("▶ ") : LOC("  ")) + String(c["name"]), 70.0f, y, 10, is_sel ? sel_c : body_c);
 			add_line(LOC("    ") + String(c["desc"]) + LOC("  ") + LOC(BONUS_LINE[i]), 70.0f, y + 14, 8, dim_c);
 		}
@@ -1683,6 +1745,7 @@ void GameMenu::_build_forge_alchemy() {
 		Dictionary r = recipes[i];
 		Dictionary cell;
 		cell["text"] = String(r["name"]);
+		cell["item_id"] = String(r.get("id", ""));
 		bool locked = bool(r["realm_locked"]);
 		bool can = bool(r["can_craft"]);
 		if (locked) {
@@ -1709,7 +1772,12 @@ void GameMenu::_build_forge_alchemy() {
 	Dictionary selr = recipes[_forge_sel];
 	String detail = LOC(String(selr["name"])) + LOC("  ") + LOC(String(selr["effect"]));
 	if (bool(selr["realm_locked"])) detail += LOC("  （金丹起）");
-	add_line(detail, 80.0f, 170.0f, 9, sel_c);
+	float detail_x = 80.0f;
+	if (_make_icon_rect(this, _page_nodes,
+			_load_icon_tex("res://assets/textures/items/item_" + String(selr.get("id", "")) + ".png"),
+			Vector2(80.0f, 167.0f), Vector2(16.0f, 16.0f)))
+		detail_x = 100.0f;
+	add_line(detail, detail_x, 170.0f, 9, sel_c);
 	String mat_line = LOC("材料 ");
 	Array mats = selr["mats"];
 	for (int j = 0; j < mats.size(); j++) {
@@ -1756,22 +1824,35 @@ void GameMenu::_build_forge_equip() {
 
 	_forge_sel = CLAMP(_forge_sel, 0, recipe_count - 1);
 
-	// 铸造列表
-	add_line(LOC("— 装备铸造 —"), 80.0f, 56.0f, 10, head_c);
-	for (int i = 0; i < recipe_count; i++) {
+	// 铸造列表（>5 条时紧凑行距 20px，>8 条时跟随选中项滚动窗口，保证不越过底栏）
+	add_line(LOC("— 装备铸造 —"), 80.0f, 54.0f, 10, head_c);
+	const bool compact = recipe_count > 5;
+	const float start_y = compact ? 72.0f : 76.0f;
+	const float row_step = compact ? 20.0f : 22.0f;
+	const float mat_dy = compact ? 9.0f : 10.0f;
+	const int max_vis = 8;
+	int start_idx = 0;
+	if (recipe_count > max_vis) {
+		start_idx = CLAMP(_forge_sel - max_vis / 2, 0, recipe_count - max_vis);
+	}
+	const int end_idx = Math::min(recipe_count, start_idx + max_vis);
+	for (int i = start_idx; i < end_idx; i++) {
 		const SmithCastRecipe &r = recipes[i];
 		bool is_sel = (i == _forge_sel);
 		int have1 = inv ? inv->get_item_count(StringName(r.mat1_id.c_str())) : 0;
 		int have2 = inv ? inv->get_item_count(StringName(r.mat2_id.c_str())) : 0;
 		bool enough = have1 >= r.mat1_qty && have2 >= r.mat2_qty;
-		float y = 76.0f + i * 22;
+		float y = start_y + (i - start_idx) * row_step;
+		_make_icon_rect(this, _page_nodes,
+				_load_icon_tex("res://assets/textures/items/item_" + String(r.result_id.c_str()) + ".png"),
+				Vector2(60.0f, y + 1.0f), Vector2(16.0f, 16.0f));
 		String prefix = is_sel ? LOC("▶ ") : LOC("  ");
 		add_line(prefix + LOC(r.result_name.c_str()), 80.0f, y, 9, is_sel ? sel_c : (enough ? body_c : dim_c));
 		String mat = LOC(r.mat1_name.c_str()) + LOC("×") + String::num_int64(r.mat1_qty) +
 			LOC("(") + String::num_int64(have1) + LOC(") + ") +
 			LOC(r.mat2_name.c_str()) + LOC("×") + String::num_int64(r.mat2_qty) +
 			LOC("(") + String::num_int64(have2) + LOC(")");
-		add_line(mat, 100.0f, y + 10, 8, is_sel ? (enough ? ok_c : bad_c) : dim_c);
+		add_line(mat, 100.0f, y + mat_dy, 8, is_sel ? (enough ? ok_c : bad_c) : dim_c);
 	}
 
 	// 结果提示
@@ -1811,15 +1892,28 @@ void GameMenu::_build_forge_artifact() {
 
 	_forge_sel = CLAMP(_forge_sel, 0, recipe_count - 1);
 
-	add_line(LOC("— 法宝铸造 —"), 80.0f, 56.0f, 10, head_c);
-	for (int i = 0; i < recipe_count; i++) {
+	add_line(LOC("— 法宝铸造 —"), 80.0f, 54.0f, 10, head_c);
+	const bool compact = recipe_count > 5;
+	const float start_y = compact ? 72.0f : 76.0f;
+	const float row_step = compact ? 20.0f : 22.0f;
+	const float mat_dy = compact ? 9.0f : 10.0f;
+	const int max_vis = 8;
+	int start_idx = 0;
+	if (recipe_count > max_vis) {
+		start_idx = CLAMP(_forge_sel - max_vis / 2, 0, recipe_count - max_vis);
+	}
+	const int end_idx = Math::min(recipe_count, start_idx + max_vis);
+	for (int i = start_idx; i < end_idx; i++) {
 		const SmithCastRecipe &r = recipes[i];
 		bool is_sel = (i == _forge_sel);
 		int have1 = inv ? inv->get_item_count(StringName(r.mat1_id.c_str())) : 0;
 		int have2 = inv ? inv->get_item_count(StringName(r.mat2_id.c_str())) : 0;
 		bool enough = have1 >= r.mat1_qty && have2 >= r.mat2_qty;
 		bool already_owned = arts && arts->is_owned(StringName(r.result_id.c_str()));
-		float y = 76.0f + i * 22;
+		float y = start_y + (i - start_idx) * row_step;
+		_make_icon_rect(this, _page_nodes,
+				_load_icon_tex("res://assets/textures/artifacts/artifact_" + String(r.result_id.c_str()) + ".png"),
+				Vector2(60.0f, y + 1.0f), Vector2(16.0f, 16.0f));
 		String prefix = is_sel ? LOC("▶ ") : LOC("  ");
 		String name = LOC(r.result_name.c_str());
 		if (already_owned) name += LOC("（已拥有）");
@@ -1828,7 +1922,7 @@ void GameMenu::_build_forge_artifact() {
 			LOC("(") + String::num_int64(have1) + LOC(") + ") +
 			LOC(r.mat2_name.c_str()) + LOC("×") + String::num_int64(r.mat2_qty) +
 			LOC("(") + String::num_int64(have2) + LOC(")");
-		add_line(mat, 100.0f, y + 10, 8, is_sel ? (enough ? ok_c : bad_c) : dim_c);
+		add_line(mat, 100.0f, y + mat_dy, 8, is_sel ? (enough ? ok_c : bad_c) : dim_c);
 	}
 
 	if (!_forge_msg.is_empty()) {
@@ -1933,9 +2027,18 @@ void GameMenu::_build_forge_upgrade() {
 		can_upgrade = cs->can_afford(cur_cost) && inv->get_item_count(StringName(enh.cost_item_id.c_str())) >= enh.cost_item_qty;
 	}
 
-	for (int i = 0; i < count; i++) {
+	const int max_vis = 5;
+	int start_idx = 0;
+	if (count > max_vis) {
+		start_idx = CLAMP(_forge_sel - max_vis / 2, 0, count - max_vis);
+	}
+	const int end_idx = Math::min(count, start_idx + max_vis);
+	for (int i = start_idx; i < end_idx; i++) {
 		bool is_sel = (i == _forge_sel);
-		float y = 76.0f + i * 20;
+		float y = 76.0f + (i - start_idx) * 20;
+		_make_icon_rect(this, _page_nodes,
+				_load_icon_tex("res://assets/textures/items/item_" + String(equips[i].id) + ".png"),
+				Vector2(60.0f, y + 1.0f), Vector2(16.0f, 16.0f));
 		String prefix = is_sel ? LOC("▶ ") : LOC("  ");
 		int bonus = equips[i].extra_atk + equips[i].extra_def;
 		bool capped = bonus >= enh.max_bonus;
@@ -2464,6 +2567,11 @@ void GameMenu::_build_bestiary_page() {
 		_bestiary_entry_detail(id, _bestiary_cat, name, desc);
 		Dictionary cell;
 		cell["text"] = name;
+		if (_bestiary_cat == 1) {
+			cell["icon_path"] = "res://assets/textures/boss_icons/boss_" + id + ".png";
+		} else {
+			cell["item_id"] = id;
+		}
 		// 有备注标记的条目加前缀色
 		String note = p->get_note(id);
 		if (!note.is_empty()) {
@@ -2483,13 +2591,20 @@ void GameMenu::_build_bestiary_page() {
 	grid->set_selected(_bestiary_sel);
 	_page_nodes.push_back(grid);
 
-	// 选中条目详情行
+	// 选中条目详情行 + 放大预览图标（24×24）
+	float bestiary_detail_x = 40.0f;
 	{
 		String id = seen_ids[_bestiary_sel];
+		String preview_path = (_bestiary_cat == 1)
+			? ("res://assets/textures/boss_icons/boss_" + id + ".png")
+			: ("res://assets/textures/items/item_" + id + ".png");
+		if (_make_icon_rect(this, _page_nodes, _load_icon_tex(preview_path),
+				Vector2(40.0f, 169.0f), Vector2(24.0f, 24.0f)))
+			bestiary_detail_x = 70.0f;
 		String name, desc;
 		_bestiary_entry_detail(id, _bestiary_cat, name, desc);
 		String detail = name + LOC("  ") + desc;
-		add_line(detail, 40.0f, 170.0f, 9, sel_c);
+		add_line(detail, bestiary_detail_x, 170.0f, 9, sel_c);
 	}
 
 	// 备注行（选中条目）
@@ -2502,7 +2617,7 @@ void GameMenu::_build_bestiary_page() {
 		} else {
 			note_line += LOC(note);
 		}
-		add_line(note_line, 40.0f, 184.0f, 8, dim_c);
+		add_line(note_line, bestiary_detail_x, 184.0f, 8, dim_c);
 	}
 
 	// 提示信息

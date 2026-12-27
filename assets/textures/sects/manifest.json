@@ -1,0 +1,25 @@
+{
+  "frame_size": 24,
+  "generator": "tools/pixelart/sect_emblem_sprites.py",
+  "sects": {
+    "kunlun": {
+      "col": 0,
+      "row": 0
+    },
+    "moluo": {
+      "col": 1,
+      "row": 0
+    },
+    "penglai": {
+      "col": 2,
+      "row": 0
+    },
+    "shushan": {
+      "col": 3,
+      "row": 0
+    }
+  },
+  "sheet": "sect_sheet.png",
+  "sheet_cols": 4,
+  "sheet_rows": 1
+}

@@ -8,6 +8,9 @@ module;
 #include <godot_cpp/classes/font.hpp>
 #include <godot_cpp/classes/input_event.hpp>
 #include <godot_cpp/classes/label.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/classes/texture2d.hpp>
+#include <godot_cpp/classes/texture_rect.hpp>
 #include <godot_cpp/classes/canvas_layer.hpp>
 #include <godot_cpp/classes/polygon2d.hpp>
 #include <godot_cpp/classes/node2d.hpp>
@@ -115,6 +118,14 @@ void GameHUD::_ready() {
 	_create_ledger_overlay();
 	_create_fullness_bar();
 	_create_pickup_notify();
+
+    // Buff 图标行（生命条下方小行，紧邻 BuffLabel 左侧）
+    _buff_icon_row = memnew(Control);
+    _buff_icon_row->set_name("BuffIconRow");
+    _buff_icon_row->set_position(Vector2(BAR_X, XP_BAR_Y + BAR_HEIGHT + 1.0f));
+    _buff_icon_row->set_mouse_filter(Control::MOUSE_FILTER_IGNORE);
+    _buff_icon_row->set_visible(false);
+    add_child(_buff_icon_row);
 
     // Buff 行（生命条下方小行）
     _buff_label = memnew(Label);
@@ -407,15 +418,29 @@ void GameHUD::_create_skill_bar() {
         add_child(slot);
         _skill_bar_nodes.push_back(slot);
 
+        TextureRect *icon = memnew(TextureRect);
+        icon->set_name(TXT("SkillIcon") + String::num_int64(i));
+        icon->set_position(Vector2(2.0f, 2.0f));
+        icon->set_size(Vector2(16.0f, 16.0f));
+        icon->set_expand_mode(TextureRect::EXPAND_IGNORE_SIZE);
+        icon->set_stretch_mode(TextureRect::STRETCH_KEEP_ASPECT_CENTERED);
+        icon->set_mouse_filter(Control::MOUSE_FILTER_IGNORE);
+        icon->set_visible(false);
+        slot->add_child(icon);
+        _skill_icon_rects.push_back(icon);
+        _skill_icon_paths.push_back(String());
+
         Label *key = memnew(Label);
         key->set_text(SLOTS[i].key); // ASCII 键名无需 TXT
         key->add_theme_font_size_override("font_size", 8);
         key->add_theme_color_override("font_color", Color(0.75f, 0.75f, 0.75f, 0.9f));
+        key->add_theme_color_override("font_outline_color", Color(0.0f, 0.0f, 0.0f, 0.85f));
+        key->add_theme_constant_override("outline_size", 1);
         key->set_position(Vector2(x + 1, y + 1));
         add_child(key);
         _skill_bar_nodes.push_back(key);
 
-        // 技能名（槽中央，空槽显示 ·；名字取首字，像素屏宽所限）
+        // 技能名（槽中央，有图标时隐藏，空槽显示 ·，无图标时退回首字）
         Label *name = memnew(Label);
         name->set_text(LOC("·"));
         name->add_theme_font_size_override("font_size", 8);
@@ -430,6 +455,8 @@ void GameHUD::_create_skill_bar() {
         cd->set_text("");
         cd->add_theme_font_size_override("font_size", 7);
         cd->add_theme_color_override("font_color", Color(1.0f, 0.9f, 0.4f, 0.95f));
+        cd->add_theme_color_override("font_outline_color", Color(0.0f, 0.0f, 0.0f, 0.85f));
+        cd->add_theme_constant_override("outline_size", 1);
         cd->set_position(Vector2(x + 10, y + 12));
         add_child(cd);
         _skill_bar_nodes.push_back(cd);
@@ -610,7 +637,11 @@ void GameHUD::_layout_left_column() {
     }
     y -= ROW_STEP;
     // buff
-    if (_buff_label) _buff_label->set_position(Vector2(bx, y + 4.0f));
+    if (_buff_icon_row) _buff_icon_row->set_position(Vector2(bx, y - 1.0f));
+    if (_buff_label) {
+        Vector2 lp = _buff_label->get_position();
+        _buff_label->set_position(Vector2(lp.x, y + 4.0f));
+    }
     y -= ROW_STEP;
     // 法则（化神解锁才显示）
     if (_law_shown && _law_bg) {
@@ -769,14 +800,18 @@ void GameHUD::_on_language_changed(const String &p_locale) {
 void GameHUD::on_buffs_changed(const Array &p_active) {
     _buffs = p_active.duplicate(true);
     _buff_refresh = 0.0f; // 立即重绘
-    if (_buffs.is_empty() && _buff_label) {
-        _buff_label->set_visible(false);
+    if (_buffs.is_empty()) {
+        if (_buff_label) _buff_label->set_visible(false);
+        if (_buff_icon_row) _buff_icon_row->set_visible(false);
     }
 }
 
 void GameHUD::_update_buff_label(double p_delta) {
     if (!_buff_label) return;
-    if (_buffs.is_empty()) return;
+    if (_buffs.is_empty()) {
+        if (_buff_icon_row) _buff_icon_row->set_visible(false);
+        return;
+    }
 
     // 本地倒计时（apply/到期时 buffs_changed 会重新同步，漂移可接受）
     for (int i = (int)_buffs.size() - 1; i >= 0; i--) {
@@ -791,6 +826,7 @@ void GameHUD::_update_buff_label(double p_delta) {
     }
     if (_buffs.is_empty()) {
         _buff_label->set_visible(false);
+        if (_buff_icon_row) _buff_icon_row->set_visible(false);
         return;
     }
 
@@ -798,12 +834,48 @@ void GameHUD::_update_buff_label(double p_delta) {
     if (_buff_refresh > 0.0f) return;
     _buff_refresh = 0.5f; // 0.5s 重绘一次足够
 
+    // Buff 图标横排（复用 TextureRect 池，避免每 0.5s 反复分配/释放）
+    int shown_icons = 0;
+    if (_buff_icon_row) {
+        ResourceLoader *loader = ResourceLoader::get_singleton();
+        for (int i = 0; i < _buffs.size(); i++) {
+            Dictionary d = _buffs[i];
+            String id = d.get("id", String());
+            if (id.is_empty()) continue;
+            String path = "res://assets/textures/buffs/" + id + ".png";
+            if (!loader || !loader->exists(path)) continue;
+            Ref<Texture2D> tex = loader->load(path);
+            if (!tex.is_valid()) continue;
+            if (shown_icons >= (int)_buff_icons.size()) {
+                TextureRect *tr = memnew(TextureRect);
+                tr->set_expand_mode(TextureRect::EXPAND_IGNORE_SIZE);
+                tr->set_stretch_mode(TextureRect::STRETCH_KEEP_ASPECT_CENTERED);
+                tr->set_mouse_filter(Control::MOUSE_FILTER_IGNORE);
+                tr->set_size(Vector2(14.0f, 14.0f));
+                _buff_icon_row->add_child(tr);
+                _buff_icons.push_back(tr);
+            }
+            TextureRect *tr = _buff_icons[shown_icons];
+            tr->set_texture(tex);
+            tr->set_position(Vector2(shown_icons * 16.0f, 0.0f));
+            tr->set_visible(true);
+            shown_icons++;
+        }
+        for (int i = shown_icons; i < (int)_buff_icons.size(); i++) {
+            if (_buff_icons[i]) _buff_icons[i]->set_visible(false);
+        }
+        _buff_icon_row->set_visible(_hud_visible && shown_icons > 0);
+    }
+
     String text;
     for (int i = 0; i < _buffs.size(); i++) {
         Dictionary d = _buffs[i];
         if (i > 0) text += "  ";
         text += LOC(String(d["name"])) + " " + String::num_int64((int64_t)Math::ceil(float(d["remaining"]))) + "s";
     }
+    float label_x = BAR_X + (shown_icons > 0 ? shown_icons * 16.0f + 2.0f : 0.0f);
+    Vector2 lp = _buff_label->get_position();
+    _buff_label->set_position(Vector2(label_x, lp.y));
     _buff_label->set_text(text);
     _buff_label->set_visible(_hud_visible);
 }
@@ -1008,38 +1080,81 @@ void GameHUD::_update_skill_bar() {
     }
     int page = _player->get_skill_page();
     if (_page_badge)
-        _page_badge->set_visible(page == 1);
+        _page_badge->set_visible(_hud_visible && page == 1);
     // 槽 i 的数据源：法宝页且对应下行 A~H（slot 6..11）→ 法宝槽 0..5；其余 → 技能槽
     SkillSystem *skills = _player->get_skills();
     ArtifactSystem *arts = _player->get_artifacts();
+    ResourceLoader *loader = ResourceLoader::get_singleton();
     for (int i = 0; i < (int)_skill_name_labels.size(); i++) {
+        TextureRect *icon = (i < (int)_skill_icon_rects.size()) ? _skill_icon_rects[i] : nullptr;
+        auto clear_icon = [&]() {
+            if (icon) {
+                if (i < (int)_skill_icon_paths.size())
+                    _skill_icon_paths[i] = String();
+                icon->set_texture(Ref<Texture2D>());
+                icon->set_visible(false);
+                icon->set_modulate(Color(1.0f, 1.0f, 1.0f, 1.0f));
+            }
+        };
         bool artifact_side = (page == 1 && i >= 6 && i < 12); // 下行 ASDFGH
         int art_slot = i - 6;
         Dictionary info = artifact_side
             ? (arts ? arts->get_slot_info(art_slot) : Dictionary())
             : (skills ? skills->get_slot_info(i) : Dictionary());
         if (info.is_empty() || info.has("locked")) {
+            clear_icon();
             _skill_name_labels[i]->set_text(info.has("locked") ? LOC("×") : LOC("·"));
+            _skill_name_labels[i]->add_theme_color_override("font_color", Color(1.0f, 1.0f, 1.0f, 0.95f));
+            _skill_name_labels[i]->set_visible(_hud_visible);
             _skill_cd_labels[i]->set_text("");
             continue;
         }
         // 渡劫「只带本命法宝」：次要法宝灰显（×）
         if (info.has("tribulation_off")) {
+            clear_icon();
             _skill_name_labels[i]->set_text(LOC("×"));
             _skill_name_labels[i]->add_theme_color_override("font_color", Color(1, 1, 1, 0.35f));
+            _skill_name_labels[i]->set_visible(_hud_visible);
             _skill_cd_labels[i]->set_text("");
             continue;
         }
+        String entry_id = info.get("id", "");
+        String icon_path;
+        if (!entry_id.is_empty()) {
+            icon_path = artifact_side
+                ? ("res://assets/textures/artifacts/artifact_" + entry_id + ".png")
+                : ("res://assets/textures/skills/skill_" + entry_id + ".png");
+        }
+        if (icon && i < (int)_skill_icon_paths.size() && _skill_icon_paths[i] != icon_path) {
+            _skill_icon_paths[i] = icon_path;
+            Ref<Texture2D> tex;
+            if (!icon_path.is_empty() && loader && loader->exists(icon_path))
+                tex = loader->load(icon_path);
+            icon->set_texture(tex);
+        }
+        bool has_icon = icon && icon->get_texture().is_valid();
+        if (icon)
+            icon->set_visible(has_icon);
+
         String name = info.get("name", "");
         _skill_name_labels[i]->set_text(name.is_empty() ? LOC("·") : name.substr(0, 1));
+        _skill_name_labels[i]->set_visible(_hud_visible && !has_icon);
+
         double rem = double(info.get("cd_remaining", 0.0));
+        if (icon && has_icon) {
+            icon->set_modulate(rem > 0.0
+                ? Color(0.45f, 0.45f, 0.45f, 0.85f)
+                : Color(1.0f, 1.0f, 1.0f, 1.0f));
+        }
         Color ready_c = artifact_side ? Color(1.0f, 0.85f, 0.4f, 0.95f) : Color(1, 1, 1, 0.95f);
         if (rem > 0.05) {
             _skill_cd_labels[i]->set_text(String::num(rem, 1));
-            _skill_name_labels[i]->add_theme_color_override("font_color", Color(1, 1, 1, 0.4f));
+            _skill_name_labels[i]->add_theme_color_override("font_color",
+                has_icon ? Color(1, 1, 1, 0.0f) : Color(1, 1, 1, 0.4f));
         } else {
             _skill_cd_labels[i]->set_text("");
-            _skill_name_labels[i]->add_theme_color_override("font_color", ready_c);
+            _skill_name_labels[i]->add_theme_color_override("font_color",
+                has_icon ? Color(1, 1, 1, 0.0f) : ready_c);
         }
     }
 }
@@ -1079,6 +1194,16 @@ GameHUD::BossBarUi *GameHUD::_create_boss_bar_item() {
     bar.name_label->set_visible(false);
     add_child(bar.name_label);
 
+    bar.portrait = memnew(TextureRect);
+    bar.portrait->set_name("BossPortrait");
+    bar.portrait->set_position(Vector2(x - 24.0f, 8.0f + (H - 20.0f) * 0.5f));
+    bar.portrait->set_size(Vector2(20.0f, 20.0f));
+    bar.portrait->set_expand_mode(TextureRect::EXPAND_IGNORE_SIZE);
+    bar.portrait->set_stretch_mode(TextureRect::STRETCH_KEEP_ASPECT_CENTERED);
+    bar.portrait->set_mouse_filter(Control::MOUSE_FILTER_IGNORE);
+    bar.portrait->set_visible(false);
+    add_child(bar.portrait);
+
     return &_boss_bars.back();
 }
 
@@ -1090,15 +1215,24 @@ GameHUD::BossBarUi *GameHUD::_find_boss_bar(const String &p_name) {
 }
 
 void GameHUD::_relayout_boss_bars() {
-    // 任意数量：自上而下排列，血条 11px/条（名字在条内居中）
+    // 任意数量：自上而下排列；若任一条带头像则拉大行距避免 20×20 头像重叠
     const float W = 240.0f, H = 11.0f;
     const float x = (_vw - W) * 0.5f;
+    bool has_any_portrait = false;
+    for (const BossBarUi &b : _boss_bars) {
+        if (b.portrait && b.portrait->get_texture().is_valid()) {
+            has_any_portrait = true;
+            break;
+        }
+    }
+    const float step = has_any_portrait ? 22.0f : 14.0f;
     for (int i = 0; i < (int)_boss_bars.size(); i++) {
         BossBarUi &b = _boss_bars[i];
-        float y = 8.0f + (float)i * 14.0f;
+        float y = 8.0f + (float)i * step;
         if (b.bg) b.bg->set_position(Vector2(x, y));
         if (b.fill) b.fill->set_position(Vector2(x, y));
         if (b.name_label) _position_boss_name(&b, x, y);
+        if (b.portrait) b.portrait->set_position(Vector2(x - 24.0f, y + (H - 20.0f) * 0.5f));
     }
 }
 
@@ -1126,6 +1260,19 @@ void GameHUD::on_boss_fight_update(const String &p_name, double p_current, doubl
         bar = _create_boss_bar_item();
         bar->name = p_name;
         bar->realm_tag = _boss_realm_tag(p_name); // 建条时解析一次缓存（Boss realm 战内不变）
+        // 建条时加载 Boss 头像（按 enemy_id 查找 boss_icons/boss_<id>.png，缺失则留空隐藏）
+        if (bar->portrait) {
+            String eid = _boss_enemy_id(p_name);
+            if (!eid.is_empty()) {
+                String path = "res://assets/textures/boss_icons/boss_" + eid + ".png";
+                ResourceLoader *loader = ResourceLoader::get_singleton();
+                if (loader && loader->exists(path)) {
+                    Ref<Texture2D> tex = loader->load(path);
+                    if (tex.is_valid())
+                        bar->portrait->set_texture(tex);
+                }
+            }
+        }
         _relayout_boss_bars();
     }
     float frac = Math::clamp(float(p_current / p_max), 0.0f, 1.0f);
@@ -1140,6 +1287,8 @@ void GameHUD::on_boss_fight_update(const String &p_name, double p_current, doubl
     bar->bg->set_visible(show);
     bar->fill->set_visible(show);
     bar->name_label->set_visible(show);
+    if (bar->portrait)
+        bar->portrait->set_visible(show && bar->portrait->get_texture().is_valid());
     _relayout_boss_bars(); // 名字按最新文本宽度重定位居中
 }
 
@@ -1160,12 +1309,29 @@ String GameHUD::_boss_realm_tag(const String &p_name) const {
     return String();
 }
 
+String GameHUD::_boss_enemy_id(const String &p_name) const {
+    SceneTree *st = get_tree();
+    if (!st)
+        return String();
+    TypedArray<Node> enemies = st->get_nodes_in_group("enemies");
+    for (int i = 0; i < enemies.size(); i++) {
+        Enemy *e = Object::cast_to<Enemy>(enemies[i]);
+        if (!e)
+            continue;
+        String nm = e->get_display_name().is_empty() ? String(e->get_name()) : e->get_display_name();
+        if (nm == p_name && !e->get_enemy_id().is_empty())
+            return e->get_enemy_id();
+    }
+    return String();
+}
+
 void GameHUD::on_boss_fight_ended(const String &p_name) {
     for (auto it = _boss_bars.begin(); it != _boss_bars.end(); ++it) {
         if (it->name == p_name) {
             if (it->bg) it->bg->queue_free();
             if (it->fill) it->fill->queue_free();
             if (it->name_label) it->name_label->queue_free();
+            if (it->portrait) it->portrait->queue_free();
             _boss_bars.erase(it);
             _relayout_boss_bars();
             return;
@@ -1217,9 +1383,32 @@ void GameHUD::_apply_hud_visibility() {
     for (CanvasItem *n : _skill_bar_nodes) {
         if (n) n->set_visible(_hud_visible);
     }
+    for (int i = 0; i < (int)_skill_name_labels.size(); i++) {
+        bool has_icon = i < (int)_skill_icon_rects.size() && _skill_icon_rects[i] &&
+                _skill_icon_rects[i]->get_texture().is_valid();
+        if (_skill_name_labels[i])
+            _skill_name_labels[i]->set_visible(_hud_visible && !has_icon);
+    }
+    if (_page_badge) {
+        int page = _player ? _player->get_skill_page() : 0;
+        _page_badge->set_visible(_hud_visible && page == 1);
+    }
     // 拾取提示：随 HUD 显隐（F4 隐藏时一并隐藏，避免残留孤立标签）
     for (Label *l : _pickup_labels) {
         if (l) l->set_visible(_hud_visible);
+    }
+    // Buff 行与图标行：随 HUD 显隐且仅在有 buff 时可见
+    bool has_buffs = !_buffs.is_empty();
+    if (_buff_label) _buff_label->set_visible(_hud_visible && has_buffs);
+    if (_buff_icon_row) {
+        bool any_icon = false;
+        for (TextureRect *tr : _buff_icons) {
+            if (tr && tr->is_visible()) {
+                any_icon = true;
+                break;
+            }
+        }
+        _buff_icon_row->set_visible(_hud_visible && has_buffs && any_icon);
     }
     // 多 Boss 血条：按各自 alive 状态恢复/隐藏
     for (BossBarUi &b : _boss_bars) {
@@ -1227,6 +1416,7 @@ void GameHUD::_apply_hud_visibility() {
         if (b.bg) b.bg->set_visible(s);
         if (b.fill) b.fill->set_visible(s);
         if (b.name_label) b.name_label->set_visible(s);
+        if (b.portrait) b.portrait->set_visible(s && b.portrait->get_texture().is_valid());
     }
 }
 
@@ -1482,6 +1672,7 @@ void GameHUD::on_player_died() {
         if (b.bg) b.bg->queue_free();
         if (b.fill) b.fill->queue_free();
         if (b.name_label) b.name_label->queue_free();
+        if (b.portrait) b.portrait->queue_free();
     }
     _boss_bars.clear();
     if (_death_overlay) {

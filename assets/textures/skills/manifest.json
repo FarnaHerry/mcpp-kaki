@@ -1,0 +1,109 @@
+{
+  "frame_size": 16,
+  "generator": "tools/pixelart/skill_icon_sprites.py",
+  "sheet": "skill_sheet.png",
+  "sheet_cols": 5,
+  "sheet_rows": 5,
+  "skills": {
+    "bing_zhui_shu": {
+      "col": 0,
+      "row": 0
+    },
+    "dao_fa_zi_ran": {
+      "col": 1,
+      "row": 0
+    },
+    "feng_lei_yi": {
+      "col": 2,
+      "row": 0
+    },
+    "huo_dan_shu": {
+      "col": 3,
+      "row": 0
+    },
+    "jian_xin": {
+      "col": 4,
+      "row": 0
+    },
+    "jin_gang_bu_huai": {
+      "col": 0,
+      "row": 1
+    },
+    "lei_zhou_shu": {
+      "col": 1,
+      "row": 1
+    },
+    "ling_tai": {
+      "col": 2,
+      "row": 1
+    },
+    "po_kong_zhan": {
+      "col": 3,
+      "row": 1
+    },
+    "pu_ti_xin_fa": {
+      "col": 4,
+      "row": 1
+    },
+    "san_mei_zhen_huo": {
+      "col": 0,
+      "row": 2
+    },
+    "shen_wai_hua_shen": {
+      "col": 1,
+      "row": 2
+    },
+    "shen_xing": {
+      "col": 2,
+      "row": 2
+    },
+    "sheng_long_ji": {
+      "col": 3,
+      "row": 2
+    },
+    "suo_di_cheng_cun": {
+      "col": 4,
+      "row": 2
+    },
+    "tai_qing_shen_guang": {
+      "col": 0,
+      "row": 3
+    },
+    "tian_lei_yin": {
+      "col": 1,
+      "row": 3
+    },
+    "tie_bu_shan": {
+      "col": 2,
+      "row": 3
+    },
+    "tu_dun_shu": {
+      "col": 3,
+      "row": 3
+    },
+    "tu_jin_zhan": {
+      "col": 4,
+      "row": 3
+    },
+    "wan_jian_gui_zong": {
+      "col": 0,
+      "row": 4
+    },
+    "xuan_feng_zhan": {
+      "col": 1,
+      "row": 4
+    },
+    "xuan_gui_hu_ti": {
+      "col": 2,
+      "row": 4
+    },
+    "xue_ying_zhan": {
+      "col": 3,
+      "row": 4
+    },
+    "yu_jian_shu": {
+      "col": 4,
+      "row": 4
+    }
+  }
+}

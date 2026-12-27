@@ -145,6 +145,7 @@ void GridList::_build_pool() {
 		c.icon->set_name("Icon");
 		c.icon->set_position(Vector2(3, 2));
 		c.icon->set_size(Vector2(16, 16));
+		c.icon->set_expand_mode(TextureRect::EXPAND_IGNORE_SIZE);
 		c.icon->set_stretch_mode(TextureRect::STRETCH_KEEP_ASPECT_CENTERED);
 		c.icon->set_mouse_filter(Control::MOUSE_FILTER_IGNORE);
 		c.icon->set_visible(false);
@@ -196,18 +197,24 @@ void GridList::refresh() {
 		c.bg->set_color(selected ? BG_SEL : (bg_custom.a > 0.0f ? bg_custom : BG_IDLE));
 		c.label->set_text(text);
 
-		// 物品条目：独立 16×16 PNG（ResourceLoader 内部缓存）；非物品/未知 id 保持纯文字格。
-		String item_id = d.get("item_id", String());
+		// 图标加载：优先显式 icon_path，否则回退 item_id → 独立 16×16 物品 PNG；缺失则纯文字格。
+		String icon_path = d.get("icon_path", String());
+		if (icon_path.is_empty()) {
+			String item_id = d.get("item_id", String());
+			if (!item_id.is_empty())
+				icon_path = "res://assets/textures/items/item_" + item_id + ".png";
+		}
 		Ref<Texture2D> icon_texture;
-		if (!item_id.is_empty()) {
-			String path = "res://assets/textures/items/item_" + item_id + ".png";
+		if (!icon_path.is_empty()) {
 			ResourceLoader *loader = ResourceLoader::get_singleton();
-			if (loader->exists(path))
-				icon_texture = loader->load(path);
+			if (loader->exists(icon_path))
+				icon_texture = loader->load(icon_path);
 		}
 		bool has_icon = icon_texture.is_valid();
 		c.icon->set_texture(icon_texture);
 		c.icon->set_visible(has_icon);
+		float icon_y = Math::max(0.0f, (_cell_size.y - 4.0f - 16.0f) * 0.5f);
+		c.icon->set_position(Vector2(3, icon_y));
 		c.icon->set_modulate(Color(1, 1, 1, (dim || !_active) ? 0.45f : 1.0f));
 		c.label->set_position(has_icon ? Vector2(22, 1) : Vector2(3, 1));
 		c.label->set_size(has_icon ? _cell_size - Vector2(28, 4) : _cell_size - Vector2(8, 4));

@@ -1,0 +1,85 @@
+{
+  "buffs": {
+    "buff_bing_xin": {
+      "col": 0,
+      "row": 0
+    },
+    "buff_chang_sheng": {
+      "col": 1,
+      "row": 0
+    },
+    "buff_chi_yan": {
+      "col": 2,
+      "row": 0
+    },
+    "buff_dan_du": {
+      "col": 3,
+      "row": 0
+    },
+    "buff_dao_xin_bu_wen": {
+      "col": 4,
+      "row": 0
+    },
+    "buff_fullness_high": {
+      "col": 0,
+      "row": 1
+    },
+    "buff_fullness_low": {
+      "col": 1,
+      "row": 1
+    },
+    "buff_fullness_mid": {
+      "col": 2,
+      "row": 1
+    },
+    "buff_hunger": {
+      "col": 3,
+      "row": 1
+    },
+    "buff_jin_gang": {
+      "col": 4,
+      "row": 1
+    },
+    "buff_lianti": {
+      "col": 0,
+      "row": 2
+    },
+    "buff_ren_shen_guo": {
+      "col": 1,
+      "row": 2
+    },
+    "buff_shen_wai": {
+      "col": 2,
+      "row": 2
+    },
+    "buff_ti_hu": {
+      "col": 3,
+      "row": 2
+    },
+    "buff_tu_dun": {
+      "col": 4,
+      "row": 2
+    },
+    "buff_xuan_gui": {
+      "col": 0,
+      "row": 3
+    },
+    "buff_xuan_long": {
+      "col": 1,
+      "row": 3
+    },
+    "buff_xuan_ming": {
+      "col": 2,
+      "row": 3
+    },
+    "buff_zhan_tan": {
+      "col": 3,
+      "row": 3
+    }
+  },
+  "frame_size": 16,
+  "generator": "tools/pixelart/buff_icon_sprites.py",
+  "sheet": "buff_sheet.png",
+  "sheet_cols": 5,
+  "sheet_rows": 4
+}

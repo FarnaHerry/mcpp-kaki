@@ -1,0 +1,44 @@
+{
+  "artifacts": {
+    "ba_gua_lu": {
+      "col": 0,
+      "row": 0,
+      "shared_item": false
+    },
+    "ba_jiao_shan": {
+      "col": 1,
+      "row": 0,
+      "shared_item": true
+    },
+    "ding_feng_zhu": {
+      "col": 2,
+      "row": 0,
+      "shared_item": false
+    },
+    "fei_jian": {
+      "col": 3,
+      "row": 0,
+      "shared_item": false
+    },
+    "kun_xian_sheng": {
+      "col": 0,
+      "row": 1,
+      "shared_item": false
+    },
+    "xuan_tie_ta": {
+      "col": 1,
+      "row": 1,
+      "shared_item": false
+    },
+    "zhao_yao_hu": {
+      "col": 2,
+      "row": 1,
+      "shared_item": false
+    }
+  },
+  "frame_size": 16,
+  "generator": "tools/pixelart/artifact_sprites.py",
+  "sheet": "artifact_sheet.png",
+  "sheet_cols": 4,
+  "sheet_rows": 2
+}

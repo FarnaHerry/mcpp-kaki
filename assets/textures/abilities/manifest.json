@@ -1,0 +1,97 @@
+{
+  "abilities": {
+    "air_dash": {
+      "col": 0,
+      "row": 0
+    },
+    "cloud_flight": {
+      "col": 1,
+      "row": 0
+    },
+    "dao_domain": {
+      "col": 2,
+      "row": 0
+    },
+    "dash": {
+      "col": 3,
+      "row": 0
+    },
+    "domain": {
+      "col": 4,
+      "row": 0
+    },
+    "double_jump": {
+      "col": 5,
+      "row": 0
+    },
+    "free_flight": {
+      "col": 0,
+      "row": 1
+    },
+    "giant_form": {
+      "col": 1,
+      "row": 1
+    },
+    "glide": {
+      "col": 2,
+      "row": 1
+    },
+    "golden_body": {
+      "col": 3,
+      "row": 1
+    },
+    "merit_halo": {
+      "col": 4,
+      "row": 1
+    },
+    "myriad_avatars": {
+      "col": 5,
+      "row": 1
+    },
+    "short_flight": {
+      "col": 0,
+      "row": 2
+    },
+    "soul_exit": {
+      "col": 1,
+      "row": 2
+    },
+    "spirit_sense": {
+      "col": 2,
+      "row": 2
+    },
+    "spirit_travel": {
+      "col": 3,
+      "row": 2
+    },
+    "spirit_vision": {
+      "col": 4,
+      "row": 2
+    },
+    "storage_ring": {
+      "col": 5,
+      "row": 2
+    },
+    "tribulation_immunity": {
+      "col": 0,
+      "row": 3
+    },
+    "unity_form": {
+      "col": 1,
+      "row": 3
+    },
+    "void_shift": {
+      "col": 2,
+      "row": 3
+    },
+    "wall_cling": {
+      "col": 3,
+      "row": 3
+    }
+  },
+  "frame_size": 16,
+  "generator": "tools/pixelart/ability_icon_sprites.py",
+  "sheet": "ability_sheet.png",
+  "sheet_cols": 6,
+  "sheet_rows": 4
+}

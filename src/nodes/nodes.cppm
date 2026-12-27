@@ -133,6 +133,8 @@ private:
 	bool _bigu = false;
 
 	Label *_buff_label = nullptr;
+	Control *_buff_icon_row = nullptr; // Buff 14×14 图标横排容器（保留 _buff_label 文本）
+	std::vector<TextureRect *> _buff_icons;
 	Array _buffs;
 	float _buff_refresh = 0.0f;
 
@@ -166,6 +168,8 @@ private:
 	void _update_pickup(float p_delta);
 
 	std::vector<CanvasItem *> _skill_bar_nodes;
+	std::vector<TextureRect *> _skill_icon_rects;
+	std::vector<String> _skill_icon_paths;
 	std::vector<Label *> _skill_name_labels;
 	std::vector<Label *> _skill_cd_labels;
 	std::vector<Label *> _bar_name_labels;
@@ -191,6 +195,7 @@ private:
 		ColorRect *bg = nullptr;
 		ColorRect *fill = nullptr;
 		Label *name_label = nullptr;
+		TextureRect *portrait = nullptr; // Boss 头像（左侧 20×20 显示，缺失隐藏）
 		bool alive = false; // 血条激活（HUD 隐藏后按状态恢复）
 	};
 	std::deque<BossBarUi> _boss_bars; // deque 元素地址稳定（增删不失效）
@@ -219,6 +224,7 @@ private:
 	BossBarUi *_create_boss_bar_item();
 	void _relayout_boss_bars();
 	String _boss_realm_tag(const String &p_name) const; // 按名找 enemies 组敌 → 境界名（realm<=0/找不到=空）
+	String _boss_enemy_id(const String &p_name) const;  // 按名找 enemies 组敌 → enemy_id（找不到=空）
 	void _position_boss_name(BossBarUi *p_bar, float p_x, float p_y);
 	void _create_pressure_indicators();
 	void _update_pressure_indicators();
@@ -309,7 +315,8 @@ private:
 	bool _filter_matches(const Item *p_def) const;
 };
 // 统一格子列表：物品/技能/法宝/功法等一切列表条目的通用格子渲染。
-// 数据 = Array of {text, color?, dim?, bg_color?, item_id?}；item_id 对应独立物品图标。
+// 数据 = Array of {text, color?, dim?, bg_color?, item_id?, icon_path?}；
+// icon_path 优先，否则 item_id 对应独立物品图标。
 // 交互由宿主面板驱动（move_selection/get_selected），本组件只管渲染+网格导航+滚动。
 export class GridList : public Control {
 	GDCLASS(GridList, Control);
