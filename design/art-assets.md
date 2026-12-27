@@ -1,20 +1,20 @@
 # 美术素材管线 — 白衣仙子 + 全敌人 + 世界物品/灵植/NPC/设施/地形/战斗 FX
 
-**日期**: 2026-08-13（规划） / 2026-10-17（玩家 v1 / 敌人 v1 落地） / 2026-11-20（玩家 v3 + 世界素材扩展）
-**状态**: 玩家与敌人全套动作已接线；49 物品（含 GridList 格内图标）、9 灵植、8 类 NPC、10 类设施、12 种地形、8 类弹体、8 类技能 FX 与 12 套完整背景已落地。
+**日期**: 2026-08-13（规划） / 2026-10-17（玩家 v1 / 敌人 v1 落地） / 2026-11-20（玩家 v3 + 世界素材扩展） / 2026-12-27（敌人、图标与版图扩展）
+**状态**: 玩家与敌人全套动作已接线；60 物品（含 GridList 格内图标）、9 灵植、8 类 NPC、10 类设施、12 种地形、8 类弹体、8 类技能 FX 与 17 套完整背景已落地。
 
-## 落地实况（v2：敌人动作素材，4 原型 × 5 状态 = 80 帧）
+## 落地实况（敌人动作素材，8 原型 × 5 状态 = 160 帧）
 
 ### 规格（与玩家套的关键差异）
 
 | 项 | 取值 | 为什么 |
 |---|---|---|
-| 帧格 | **统一 48×48** | 四原型体型差极大（飞行 18px / Boss 34px）；统一帧格让运行期只有一张图集、一套锚点规则，空白像素不花钱 |
-| 锚点 | 每原型一个（melee/ranged 41、flying 37、boss 43）= 描边底 | 引擎按 `定义尺寸.y` 反推 offset |
-| 配色 | **中性灰阶**（hi/body/body_d/plate/dark/eye） | 运行期按 `Enemy.get_def_color()` 染色：0.45 中性底 + 0.55×定义色 → **68 个敌人定义共用 4 套素材仍有色相区分**，且明暗不被压死 |
-| 原型判定 | `boss > flying > ranged > melee`（读 `is_boss/is_flying/is_ranged` 属性） | 生成器不需要认识任何具体敌人 id；`data/enemies.json` 加怪自动落到某原型 |
-| 状态 | idle/walk/attack/hurt/death（80 帧） | Enemy FSM 8 态映射到 5 态：patrol/chase/flee→walk，boss_special→attack |
-| 图集 | 240×960（5 列 × 20 行，每 (原型,状态) 一行） | 与玩家套同一「每状态一行」契约 |
+| 帧格 | **统一 48×48** | 八原型体型差极大（飞行 18px / Boss 34px）；统一帧格让运行期只有一张图集、一套锚点规则，空白像素不花钱 |
+| 锚点 | 每原型一个（melee/ranged/humanoid/serpent 41、flying 37、golem 42、boss/boss_lord 43）= 描边底 | 引擎按 `定义尺寸.y` 反推 offset |
+| 配色 | **中性灰阶**（hi/body/body_d/plate/dark/eye） | 运行期按 `Enemy.get_def_color()` 染色：0.45 中性底 + 0.55×定义色 → **88 个敌人定义共用 8 套素材仍有色相区分**，且明暗不被压死 |
+| 原型判定 | `EnemyVisual.archetype_for_id` 根据敌人 id 和属性选择原型 | 空 id 按 `boss > flying > ranged > melee` 回退 |
+| 状态 | idle/walk/attack/hurt/death（160 帧） | Enemy FSM 8 态映射到 5 态：patrol/chase/flee→walk，boss_special→attack |
+| 图集 | 240×1920（5 列 × 40 行，每 (原型,状态) 一行） | 与玩家套同一「每状态一行」契约 |
 
 ### 引擎接线（`scripts/art/enemy_visual.gd`）——三处与玩家层不同，都是被现有代码形状逼出来的
 
@@ -36,7 +36,7 @@ C++ 侧新增两个绑定：`Enemy.get_state_name()`（态名，脚本只做映�
 （`[{group, frame, anchor, air_ok, states}]`），玩家套与敌人套共用同一套 7 类断言与 ASCII 目视。
 
 ```bash
-python3 tools/pixelart/enemy_sprites.py                                   # 生成 80 帧 + 图集 + manifest
+python3 tools/pixelart/enemy_sprites.py                                   # 生成 160 帧 + 图集 + manifest
 python3 tools/pixelart/validate.py --module enemy_sprites                 # 校验（退出码非 0 = 不合格）
 python3 tools/pixelart/ascii_view.py --module enemy_sprites --group boss --state idle
 ```
@@ -49,13 +49,13 @@ python3 tools/pixelart/ascii_view.py --module enemy_sprites --group boss --state
 - **死亡不能靠一直下沉**：Boss 基线从 44 抬到 42 留出倒地空间，改以「塌+腿外张」表达。
 - **`bool(null)` 会抛异常**：读 `is_boss` 等属性要用类型安全取值（非 Enemy 节点没有这些属性）。
 - **幂等守卫要找对层级**：素材挂在占位下，`get_node_or_null` 必须查占位而非敌人根（曾导致重复挂载）。
-- **AtlasTexture 不能当图集再嵌套**：敌人层 `_region()` 曾用当前 `texture` 作 `atlas`，首个状态后 `texture` 已是 AtlasTexture，切新状态便采空；现与玩家层一致，用独立 `_sheet` 永远引用原图集。`test_enemy_visual.gd` 已覆盖 68 个定义挂载/可见性及 4 原型全状态全帧图集引用。
+- **AtlasTexture 不能当图集再嵌套**：敌人层 `_region()` 曾用当前 `texture` 作 `atlas`，首个状态后 `texture` 已是 AtlasTexture，切新状态便采空；现与玩家层一致，用独立 `_sheet` 永远引用原图集。`test_enemy_visual.gd` 已覆盖 88 个定义挂载/可见性及 8 原型全状态全帧图集引用。
 
 ## 世界素材扩展（2026-11-20）
 
 | 类别 | 覆盖 | 生成器 / 运行期接线 |
 |---|---|---|
-| 物品 | **49 个独立 16×16 图标**；品级 modulate 与 GradeBeam 保留 | `item_sprites.py` → `item_visual.gd`；在 `ItemPickup._create_visual()` 挂到 `PickupVisual` 下，原生掉落也覆盖 |
+| 物品 | **60 个独立 16×16 图标**；品级 modulate 与 GradeBeam 保留 | `item_sprites.py` → `item_visual.gd`；在 `ItemPickup._create_visual()` 挂到 `PickupVisual` 下，原生掉落也覆盖 |
 | 灵植 | **9 种 ×（生长 4 + 枯萎 1）=45 帧** | `herb_sprites.py` → `herb_visual.gd`；轮询 `is_harvested()` 切枯萎并显式降色 |
 | NPC | **8 身份 × 4 帧=32 帧**：村民/长老/客栈/商人/仙人/僧侣/判官/帝王 | `npc_sprites.py` → `npc_visual.gd`；覆盖 TownNpc、ShopKeeper、NarrativeNode，保留名字/气泡/overlay |
 | 设施 | **10 类 / 44 帧**：门/箱/云游阵/炼体/打坐/丹炉/扩张碑/阵眼/场景门/条件门 | `prop_sprites.py` → 通用 `prop_visual.gd`；云游阵 inactive/active 自动切换，定制门可 opt-out |
@@ -63,8 +63,8 @@ python3 tools/pixelart/ascii_view.py --module enemy_sprites --group boss --state
 | 弹体 | **物理 + 金木水火土雷风，8×4=32 帧** | `projectile_sprites.py` → `projectile_visual.gd`；根 rotation 导向，元素绑定已注册 |
 | 普攻/技能 FX | **8 类 / 40 帧**：剑气、旋风、升龙、突进、闪现、增益、护盾、剑扇 | `fx_sprites.py` → `fx_visual.gd`（普攻）+ `skill_fx_visual.gd`（SkillSystem EffectKind），末帧自动回收 |
 | 环境/渡劫 FX | **7 类 / 38 帧循环**：岩浆、极寒、弱水、罡风、落雷预警、折线劈落、三灾护体 | `environment_sprites.py` → `environment_visual.gd`；按碰撞矩形裁切平铺，FireZone 灭火同步隐藏，云海与 TribulationController 雷柱共用预警/劈落切换 |
-| 场景背景 | **12 套 480×270 三层视差**：合成回退图 + 天空/远山/近景透明层 | `background_sprites.py` → `background_visual.gd` + `parallax_layer.gd`；CanvasLayer -100，中/近层 0.12×/0.28× 横移，3×480px 无缝回卷，覆盖 WC.setup、洞天及 Portal 进房 |
-| UI 物品图标 | 49 物品图标复用到背包/仓库/商店格子 | GridList 条目新增 `item_id`，独立 PNG + TextureRect；非物品/未知 id 保持纯文字 |
+| 场景背景 | **17 套 480×270 三层视差**：合成回退图 + 天空/远山/近景透明层 | `background_sprites.py` → `background_visual.gd` + `parallax_layer.gd`；CanvasLayer -100，中/近层 0.12×/0.28× 横移，3×480px 无缝回卷，覆盖 WC.setup、洞天及 Portal 进房 |
+| UI 物品图标 | 60 物品图标复用到背包/仓库/商店格子 | GridList 条目新增 `item_id`，独立 PNG + TextureRect；其他图标可传入 `icon_path`，缺图时回退到纯文字 |
 
 统一约束：素材缺失/未知 id 保留原占位；只清空指定 `Polygon2D.polygon`，不隐藏含子节点的父节点；
 NPC/TeleportArray 重建先 `remove_child()` 再 `queue_free()`，避免新名称节点被自动改成 `@Label@…`。
@@ -177,11 +177,36 @@ docs/art/player_preview.png                      ×6 目视大图（目录含 .g
 
 ### 已知限制 / 下一轮可做
 
-- **背景精修**：12 套三层视差已覆盖洲/房间；后续可增加天气过渡与建筑动画。
+- **背景精修**：17 套三层视差已覆盖 7 大洲和各秘境；后续可增加天气过渡与建筑动画。
 - **环境精修**：三灾、岩浆、极寒、弱水与罡风已有统一循环帧管线；后续可继续增加天气过渡与区域建筑动画。
 - **调色板量化**：当前明暗为连续乘法派生，用色数偏多；若要严格像素画色阶，
   可改为「基础色 → 3 档色阶」吸附（`pixel_lib` 已集中收尾，改一处即可）。
 - **图集打包**：单帧 PNG 与图集并存；帧多了再考虑只留图集。地形是例外——运行期必须用独立 tile 才能安全 repeat。
+
+## 图标全套补齐、8 原型敌人动作与版图扩展（2026-12-27）
+
+| 类别 | 覆盖 | 生成器 / 运行期接线 |
+|---|---|---|
+| 敌人动作 | **8 原型 × 5 状态 = 160 帧**（新增 `humanoid`/`serpent`/`golem`/`boss_lord`，原 4 原型逐像素不变） | `enemy_sprites.py` → `enemy_visual.gd`（88 个敌人定义全映射，空 id 保持 4 原型回退） |
+| 物品 | **60 个 16×16 图标**（含血煞珠/九转金丹/太清火莲/碧毒珠/鲲鹏羽/归墟玄甲/蓬莱仙露/火麟宝甲/太清仙衣/紫霄神雷剑/诛仙古剑） | `item_sprites.py` → `GridList`/`ItemPickup`/炼丹/洞天丹房/熔炼炉/图鉴 |
+| 法宝 | **7 个 16×16 器物图标**（补齐 `fei_jian`/`xuan_tie_ta`/`zhao_yao_hu`，重制炉/珠/绳） | `artifact_sprites.py` → `GameMenu` 法宝页/熔炼炉法宝铸造/`GameHUD` 快捷栏法宝侧 |
+| Boss 头像 | **19 位 24×24 专属头像**（含 6 位新 Boss） | `boss_icon_sprites.py` → `GameHUD` Boss 血条左侧 + 图鉴页敌人预览 |
+| Buff 状态 | **19 个 16×16 状态图标** | `buff_icon_sprites.py` → `GameHUD` `BuffIconRow` |
+| 技能 | **25 个 16×16 图标** | `skill_icon_sprites.py` → `GameHUD` 12 槽技能快捷栏（冷却变暗）+ `GameMenu` 技能页 |
+| 功法 | **9 个 16×16 图标** | `gongfa_icon_sprites.py` → `GameMenu` 功法页（内外双槽） |
+| 能力 | **22 个 16×16 图标** | `ability_icon_sprites.py` → `GameMenu` 能力页（主动/被动双栏） |
+| 宗门徽记 | **4 枚 24×24 徽记**（蜀山/昆仑/蓬莱/魔罗） | `sect_emblem_sprites.py` → `GameMenu` 宗门页 |
+| 视差背景 | **17 套 480×270 三层视差**（+`blood_sea`/`xiuluo`/`doushuai`/`penglai`/`leichi`，原 12 套逐像素不变） | `background_sprites.py` → `background_visual.gd` |
+
+对应验证：`validate.py --module <generator>` 全绿；`test_enemy_visual.gd` 覆盖 8 原型 160 帧与 88 敌人定义；`test_ui_icons.gd` 覆盖 `GridList` `icon_path`、`GameHUD` Boss 头像/Buff 图标行/底部快捷栏技能图标、`GameMenu` 能力/功法/技能/法宝/宗门图标渲染。
+
+新增版图、副本与终局装备体系（共 **7 大洲 / 12 传送点 / 88 敌人 / 19 Boss / 24 掉落表 / 60 物品 / 11 炼丹方 / 8 装备锻造方 / 10 实地任务 / 940 英文词条**）：
+- **蓬莱仙岛 (`penglai`, realm 5)**：第 7 大洲（化神段），自东胜神洲·东海之滨乘风出海可达；含迎仙坊安全区/商店/任务 NPC 及 **归墟海眼 (`guixu_haiyan`)** 秘境（归墟玄龟 Boss，必掉地品护甲 `gui_xu_xuan_jia` + `peng_lai_xian_lu`）。
+- **幽冥血海 (`youming_xuehai`, realm 8)**：第 6 大洲（大乘段），经地府黄泉路进入；含鬼市驿站安全区、血池/弱血走廊及 **阿修罗血殿 (`xiuluo_xuedian`)**（血海修罗王 Boss，必掉 `xue_sha_zhu`）。
+- **盘丝古洞 (`pan_si_dong`, realm 4)**：西牛贺洲秘境；蛛丝洞穴+毒蝎远程，盘丝大仙 Boss（必掉 `bi_du_zhu`）。
+- **鲲鹏遗墟 (`kun_peng_yi_xu`, realm 9)**：北俱芦洲空墟秘境；罡风走廊+浮空石柱，鲲鹏残灵 Boss（必掉 `kun_peng_yu`）。
+- **兜率火府 (`doushuai_huofu`, realm 10)**：天界兜率宫秘境；双岩浆池+青铜跳台，太清炉灵 Boss（必掉 `jiu_zhuan_jin_dan` + `tai_qing_huo_lian`）。
+- **紫霄雷池 (`zixiao_leichi`, realm 11)**：天界金仙试炼秘境；雷池禁空+雷伤池，九天雷尊 Boss（必掉首把天品神剑 `zi_xiao_shen_lei_jian`）；配合熔炼炉新增 `huo_lin_bao_jia`、`tai_qing_xian_yi`（首件天品护甲）、`zhu_xian_gu_jian`（终极天品仙剑）及高阶仙丹配方，补齐完整终局养成梯度。
 
 ---
 
