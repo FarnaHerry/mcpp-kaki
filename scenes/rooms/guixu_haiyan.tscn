@@ -1,0 +1,122 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/guixu_haiyan.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(480, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(16, 270)
+
+[sub_resource type="RectangleShape2D" id="platform_shape"]
+size = Vector2(84, 6)
+
+[node name="GuiXuHaiYan" type="Node2D"]
+script = ExtResource("1")
+
+; 背景（归墟碧玉深渊）
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.02, 0.07, 0.11, 1)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 270, 0, 270)
+
+; 归墟旋涡流光带
+[node name="JadeFlowA" type="Polygon2D" parent="."]
+color = Color(0.04, 0.18, 0.24, 0.9)
+polygon = PackedVector2Array(0, 92, 480, 84, 480, 106, 0, 114)
+
+[node name="JadeFlowB" type="Polygon2D" parent="."]
+color = Color(0.03, 0.14, 0.20, 0.9)
+polygon = PackedVector2Array(0, 184, 480, 178, 480, 198, 0, 204)
+
+; 海眼深渊旋涡光晕
+[node name="VortexOuter" type="Polygon2D" parent="."]
+color = Color(0.08, 0.42, 0.46, 0.22)
+polygon = PackedVector2Array(240, 0, 352, 86, 240, 162, 128, 86)
+
+[node name="VortexInner" type="Polygon2D" parent="."]
+color = Color(0.18, 0.72, 0.70, 0.18)
+polygon = PackedVector2Array(240, 24, 308, 86, 240, 134, 172, 86)
+
+; 碧玉海柱
+[node name="JadePillar1" type="Polygon2D" parent="."]
+position = Vector2(150, 140)
+color = Color(0.08, 0.22, 0.26, 1)
+polygon = PackedVector2Array(-8, -86, 8, -86, 6, 92, -6, 92, -8, -86)
+
+[node name="JadePillar1Trim" type="Polygon2D" parent="."]
+position = Vector2(150, 140)
+color = Color(0.32, 0.82, 0.76, 0.7)
+polygon = PackedVector2Array(-9, -78, 9, -78, 9, -72, -9, -72)
+
+[node name="JadePillar2" type="Polygon2D" parent="."]
+position = Vector2(315, 140)
+color = Color(0.09, 0.24, 0.28, 1)
+polygon = PackedVector2Array(-8, -86, 8, -86, 6, 92, -6, 92, -8, -86)
+
+[node name="JadePillar2Trim" type="Polygon2D" parent="."]
+position = Vector2(315, 140)
+color = Color(0.32, 0.82, 0.76, 0.7)
+polygon = PackedVector2Array(-9, -78, 9, -78, 9, -72, -9, -72)
+
+; 珊瑚碧礁摆件
+[node name="CoralReef1" type="Polygon2D" parent="."]
+position = Vector2(58, 226)
+color = Color(0.10, 0.34, 0.36, 1)
+polygon = PackedVector2Array(-16, 8, 16, 8, 12, -4, 4, -12, -4, -6, -12, 0, -16, 8)
+
+[node name="CoralReef2" type="Polygon2D" parent="."]
+position = Vector2(430, 226)
+color = Color(0.12, 0.38, 0.38, 1)
+polygon = PackedVector2Array(-14, 8, 14, 8, 10, -3, 3, -12, -3, -5, -11, 0, -14, 8)
+
+; 珊瑚玉台（单向跳台）
+[node name="JadePlat1" type="StaticBody2D" parent="."]
+position = Vector2(205, 150)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JadePlat1"]
+shape = SubResource("platform_shape")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="JadePlat1"]
+color = Color(0.18, 0.50, 0.52, 1)
+polygon = PackedVector2Array(-42, -3, 42, -3, 42, 3, -42, 3)
+
+[node name="JadePlat2" type="StaticBody2D" parent="."]
+position = Vector2(330, 116)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JadePlat2"]
+shape = SubResource("platform_shape")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="JadePlat2"]
+color = Color(0.18, 0.50, 0.52, 1)
+polygon = PackedVector2Array(-42, -3, 42, -3, 42, 3, -42, 3)
+
+; 海眼渊底
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(240, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground"]
+color = Color(0.06, 0.16, 0.20, 1)
+polygon = PackedVector2Array(-240, -8, 240, -8, 240, 12, -240, 12)
+
+[node name="WallL" type="StaticBody2D" parent="."]
+position = Vector2(8, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallL"]
+shape = SubResource("wall_shape")
+
+[node name="WallR" type="StaticBody2D" parent="."]
+position = Vector2(472, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallR"]
+shape = SubResource("wall_shape")
+
+; 入口（从蓬莱归墟海岬潜入）
+[node name="SpawnEntrance" type="Marker2D" parent="."]
+position = Vector2(48, 200)

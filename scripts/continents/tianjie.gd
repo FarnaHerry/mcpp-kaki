@@ -79,6 +79,8 @@ func _setup():
 		]},
 		{"name": "蟠桃会仙娥", "color": Color(0.85, 0.6, 0.7), "dx": 70, "heal": true},
 	])
+	WC.spawn_quest_npc(self, Vector2(1355, 210), "doushuai_alchemy")
+	WC.spawn_quest_npc(self, Vector2(1442, 210), "zixiao_thunder_trial")
 	# 琼楼（玉柱 + 楼顶台）
 	WC.make_wall(self, 1500, 140, 238, Color(0.85, 0.85, 0.95, 1))
 	WC.make_platform(self, 1500, 134, 64, false)
@@ -98,6 +100,12 @@ func _setup():
 	WC.spawn_item_pickup(self, Vector2(2350, 52), "spirit_stone_high", 2)
 	WC.spawn_item_pickup(self, Vector2(2378, 52), "lei_wen_pei", 1)
 	WC.create_checkpoint(self, 1700)
+	# 紫霄雷池入口（凌霄殿外九天神雷金仙秘境，Portal 房间模式；realm 11）
+	WC.make_landmark(self, 2248, 92, "紫霄雷池", Color(0.84, 0.7, 1.0, 1))
+	WC.create_portal(self, 2280, "res://scenes/rooms/zixiao_leichi.tscn", "[↑] 进入紫霄雷池", player, camera, hint)
+	for c in get_children():
+		if c.get_class() == "Portal" and abs(c.position.x - 2280.0) < 1.0:
+			c.set("room_bounds", Rect2(0, 0, 480, 270))
 
 	# ===== 兜率宫 + 蟠桃园（2400~3500）：丹炉 / 蟠桃 / 巨灵神守关 =====
 	# 兜率宫（老君炼丹之所：宫墙 + 丹炉）
@@ -113,6 +121,12 @@ func _setup():
 	WC.make_sprite(furnace, Color(0.7, 0.55, 0.3, 1), Vector2(16, 8), Vector2(0, -24))
 	# 炉旁丹药拾取（老君遗丹）
 	WC.spawn_item_pickup(self, Vector2(2710, 228), "xuan_long_dan", 1)
+	# 兜率火府入口（丹炉旁炼丹火府秘境，Portal 房间模式；realm 10）
+	WC.make_landmark(self, 2705, 86, "兜率火府", Color(0.95, 0.72, 0.98, 1))
+	WC.create_portal(self, 2740, "res://scenes/rooms/doushuai_huofu.tscn", "[↑] 进入兜率火府", player, camera, hint)
+	for c in get_children():
+		if c.get_class() == "Portal" and abs(c.position.x - 2740.0) < 1.0:
+			c.set("room_bounds", Rect2(0, 0, 480, 270))
 	# ===== 仙人抚顶（兜率宫·太上老君授长生）=====
 	# 兜率宫石阶上立着老君化身（丹炉旁），真仙方可受仙缘
 	var laojun = ClassDB.instantiate("NarrativeNode")

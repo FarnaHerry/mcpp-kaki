@@ -61,5 +61,262 @@
     "done_lines": [
       "药已经配好了，日后行走山野多加小心。"
     ]
+  },
+  {
+    "id": "pan_si_bounty",
+    "title": "盘丝除蛛",
+    "giver": "避火庄长老",
+    "description": "盘丝古洞盘丝大仙盘踞西牛贺洲，除掉此獠以安商道。",
+    "min_realm": 3,
+    "objective": {
+      "type": "kill",
+      "target": "pan_si_da_xian",
+      "count": 1
+    },
+    "rewards": {
+      "cultivation": 350,
+      "spirit_stones": 120,
+      "items": {
+        "da_huan_dan": 1
+      }
+    },
+    "offer_lines": [
+      "火焰山外盘丝古洞妖气日盛，商旅难行。",
+      "你若愿入洞除掉盘丝大仙，避火庄必重谢。"
+    ],
+    "active_lines": [
+      "盘丝大仙善使毒瘴，入洞切记防备。"
+    ],
+    "ready_lines": [
+      "蛛妖既除，西牛贺洲又宁静一分！谢礼请收下。"
+    ],
+    "done_lines": [
+      "多亏道友除害，如今商路已通。"
+    ]
+  },
+  {
+    "id": "changan_demon_hunt",
+    "title": "大雁塔降魔",
+    "giver": "城隍",
+    "description": "大雁塔地宫妖孽横行，讨伐守塔金刚以镇长安气运。",
+    "min_realm": 6,
+    "objective": {
+      "type": "kill",
+      "target": "shou_ta_jin_gang",
+      "count": 1
+    },
+    "rewards": {
+      "cultivation": 800,
+      "spirit_stones": 260,
+      "items": {
+        "wu_dao_dan": 1
+      }
+    },
+    "offer_lines": [
+      "长安大雁塔地宫近来灵光震荡，恐有妖邪破印。",
+      "若能击败守塔金刚镇压塔灵，实乃大功一件。"
+    ],
+    "active_lines": [
+      "大雁塔地宫就在坊市以东，量力而行。"
+    ],
+    "ready_lines": [
+      "塔灵平复，长安安然！此丹聊表谢意。"
+    ],
+    "done_lines": [
+      "长安城隍庙香火如常，多谢道友。"
+    ]
+  },
+  {
+    "id": "blood_sea_purge",
+    "title": "血海平乱",
+    "giver": "鬼市牙人",
+    "description": "幽冥血海尽头阿修罗血殿动荡，讨伐血海修罗王。",
+    "min_realm": 8,
+    "objective": {
+      "type": "kill",
+      "target": "xue_hai_xiu_luo_wang",
+      "count": 1
+    },
+    "rewards": {
+      "cultivation": 1800,
+      "spirit_stones": 500,
+      "items": {
+        "xuan_ming_dan": 1
+      }
+    },
+    "offer_lines": [
+      "幽冥血海翻涌，阿修罗血殿那位大王又躁动了。",
+      "敢去平定血海修罗王的话，鬼市重金酬谢。"
+    ],
+    "active_lines": [
+      "沿血海一路向东，尽头便是阿修罗血殿。"
+    ],
+    "ready_lines": [
+      "好狠的手段！血海总算安静下来了。"
+    ],
+    "done_lines": [
+      "道友威名已传遍鬼市。"
+    ]
+  },
+  {
+    "id": "kun_peng_trial",
+    "title": "遗墟寻羽",
+    "giver": "苦寒驿站长",
+    "description": "北俱芦洲鲲鹏遗墟重现天日，击败鲲鹏残灵印证大道。",
+    "min_realm": 9,
+    "objective": {
+      "type": "kill",
+      "target": "kun_peng_can_ling",
+      "count": 1
+    },
+    "rewards": {
+      "cultivation": 2600,
+      "spirit_stones": 680,
+      "items": {
+        "spirit_stone_peak": 1
+      }
+    },
+    "offer_lines": [
+      "极北荒原上空近来罡风怒号，鲲鹏遗墟竟重现了。",
+      "若能战胜其中的鲲鹏残灵，定有大机缘。"
+    ],
+    "active_lines": [
+      "鲲鹏遗墟中风雷肆虐，须踏云石借力。"
+    ],
+    "ready_lines": [
+      "果真破了遗墟试炼！极品灵石敬请收下。"
+    ],
+    "done_lines": [
+      "极北风雪渐平，道友前程无量。"
+    ]
+  },
+  {
+    "id": "doushuai_alchemy",
+    "title": "火府镇灵",
+    "giver": "值殿仙官",
+    "description": "兜率火府炉灵躁动，前往平复太清炉灵。",
+    "min_realm": 10,
+    "objective": {
+      "type": "kill",
+      "target": "tai_qing_lu_ling",
+      "count": 1
+    },
+    "rewards": {
+      "cultivation": 5000,
+      "spirit_stones": 1000,
+      "items": {
+        "pan_tao": 1
+      }
+    },
+    "offer_lines": [
+      "兜率火府近日丹火失衡，恐是炉灵久炼生变。",
+      "烦请上仙入府平复太清炉灵，必呈蟠桃奉谢。"
+    ],
+    "active_lines": [
+      "火府入口就在兜率宫老君丹炉之侧。"
+    ],
+    "ready_lines": [
+      "丹火重归太清，仙官代天庭谢过上仙！"
+    ],
+    "done_lines": [
+      "老君丹炉已安稳如初。"
+    ]
+  },
+  {
+    "id": "herb_lingzhi",
+    "title": "寻访千年灵芝",
+    "giver": "避火庄药师",
+    "description": "收集一株千年灵芝以配制高阶救伤灵丹。",
+    "min_realm": 2,
+    "objective": {
+      "type": "collect",
+      "target": "qian_nian_ling_zhi",
+      "count": 1,
+      "consume": true
+    },
+    "rewards": {
+      "cultivation": 220,
+      "spirit_stones": 80,
+      "items": {
+        "bing_xin_dan": 1
+      }
+    },
+    "offer_lines": [
+      "近来入山者多有火毒缠身，急需一株千年灵芝入药。",
+      "若道友手中富余，不妨割爱换取冰心丹。"
+    ],
+    "active_lines": [
+      "千年灵芝多生于深山洞府，亦可在洞天灵田种植。"
+    ],
+    "ready_lines": [
+      "正是这株紫芝！药性浑厚，谢礼请收下。"
+    ],
+    "done_lines": [
+      "冰心丹已分发各处，多谢道友相助。"
+    ]
+  },
+  {
+    "id": "penglai_immortal_dew",
+    "title": "归墟靖海",
+    "giver": "蓬莱散仙",
+    "description": "蓬莱岛东归墟海眼旋涡震荡，击败归墟玄龟以定海脉。",
+    "min_realm": 5,
+    "objective": {
+      "type": "kill",
+      "target": "gui_xu_xuan_gui",
+      "count": 1
+    },
+    "rewards": {
+      "cultivation": 650,
+      "spirit_stones": 220,
+      "items": {
+        "peng_lai_xian_lu": 1
+      }
+    },
+    "offer_lines": [
+      "归墟海眼近来旋流狂暴，必是那头老玄龟作祟。",
+      "道友若能入海眼伏住归墟玄龟，老朽奉上蓬莱仙露答谢。"
+    ],
+    "active_lines": [
+      "归墟海眼在仙岛极东，入内重水禁空，务必踏珊瑚玉阶而行。"
+    ],
+    "ready_lines": [
+      "海眼旋流果真平缓了！这瓶蓬莱仙露请道友收好。"
+    ],
+    "done_lines": [
+      "蓬莱海脉安稳，仙岛云霞愈发清朗了。"
+    ]
+  },
+  {
+    "id": "zixiao_thunder_trial",
+    "title": "紫霄试剑",
+    "giver": "司雷天官",
+    "description": "踏入天界紫霄雷池战胜九天雷尊，印证金仙雷劫大道。",
+    "min_realm": 10,
+    "objective": {
+      "type": "kill",
+      "target": "jiu_tian_lei_zun",
+      "count": 1
+    },
+    "rewards": {
+      "cultivation": 9000,
+      "spirit_stones": 1600,
+      "items": {
+        "jiu_zhuan_jin_dan": 1
+      }
+    },
+    "offer_lines": [
+      "紫霄雷池乃九天神雷本源之所，九天雷尊坐镇其中。",
+      "上仙若敢入池试剑并胜之，天庭当奉九转金丹嘉奖。"
+    ],
+    "active_lines": [
+      "紫霄雷池神雷浩荡，佩带雷抗法宝或仙衣更为稳妥。"
+    ],
+    "ready_lines": [
+      "连九天雷尊亦佩服上仙锋芒！九转金丹在此，请受礼！"
+    ],
+    "done_lines": [
+      "紫霄雷鸣与上仙剑气遥相呼应，万仙景仰。"
+    ]
   }
 ]

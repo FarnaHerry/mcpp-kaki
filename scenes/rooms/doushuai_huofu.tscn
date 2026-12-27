@@ -1,0 +1,285 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/doushuai_huofu.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="ground_side_shape"]
+size = Vector2(108, 24)
+
+[sub_resource type="RectangleShape2D" id="ground_mid_shape"]
+size = Vector2(136, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(16, 270)
+
+[sub_resource type="RectangleShape2D" id="pool_floor_shape"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="step_platform_shape"]
+size = Vector2(60, 10)
+
+[sub_resource type="RectangleShape2D" id="altar_platform_shape"]
+size = Vector2(116, 10)
+
+[sub_resource type="RectangleShape2D" id="treasure_platform_shape"]
+size = Vector2(58, 10)
+
+[node name="DoushuaiHuofu" type="Node2D"]
+script = ExtResource("1")
+
+; Background（青铜紫阙炼丹火府）
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.08, 0.04, 0.11, 1)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 270, 0, 270)
+
+; 穹顶紫金丹光（斜洒光柱）
+[node name="VaultBeam1" type="Polygon2D" parent="."]
+color = Color(0.78, 0.55, 0.95, 0.08)
+polygon = PackedVector2Array(42, 0, 88, 0, 112, 226, 62, 226)
+
+[node name="VaultBeam2" type="Polygon2D" parent="."]
+color = Color(0.95, 0.72, 0.42, 0.07)
+polygon = PackedVector2Array(212, 0, 268, 0, 286, 226, 194, 226)
+
+[node name="VaultBeam3" type="Polygon2D" parent="."]
+color = Color(0.82, 0.52, 0.98, 0.08)
+polygon = PackedVector2Array(388, 0, 438, 0, 456, 226, 372, 226)
+
+; 丹火辉光（两处岩浆丹池上腾起的紫金火影）
+[node name="MagmaGlow0" type="Polygon2D" parent="."]
+color = Color(1.0, 0.48, 0.14, 0.13)
+polygon = PackedVector2Array(114, 128, 166, 128, 160, 238, 120, 238)
+
+[node name="MagmaGlow1" type="Polygon2D" parent="."]
+color = Color(1.0, 0.48, 0.14, 0.13)
+polygon = PackedVector2Array(314, 128, 366, 128, 360, 238, 320, 238)
+
+; 发光青铜炉柱×4（炉身 + 柱冠 + 内部丹火缝）
+[node name="FurnacePillar0" type="Polygon2D" parent="."]
+color = Color(0.28, 0.19, 0.13, 1)
+polygon = PackedVector2Array(60, 32, 74, 32, 74, 226, 60, 226)
+
+[node name="FurnacePillar0Cap" type="Polygon2D" parent="."]
+color = Color(0.62, 0.46, 0.25, 1)
+polygon = PackedVector2Array(55, 24, 79, 24, 76, 34, 58, 34)
+
+[node name="FurnacePillar0Flue" type="Polygon2D" parent="."]
+color = Color(1.0, 0.58, 0.22, 0.72)
+polygon = PackedVector2Array(65, 58, 69, 58, 69, 198, 65, 198)
+
+[node name="FurnacePillar1" type="Polygon2D" parent="."]
+color = Color(0.28, 0.19, 0.13, 1)
+polygon = PackedVector2Array(188, 32, 202, 32, 202, 226, 188, 226)
+
+[node name="FurnacePillar1Cap" type="Polygon2D" parent="."]
+color = Color(0.62, 0.46, 0.25, 1)
+polygon = PackedVector2Array(183, 24, 207, 24, 204, 34, 186, 34)
+
+[node name="FurnacePillar1Flue" type="Polygon2D" parent="."]
+color = Color(0.92, 0.56, 0.96, 0.68)
+polygon = PackedVector2Array(193, 52, 197, 52, 197, 202, 193, 202)
+
+[node name="FurnacePillar2" type="Polygon2D" parent="."]
+color = Color(0.28, 0.19, 0.13, 1)
+polygon = PackedVector2Array(278, 32, 292, 32, 292, 226, 278, 226)
+
+[node name="FurnacePillar2Cap" type="Polygon2D" parent="."]
+color = Color(0.62, 0.46, 0.25, 1)
+polygon = PackedVector2Array(273, 24, 297, 24, 294, 34, 276, 34)
+
+[node name="FurnacePillar2Flue" type="Polygon2D" parent="."]
+color = Color(0.92, 0.56, 0.96, 0.68)
+polygon = PackedVector2Array(283, 52, 287, 52, 287, 202, 283, 202)
+
+[node name="FurnacePillar3" type="Polygon2D" parent="."]
+color = Color(0.28, 0.19, 0.13, 1)
+polygon = PackedVector2Array(406, 32, 420, 32, 420, 226, 406, 226)
+
+[node name="FurnacePillar3Cap" type="Polygon2D" parent="."]
+color = Color(0.62, 0.46, 0.25, 1)
+polygon = PackedVector2Array(401, 24, 425, 24, 422, 34, 404, 34)
+
+[node name="FurnacePillar3Flue" type="Polygon2D" parent="."]
+color = Color(1.0, 0.58, 0.22, 0.72)
+polygon = PackedVector2Array(411, 58, 415, 58, 415, 198, 411, 198)
+
+; 穹顶八卦主炉剪影（背景核心意象）
+[node name="BaguaCauldron" type="Polygon2D" parent="."]
+color = Color(0.26, 0.17, 0.24, 1)
+polygon = PackedVector2Array(208, 226, 202, 184, 214, 160, 266, 160, 278, 184, 272, 226)
+
+[node name="BaguaCauldronRim" type="Polygon2D" parent="."]
+color = Color(0.68, 0.5, 0.28, 1)
+polygon = PackedVector2Array(210, 154, 270, 154, 266, 164, 214, 164)
+
+[node name="BaguaCoreGlow" type="Polygon2D" parent="."]
+color = Color(0.95, 0.58, 0.24, 0.34)
+polygon = PackedVector2Array(224, 174, 256, 174, 260, 210, 220, 210)
+
+; 入口丹廊（x 0~108）
+[node name="Ground1" type="StaticBody2D" parent="."]
+position = Vector2(54, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground1"]
+shape = SubResource("ground_side_shape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground1"]
+color = Color(0.26, 0.17, 0.12, 1)
+polygon = PackedVector2Array(-54, -12, 54, -12, 54, 12, -54, 12)
+
+[node name="Trim" type="Polygon2D" parent="Ground1"]
+color = Color(0.58, 0.42, 0.65, 0.85)
+polygon = PackedVector2Array(-54, -12, 54, -12, 54, -8, -54, -8)
+
+; 中央炼台与出口安全区（x 172~308，覆盖 ExitPortal x=240）
+[node name="Ground2" type="StaticBody2D" parent="."]
+position = Vector2(240, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2"]
+shape = SubResource("ground_mid_shape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground2"]
+color = Color(0.26, 0.17, 0.12, 1)
+polygon = PackedVector2Array(-68, -12, 68, -12, 68, 12, -68, 12)
+
+[node name="Trim" type="Polygon2D" parent="Ground2"]
+color = Color(0.68, 0.5, 0.32, 0.9)
+polygon = PackedVector2Array(-68, -12, 68, -12, 68, -8, -68, -8)
+
+; 炉灵殿（x 372~480，Boss 所在）
+[node name="Ground3" type="StaticBody2D" parent="."]
+position = Vector2(426, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3"]
+shape = SubResource("ground_side_shape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground3"]
+color = Color(0.26, 0.17, 0.12, 1)
+polygon = PackedVector2Array(-54, -12, 54, -12, 54, 12, -54, 12)
+
+[node name="Trim" type="Polygon2D" parent="Ground3"]
+color = Color(0.58, 0.42, 0.65, 0.85)
+polygon = PackedVector2Array(-54, -12, 54, -12, 54, -8, -54, -8)
+
+; 岩浆池底（防坠出房间，落入吃 FireZone 伤害但可跳出）
+[node name="PoolFloor0" type="StaticBody2D" parent="."]
+position = Vector2(140, 262)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoolFloor0"]
+shape = SubResource("pool_floor_shape")
+
+[node name="PoolFloorVisual" type="Polygon2D" parent="PoolFloor0"]
+color = Color(0.18, 0.08, 0.08, 1)
+polygon = PackedVector2Array(-32, -8, 32, -8, 32, 8, -32, 8)
+
+[node name="PoolFloor1" type="StaticBody2D" parent="."]
+position = Vector2(340, 262)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoolFloor1"]
+shape = SubResource("pool_floor_shape")
+
+[node name="PoolFloorVisual" type="Polygon2D" parent="PoolFloor1"]
+color = Color(0.18, 0.08, 0.08, 1)
+polygon = PackedVector2Array(-32, -8, 32, -8, 32, 8, -32, 8)
+
+; 左右殿墙
+[node name="WallL" type="StaticBody2D" parent="."]
+position = Vector2(0, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallL"]
+shape = SubResource("wall_shape")
+
+[node name="WallVisualL" type="Polygon2D" parent="WallL"]
+color = Color(0.2, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-8, -135, 8, -135, 8, 135, -8, 135)
+
+[node name="WallR" type="StaticBody2D" parent="."]
+position = Vector2(480, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallR"]
+shape = SubResource("wall_shape")
+
+[node name="WallVisualR" type="Polygon2D" parent="WallR"]
+color = Color(0.2, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-8, -135, 8, -135, 8, 135, -8, 135)
+
+; 跨火单向铜踏台×2（两处岩浆丹池上方）
+[node name="BronzeStepL" type="StaticBody2D" parent="."]
+position = Vector2(140, 178)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BronzeStepL"]
+shape = SubResource("step_platform_shape")
+one_way_collision = true
+
+[node name="PlatformVisual" type="Polygon2D" parent="BronzeStepL"]
+color = Color(0.55, 0.39, 0.22, 1)
+polygon = PackedVector2Array(-30, -5, 30, -5, 30, 5, -30, 5)
+
+[node name="Trim" type="Polygon2D" parent="BronzeStepL"]
+color = Color(0.86, 0.68, 0.42, 0.9)
+polygon = PackedVector2Array(-30, -5, 30, -5, 30, -2, -30, -2)
+
+[node name="BronzeStepR" type="StaticBody2D" parent="."]
+position = Vector2(340, 178)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BronzeStepR"]
+shape = SubResource("step_platform_shape")
+one_way_collision = true
+
+[node name="PlatformVisual" type="Polygon2D" parent="BronzeStepR"]
+color = Color(0.55, 0.39, 0.22, 1)
+polygon = PackedVector2Array(-30, -5, 30, -5, 30, 5, -30, 5)
+
+[node name="Trim" type="Polygon2D" parent="BronzeStepR"]
+color = Color(0.86, 0.68, 0.42, 0.9)
+polygon = PackedVector2Array(-30, -5, 30, -5, 30, -2, -30, -2)
+
+; 太清丹台（中央单向高台，精英铜炉卫镇守）
+[node name="AlchemyAltar" type="StaticBody2D" parent="."]
+position = Vector2(240, 146)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AlchemyAltar"]
+shape = SubResource("altar_platform_shape")
+one_way_collision = true
+
+[node name="PlatformVisual" type="Polygon2D" parent="AlchemyAltar"]
+color = Color(0.46, 0.32, 0.26, 1)
+polygon = PackedVector2Array(-58, -5, 58, -5, 58, 5, -58, 5)
+
+[node name="Trim" type="Polygon2D" parent="AlchemyAltar"]
+color = Color(0.85, 0.62, 0.95, 0.92)
+polygon = PackedVector2Array(-58, -5, 58, -5, 58, -2, -58, -2)
+
+; 藏丹高台（隐藏极品灵石）
+[node name="UpperTreasureStep" type="StaticBody2D" parent="."]
+position = Vector2(240, 96)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperTreasureStep"]
+shape = SubResource("treasure_platform_shape")
+one_way_collision = true
+
+[node name="PlatformVisual" type="Polygon2D" parent="UpperTreasureStep"]
+color = Color(0.56, 0.38, 0.26, 1)
+polygon = PackedVector2Array(-29, -5, 29, -5, 29, 5, -29, 5)
+
+[node name="Trim" type="Polygon2D" parent="UpperTreasureStep"]
+color = Color(0.95, 0.78, 0.42, 0.95)
+polygon = PackedVector2Array(-29, -5, 29, -5, 29, -2, -29, -2)
+
+; 炉灵基座装饰（Boss 身后丹火莲台）
+[node name="BossBrazier" type="Polygon2D" parent="."]
+color = Color(0.44, 0.28, 0.18, 1)
+polygon = PackedVector2Array(422, 226, 456, 226, 452, 206, 426, 206)
+
+[node name="BossBrazierFlame" type="Polygon2D" parent="."]
+color = Color(0.96, 0.56, 0.22, 0.55)
+polygon = PackedVector2Array(428, 206, 439, 178, 450, 206)
+
+[node name="SpawnEntrance" type="Marker2D" parent="."]
+position = Vector2(40, 200)
+
+[node name="SpawnExit" type="Marker2D" parent="."]
+position = Vector2(240, 200)

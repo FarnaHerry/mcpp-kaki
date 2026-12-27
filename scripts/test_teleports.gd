@@ -1,5 +1,5 @@
 # 云游阵 harness（TeleportArray + teleport_panel + data/teleports.json）：
-# ① JSON 装配（10 阵点/主场景 3 碑）② 走近自动铭刻（flag）
+# ① JSON 装配（12 阵点/主场景 3 碑）② 走近自动铭刻（flag）
 # ③ X 开驾云面板（暂停/未铭刻 ？？？）④ 同洲驾云落阵点
 # ⑤ 跨洲境界门控拒行（凡人）→ 金丹后驾云跨洲落阵点 ⑥ 铭刻随存档持久
 # 注：一帧只按一键（同帧连按会被引擎 Input 去抖吞掉）；暂停断言在压掉前取样
@@ -62,7 +62,7 @@ func _process(delta) -> bool:
 		0:
 			# ① 装配
 			var dl = root.find_child("DataLoader", true, false)
-			_check(int(dl.call("get_all_teleports").size()) == 10, "teleports.json 10 阵点")
+			_check(int(dl.call("get_all_teleports").size()) == 12, "teleports.json 12 阵点")
 			_check(get_nodes_in_group("tp_arrays").size() == 3, "主场景 3 座阵碑（落霞村/花果山/东海之滨）")
 			var lx = root.find_child("TpArray_luoxia", true, false)
 			_check(lx != null and String(lx.call("get_tp_name")) == "落霞村", "落霞村阵碑就位")

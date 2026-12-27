@@ -1,5 +1,5 @@
 # H2 harness: 云游图（GameMenu 云游页）
-# ①ESC 菜单翻页到云游页 ②四洲行渲染（当前/未解锁标记）③锁定洲 X 拒行
+# ①ESC 菜单翻页到云游页 ②七洲行渲染（当前/未解锁标记）③锁定洲 X 拒行
 # ④当前洲 X 提示 ⑤金丹后 X 旅行（关菜单+切场景+横幅）⑥返程
 extends SceneTree
 
@@ -135,16 +135,20 @@ func _process(delta) -> bool:
 			_check(_has_menu_label("西牛贺洲"), "洲行：西牛贺洲")
 			_check(_has_menu_label("南赡部洲") and _has_menu_label("北俱芦洲"), "洲行：南赡/北俱")
 			_check(_has_menu_label("【当前】"), "当前洲标记")
-			_check(_count_menu_label("未解锁") == 4, "凡人期四洲未解锁灰显（西牛/南赡/北俱/天界）")
+			_check(_count_menu_label("未解锁") == 6, "凡人期六洲未解锁灰显")
 			_check(_has_menu_label("条件："), "门控条件话术")
 			# —— 云游图可视化地图断言（地理方位落位 + 岛体/航线绘制 + 详情栏）——
-			_check(_menu_nodes("Polygon2D").size() >= 10, "岛体绘制（5 洲 blob+岛影+描边环）")
+			_check(_menu_nodes("Polygon2D").size() >= 14, "岛体绘制（7 洲 blob+岛影+描边环）")
 			_check(_menu_nodes("ColorRect").size() >= 6, "海底板/云带/云海航线点绘制")
 			var d = _find_menu_label("东胜神洲")
 			var x = _find_menu_label("西牛贺洲")
 			var n = _find_menu_label("北俱芦洲")
 			var s = _find_menu_label("南赡部洲")
 			var t = _find_menu_label("天界")
+			var pl = _find_menu_label("蓬莱仙岛")
+			var sea = _find_menu_label("幽冥血海")
+			_check(pl != null and d != null and pl.position.y < d.position.y, "蓬莱位于东胜上方")
+			_check(sea != null and s != null and sea.position.y > s.position.y, "幽冥血海位于南赡下方")
 			_check(d != null and x != null and d.position.x > x.position.x, "东胜在东、西牛在西")
 			_check(n != null and s != null and n.position.y < s.position.y, "北俱在北、南赡在南")
 			_check(t != null and n != null and t.position.y < n.position.y, "天界浮空最北（九霄之上）")

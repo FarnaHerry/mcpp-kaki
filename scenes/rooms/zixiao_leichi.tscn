@@ -1,0 +1,298 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/zixiao_leichi.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="ground_side_shape"]
+size = Vector2(108, 24)
+
+[sub_resource type="RectangleShape2D" id="ground_mid_shape"]
+size = Vector2(136, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(16, 270)
+
+[sub_resource type="RectangleShape2D" id="pool_floor_shape"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="conductor_platform_shape"]
+size = Vector2(62, 10)
+
+[sub_resource type="RectangleShape2D" id="altar_platform_shape"]
+size = Vector2(116, 10)
+
+[sub_resource type="RectangleShape2D" id="treasure_platform_shape"]
+size = Vector2(62, 10)
+
+[node name="ZixiaoLeichi" type="Node2D"]
+script = ExtResource("1")
+
+; Background（紫霄雷阙·九天神雷池底色）
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.06, 0.035, 0.13, 1)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 270, 0, 270)
+
+; 穹顶紫金神雷天光（斜洒电辉光幕）
+[node name="ThunderBeam0" type="Polygon2D" parent="."]
+color = Color(0.58, 0.42, 0.98, 0.09)
+polygon = PackedVector2Array(36, 0, 86, 0, 114, 226, 58, 226)
+
+[node name="ThunderBeam1" type="Polygon2D" parent="."]
+color = Color(0.95, 0.78, 0.42, 0.07)
+polygon = PackedVector2Array(210, 0, 270, 0, 290, 226, 190, 226)
+
+[node name="ThunderBeam2" type="Polygon2D" parent="."]
+color = Color(0.45, 0.82, 1.0, 0.08)
+polygon = PackedVector2Array(386, 0, 438, 0, 458, 226, 370, 226)
+
+; 两座雷池腾起的紫青电雾光柱
+[node name="PoolAura0" type="Polygon2D" parent="."]
+color = Color(0.56, 0.36, 0.98, 0.15)
+polygon = PackedVector2Array(112, 120, 168, 120, 162, 240, 118, 240)
+
+[node name="PoolAura1" type="Polygon2D" parent="."]
+color = Color(0.48, 0.72, 1.0, 0.14)
+polygon = PackedVector2Array(312, 120, 368, 120, 362, 240, 318, 240)
+
+; 镇池雷纹方尖柱×4（紫曜石柱 + 金箍柱冠 + 青金雷髓缝）
+[node name="ThunderObelisk0" type="Polygon2D" parent="."]
+color = Color(0.18, 0.11, 0.32, 1)
+polygon = PackedVector2Array(58, 30, 72, 30, 74, 226, 56, 226)
+
+[node name="ThunderObelisk0Cap" type="Polygon2D" parent="."]
+color = Color(0.82, 0.64, 0.3, 1)
+polygon = PackedVector2Array(54, 26, 65, 14, 76, 26, 73, 32, 57, 32)
+
+[node name="ThunderObelisk0Core" type="Polygon2D" parent="."]
+color = Color(0.52, 0.9, 1.0, 0.76)
+polygon = PackedVector2Array(63, 52, 67, 52, 67, 200, 63, 200)
+
+[node name="ThunderObelisk1" type="Polygon2D" parent="."]
+color = Color(0.18, 0.11, 0.32, 1)
+polygon = PackedVector2Array(186, 30, 200, 30, 202, 226, 184, 226)
+
+[node name="ThunderObelisk1Cap" type="Polygon2D" parent="."]
+color = Color(0.82, 0.64, 0.3, 1)
+polygon = PackedVector2Array(182, 26, 193, 14, 204, 26, 201, 32, 185, 32)
+
+[node name="ThunderObelisk1Core" type="Polygon2D" parent="."]
+color = Color(0.96, 0.8, 0.38, 0.76)
+polygon = PackedVector2Array(191, 48, 195, 48, 195, 204, 191, 204)
+
+[node name="ThunderObelisk2" type="Polygon2D" parent="."]
+color = Color(0.18, 0.11, 0.32, 1)
+polygon = PackedVector2Array(280, 30, 294, 30, 296, 226, 278, 226)
+
+[node name="ThunderObelisk2Cap" type="Polygon2D" parent="."]
+color = Color(0.82, 0.64, 0.3, 1)
+polygon = PackedVector2Array(276, 26, 287, 14, 298, 26, 295, 32, 279, 32)
+
+[node name="ThunderObelisk2Core" type="Polygon2D" parent="."]
+color = Color(0.96, 0.8, 0.38, 0.76)
+polygon = PackedVector2Array(285, 48, 289, 48, 289, 204, 285, 204)
+
+[node name="ThunderObelisk3" type="Polygon2D" parent="."]
+color = Color(0.18, 0.11, 0.32, 1)
+polygon = PackedVector2Array(408, 30, 422, 30, 424, 226, 406, 226)
+
+[node name="ThunderObelisk3Cap" type="Polygon2D" parent="."]
+color = Color(0.82, 0.64, 0.3, 1)
+polygon = PackedVector2Array(404, 26, 415, 14, 426, 26, 423, 32, 407, 32)
+
+[node name="ThunderObelisk3Core" type="Polygon2D" parent="."]
+color = Color(0.52, 0.9, 1.0, 0.76)
+polygon = PackedVector2Array(413, 52, 417, 52, 417, 200, 413, 200)
+
+; 悬空镇雷金锁链（横贯雷柱之间）
+[node name="GoldChainL" type="Polygon2D" parent="."]
+color = Color(0.88, 0.68, 0.28, 0.62)
+polygon = PackedVector2Array(70, 56, 130, 74, 188, 56, 188, 59, 130, 78, 70, 59)
+
+[node name="GoldChainR" type="Polygon2D" parent="."]
+color = Color(0.88, 0.68, 0.28, 0.62)
+polygon = PackedVector2Array(292, 56, 350, 74, 410, 56, 410, 59, 350, 78, 292, 59)
+
+; 中央紫霄神雷法印（远景核心徽记）
+[node name="ThunderSealOuter" type="Polygon2D" parent="."]
+color = Color(0.82, 0.64, 0.28, 0.34)
+polygon = PackedVector2Array(240, 148, 270, 178, 240, 208, 210, 178)
+
+[node name="ThunderSealInner" type="Polygon2D" parent="."]
+color = Color(0.56, 0.38, 0.95, 0.42)
+polygon = PackedVector2Array(240, 158, 260, 178, 240, 198, 220, 178)
+
+[node name="ThunderSealCore" type="Polygon2D" parent="."]
+color = Color(0.62, 0.94, 1.0, 0.48)
+polygon = PackedVector2Array(240, 168, 250, 178, 240, 188, 230, 178)
+
+; 入口雷廊（x 0~108）
+[node name="Ground1" type="StaticBody2D" parent="."]
+position = Vector2(54, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground1"]
+shape = SubResource("ground_side_shape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground1"]
+color = Color(0.17, 0.11, 0.28, 1)
+polygon = PackedVector2Array(-54, -12, 54, -12, 54, 12, -54, 12)
+
+[node name="Trim" type="Polygon2D" parent="Ground1"]
+color = Color(0.84, 0.66, 0.32, 0.9)
+polygon = PackedVector2Array(-54, -12, 54, -12, 54, -8, -54, -8)
+
+; 中央镇雷台与出口安全区（x 172~308，覆盖 ExitPortal x=240）
+[node name="Ground2" type="StaticBody2D" parent="."]
+position = Vector2(240, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2"]
+shape = SubResource("ground_mid_shape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground2"]
+color = Color(0.19, 0.12, 0.31, 1)
+polygon = PackedVector2Array(-68, -12, 68, -12, 68, 12, -68, 12)
+
+[node name="Trim" type="Polygon2D" parent="Ground2"]
+color = Color(0.92, 0.74, 0.36, 0.92)
+polygon = PackedVector2Array(-68, -12, 68, -12, 68, -8, -68, -8)
+
+; 东侧雷尊殿台（x 372~480，九天雷尊 Boss 所在）
+[node name="Ground3" type="StaticBody2D" parent="."]
+position = Vector2(426, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3"]
+shape = SubResource("ground_side_shape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground3"]
+color = Color(0.17, 0.11, 0.28, 1)
+polygon = PackedVector2Array(-54, -12, 54, -12, 54, 12, -54, 12)
+
+[node name="Trim" type="Polygon2D" parent="Ground3"]
+color = Color(0.84, 0.66, 0.32, 0.9)
+polygon = PackedVector2Array(-54, -12, 54, -12, 54, -8, -54, -8)
+
+; 雷池槽底（防坠出房间，落入吃雷池元素伤害但可跳出）
+[node name="PoolFloor0" type="StaticBody2D" parent="."]
+position = Vector2(140, 262)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoolFloor0"]
+shape = SubResource("pool_floor_shape")
+
+[node name="PoolFloorVisual" type="Polygon2D" parent="PoolFloor0"]
+color = Color(0.12, 0.07, 0.22, 1)
+polygon = PackedVector2Array(-32, -8, 32, -8, 32, 8, -32, 8)
+
+[node name="PoolFloor1" type="StaticBody2D" parent="."]
+position = Vector2(340, 262)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoolFloor1"]
+shape = SubResource("pool_floor_shape")
+
+[node name="PoolFloorVisual" type="Polygon2D" parent="PoolFloor1"]
+color = Color(0.12, 0.07, 0.22, 1)
+polygon = PackedVector2Array(-32, -8, 32, -8, 32, 8, -32, 8)
+
+; 左右雷阙高墙
+[node name="WallL" type="StaticBody2D" parent="."]
+position = Vector2(0, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallL"]
+shape = SubResource("wall_shape")
+
+[node name="WallVisualL" type="Polygon2D" parent="WallL"]
+color = Color(0.14, 0.08, 0.24, 1)
+polygon = PackedVector2Array(-8, -135, 8, -135, 8, 135, -8, 135)
+
+[node name="WallR" type="StaticBody2D" parent="."]
+position = Vector2(480, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallR"]
+shape = SubResource("wall_shape")
+
+[node name="WallVisualR" type="Polygon2D" parent="WallR"]
+color = Color(0.14, 0.08, 0.24, 1)
+polygon = PackedVector2Array(-8, -135, 8, -135, 8, 135, -8, 135)
+
+; 悬空导雷玉阶×2（两处雷池上方单向踏台，禁飞重压区须借此跨池）
+[node name="JadeConductorL" type="StaticBody2D" parent="."]
+position = Vector2(140, 176)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JadeConductorL"]
+shape = SubResource("conductor_platform_shape")
+one_way_collision = true
+
+[node name="PlatformVisual" type="Polygon2D" parent="JadeConductorL"]
+color = Color(0.36, 0.26, 0.62, 1)
+polygon = PackedVector2Array(-31, -5, 31, -5, 27, 5, -27, 5)
+
+[node name="Trim" type="Polygon2D" parent="JadeConductorL"]
+color = Color(0.62, 0.94, 1.0, 0.92)
+polygon = PackedVector2Array(-31, -5, 31, -5, 31, -2, -31, -2)
+
+[node name="JadeConductorR" type="StaticBody2D" parent="."]
+position = Vector2(340, 176)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JadeConductorR"]
+shape = SubResource("conductor_platform_shape")
+one_way_collision = true
+
+[node name="PlatformVisual" type="Polygon2D" parent="JadeConductorR"]
+color = Color(0.36, 0.26, 0.62, 1)
+polygon = PackedVector2Array(-31, -5, 31, -5, 27, 5, -27, 5)
+
+[node name="Trim" type="Polygon2D" parent="JadeConductorR"]
+color = Color(0.62, 0.94, 1.0, 0.92)
+polygon = PackedVector2Array(-31, -5, 31, -5, 31, -2, -31, -2)
+
+; 紫霄镇雷祭坛（中央单向高台，精英狂暴雷灵战偶镇守）
+[node name="ThunderAltar" type="StaticBody2D" parent="."]
+position = Vector2(240, 144)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ThunderAltar"]
+shape = SubResource("altar_platform_shape")
+one_way_collision = true
+
+[node name="PlatformVisual" type="Polygon2D" parent="ThunderAltar"]
+color = Color(0.3, 0.2, 0.52, 1)
+polygon = PackedVector2Array(-58, -5, 58, -5, 54, 5, -54, 5)
+
+[node name="Trim" type="Polygon2D" parent="ThunderAltar"]
+color = Color(0.95, 0.78, 0.38, 0.94)
+polygon = PackedVector2Array(-58, -5, 58, -5, 58, -2, -58, -2)
+
+; 剑冢雷髓高台（隐藏极品灵石×2）
+[node name="UpperJadeAltar" type="StaticBody2D" parent="."]
+position = Vector2(240, 94)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperJadeAltar"]
+shape = SubResource("treasure_platform_shape")
+one_way_collision = true
+
+[node name="PlatformVisual" type="Polygon2D" parent="UpperJadeAltar"]
+color = Color(0.38, 0.26, 0.64, 1)
+polygon = PackedVector2Array(-31, -5, 31, -5, 27, 5, -27, 5)
+
+[node name="Trim" type="Polygon2D" parent="UpperJadeAltar"]
+color = Color(0.98, 0.84, 0.44, 0.96)
+polygon = PackedVector2Array(-31, -5, 31, -5, 31, -2, -31, -2)
+
+; 雷尊神座装饰（九天雷尊身后紫金雷剑基座）
+[node name="LeiZunDais" type="Polygon2D" parent="."]
+color = Color(0.28, 0.18, 0.48, 1)
+polygon = PackedVector2Array(418, 226, 456, 226, 452, 206, 422, 206)
+
+[node name="LeiZunDaisGold" type="Polygon2D" parent="."]
+color = Color(0.92, 0.74, 0.34, 0.9)
+polygon = PackedVector2Array(420, 206, 454, 206, 452, 210, 422, 210)
+
+[node name="LeiZunBladeSpire" type="Polygon2D" parent="."]
+color = Color(0.62, 0.92, 1.0, 0.55)
+polygon = PackedVector2Array(434, 206, 437, 170, 440, 206)
+
+[node name="SpawnEntrance" type="Marker2D" parent="."]
+position = Vector2(42, 200)
+
+[node name="SpawnExit" type="Marker2D" parent="."]
+position = Vector2(240, 200)

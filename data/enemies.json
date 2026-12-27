@@ -1584,5 +1584,493 @@
       38
     ],
     "drops": "cang_zhen_ge"
+  },
+  "xue_sha_gui": {
+    "name": "血煞鬼",
+    "hp": 240,
+    "atk": 55,
+    "speed": 90,
+    "detection": 300,
+    "attack_range": 38,
+    "attack_cooldown": 0.9,
+    "realm": 8,
+    "flags": [],
+    "color": [
+      0.78,
+      0.16,
+      0.2,
+      1.0
+    ],
+    "size": [
+      22,
+      30
+    ],
+    "drops": ""
+  },
+  "xue_ya_fu": {
+    "name": "血鸦蝠",
+    "hp": 190,
+    "atk": 48,
+    "speed": 120,
+    "detection": 340,
+    "attack_range": 38,
+    "attack_cooldown": 0.85,
+    "realm": 8,
+    "flags": [
+      "flying"
+    ],
+    "color": [
+      0.62,
+      0.12,
+      0.18,
+      1.0
+    ],
+    "size": [
+      20,
+      24
+    ],
+    "drops": ""
+  },
+  "xiu_luo_zhan_jiang": {
+    "name": "修罗战将",
+    "hp": 360,
+    "atk": 72,
+    "speed": 65,
+    "detection": 320,
+    "attack_range": 42,
+    "attack_cooldown": 1.15,
+    "realm": 8,
+    "flags": [
+      "heavy"
+    ],
+    "color": [
+      0.68,
+      0.14,
+      0.12,
+      1.0
+    ],
+    "size": [
+      26,
+      34
+    ],
+    "drops": ""
+  },
+  "xue_hai_xiu_luo_wang": {
+    "name": "血海修罗王",
+    "hp": 320,
+    "atk": 88,
+    "speed": 80,
+    "detection": 460,
+    "attack_range": 46,
+    "attack_cooldown": 0.85,
+    "realm": 8,
+    "flags": [
+      "boss"
+    ],
+    "color": [
+      0.88,
+      0.12,
+      0.14,
+      1.0
+    ],
+    "size": [
+      28,
+      38
+    ],
+    "drops": "xiuluo_xuedian"
+  },
+  "huo_ling_tong_zi": {
+    "name": "火灵童子",
+    "hp": 420,
+    "atk": 88,
+    "speed": 78,
+    "detection": 360,
+    "attack_range": 260,
+    "attack_cooldown": 1.2,
+    "preferred": 180,
+    "realm": 10,
+    "flags": [
+      "ranged"
+    ],
+    "color": [
+      1.0,
+      0.48,
+      0.18,
+      1.0
+    ],
+    "size": [
+      20,
+      26
+    ],
+    "drops": "",
+    "proj_element": "huo"
+  },
+  "tong_lu_wei": {
+    "name": "铜炉卫",
+    "hp": 520,
+    "atk": 92,
+    "speed": 48,
+    "detection": 280,
+    "attack_range": 40,
+    "attack_cooldown": 1.3,
+    "realm": 10,
+    "flags": [
+      "heavy"
+    ],
+    "color": [
+      0.72,
+      0.48,
+      0.24,
+      1.0
+    ],
+    "size": [
+      24,
+      30
+    ],
+    "drops": ""
+  },
+  "tai_qing_lu_ling": {
+    "name": "太清炉灵",
+    "hp": 420,
+    "atk": 108,
+    "speed": 85,
+    "detection": 460,
+    "attack_range": 48,
+    "attack_cooldown": 0.85,
+    "realm": 10,
+    "flags": [
+      "boss"
+    ],
+    "color": [
+      0.88,
+      0.56,
+      0.96,
+      1.0
+    ],
+    "size": [
+      28,
+      38
+    ],
+    "drops": "doushuai_huofu"
+  },
+  "zhi_zhu_jing": {
+    "name": "蜘蛛精",
+    "hp": 90,
+    "atk": 22,
+    "speed": 72,
+    "detection": 260,
+    "attack_range": 36,
+    "attack_cooldown": 0.9,
+    "realm": 4,
+    "flags": [],
+    "color": [
+      0.38,
+      0.24,
+      0.46,
+      1.0
+    ],
+    "size": [
+      20,
+      26
+    ],
+    "drops": ""
+  },
+  "du_xie_yao": {
+    "name": "毒蝎妖",
+    "hp": 80,
+    "atk": 20,
+    "speed": 66,
+    "detection": 340,
+    "attack_range": 250,
+    "attack_cooldown": 1.35,
+    "preferred": 175,
+    "realm": 4,
+    "flags": [
+      "ranged"
+    ],
+    "color": [
+      0.24,
+      0.56,
+      0.36,
+      1.0
+    ],
+    "size": [
+      20,
+      26
+    ],
+    "drops": "",
+    "proj_element": "mu"
+  },
+  "pan_si_da_xian": {
+    "name": "盘丝大仙",
+    "hp": 160,
+    "atk": 34,
+    "speed": 82,
+    "detection": 440,
+    "attack_range": 44,
+    "attack_cooldown": 0.85,
+    "realm": 4,
+    "flags": [
+      "boss"
+    ],
+    "color": [
+      0.64,
+      0.32,
+      0.72,
+      1.0
+    ],
+    "size": [
+      28,
+      36
+    ],
+    "drops": "pan_si_dong"
+  },
+  "feng_lei_niao": {
+    "name": "风雷鸟",
+    "hp": 300,
+    "atk": 68,
+    "speed": 135,
+    "detection": 360,
+    "attack_range": 38,
+    "attack_cooldown": 0.85,
+    "realm": 9,
+    "flags": [
+      "flying"
+    ],
+    "color": [
+      0.42,
+      0.86,
+      0.92,
+      1.0
+    ],
+    "size": [
+      22,
+      24
+    ],
+    "drops": "",
+    "elite_chance": 0.08
+  },
+  "peng_ling_wei": {
+    "name": "鹏灵卫",
+    "hp": 320,
+    "atk": 72,
+    "speed": 82,
+    "detection": 360,
+    "attack_range": 260,
+    "attack_cooldown": 1.15,
+    "preferred": 175,
+    "realm": 9,
+    "flags": [
+      "ranged"
+    ],
+    "proj_element": "feng",
+    "color": [
+      0.56,
+      0.8,
+      0.82,
+      1.0
+    ],
+    "size": [
+      20,
+      28
+    ],
+    "drops": "",
+    "elite_chance": 0.08
+  },
+  "kun_peng_can_ling": {
+    "name": "鲲鹏残灵",
+    "hp": 380,
+    "atk": 96,
+    "speed": 72,
+    "detection": 440,
+    "attack_range": 48,
+    "attack_cooldown": 0.95,
+    "realm": 9,
+    "flags": [
+      "boss"
+    ],
+    "color": [
+      0.72,
+      0.88,
+      0.78,
+      1.0
+    ],
+    "size": [
+      28,
+      36
+    ],
+    "drops": "kun_peng_yi_xu"
+  },
+  "xian_he_yao": {
+    "name": "仙鹤妖",
+    "hp": 135,
+    "atk": 32,
+    "speed": 115,
+    "detection": 330,
+    "attack_range": 38,
+    "attack_cooldown": 0.9,
+    "realm": 5,
+    "flags": [
+      "flying"
+    ],
+    "color": [
+      0.85,
+      0.95,
+      0.96,
+      1.0
+    ],
+    "size": [
+      22,
+      24
+    ],
+    "drops": ""
+  },
+  "bi_hai_jiao_ren": {
+    "name": "碧海鲛人",
+    "hp": 145,
+    "atk": 34,
+    "speed": 80,
+    "detection": 340,
+    "attack_range": 260,
+    "attack_cooldown": 1.2,
+    "preferred": 170,
+    "realm": 5,
+    "flags": [
+      "ranged"
+    ],
+    "proj_element": "shui",
+    "color": [
+      0.28,
+      0.82,
+      0.78,
+      1.0
+    ],
+    "size": [
+      20,
+      28
+    ],
+    "drops": ""
+  },
+  "xuan_jia_hai_wei": {
+    "name": "玄甲海卫",
+    "hp": 180,
+    "atk": 38,
+    "speed": 55,
+    "detection": 260,
+    "attack_range": 40,
+    "attack_cooldown": 1.2,
+    "realm": 5,
+    "flags": [
+      "heavy"
+    ],
+    "color": [
+      0.22,
+      0.56,
+      0.62,
+      1.0
+    ],
+    "size": [
+      24,
+      32
+    ],
+    "drops": ""
+  },
+  "gui_xu_xuan_gui": {
+    "name": "归墟玄龟",
+    "hp": 200,
+    "atk": 46,
+    "speed": 50,
+    "detection": 430,
+    "attack_range": 44,
+    "attack_cooldown": 1.0,
+    "realm": 5,
+    "flags": [
+      "boss"
+    ],
+    "color": [
+      0.2,
+      0.72,
+      0.68,
+      1.0
+    ],
+    "size": [
+      30,
+      36
+    ],
+    "drops": "guixu_haiyan"
+  },
+  "lei_ling_zhan_ou": {
+    "name": "雷灵战偶",
+    "hp": 560,
+    "atk": 105,
+    "speed": 62,
+    "detection": 320,
+    "attack_range": 42,
+    "attack_cooldown": 1.15,
+    "realm": 11,
+    "flags": [
+      "heavy"
+    ],
+    "color": [
+      0.62,
+      0.48,
+      0.92,
+      1.0
+    ],
+    "size": [
+      26,
+      34
+    ],
+    "drops": ""
+  },
+  "zi_dian_xian_wei": {
+    "name": "紫电仙卫",
+    "hp": 480,
+    "atk": 98,
+    "speed": 88,
+    "detection": 380,
+    "attack_range": 270,
+    "attack_cooldown": 1.1,
+    "preferred": 180,
+    "realm": 11,
+    "flags": [
+      "ranged"
+    ],
+    "proj_element": "lei",
+    "color": [
+      0.76,
+      0.52,
+      1.0,
+      1.0
+    ],
+    "size": [
+      20,
+      28
+    ],
+    "drops": ""
+  },
+  "jiu_tian_lei_zun": {
+    "name": "九天雷尊",
+    "hp": 500,
+    "atk": 126,
+    "speed": 92,
+    "detection": 460,
+    "attack_range": 48,
+    "attack_cooldown": 0.85,
+    "realm": 11,
+    "flags": [
+      "boss"
+    ],
+    "color": [
+      0.78,
+      0.56,
+      1.0,
+      1.0
+    ],
+    "size": [
+      30,
+      38
+    ],
+    "drops": "zixiao_leichi"
   }
 }

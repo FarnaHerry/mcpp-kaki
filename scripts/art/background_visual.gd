@@ -10,6 +10,20 @@ static func style_for(root: Node) -> String:
 	var path := String(root.scene_file_path).to_lower()
 	if path.is_empty() and root.get_script() != null:
 		path = String(root.get_script().resource_path).to_lower()
+	if "zixiao" in path or "leichi" in path:
+		return "leichi"
+	if "guixu" in path:
+		return "water"
+	if "penglai" in path:
+		return "penglai"
+	if "xiuluo" in path:
+		return "xiuluo"
+	if "youming_xuehai" in path or "blood_sea" in path:
+		return "blood_sea"
+	if "doushuai" in path:
+		return "doushuai"
+	if "kun_peng" in path:
+		return "yunhai"
 	if "difu" in path:
 		return "difu"
 	if "yunhai" in path:

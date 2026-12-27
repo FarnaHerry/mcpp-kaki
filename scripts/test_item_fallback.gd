@@ -1,4 +1,4 @@
-# 无 DataLoader 的真实硬编码兜底：49 物品全字段必须与 items.json 一致。
+# 无 DataLoader 的真实硬编码兜底：60 物品全字段必须与 items.json 一致。
 extends SceneTree
 
 const DEFAULTS := {
@@ -46,7 +46,7 @@ func _process(_delta: float) -> bool:
 	if db == null:
 		return true
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/items.json"))
-	_check(parsed is Array and parsed.size() == 49, "items.json 读取 49 项")
+	_check(parsed is Array and parsed.size() == 60, "items.json 读取 60 项")
 	if not (parsed is Array):
 		return true
 	_check(int(db.call("get_item_count")) == parsed.size(), "兜底注册数量与 JSON 一致")
@@ -77,7 +77,7 @@ func _process(_delta: float) -> bool:
 				mismatches.append("%s.elem_resist[%d] 与 JSON 不一致" % [id, i])
 	for msg in mismatches:
 		print("  [MISMATCH] ", msg)
-	_check(mismatches.is_empty(), "49 物品兜底全字段与 JSON 一致（差异 %d）" % mismatches.size())
+	_check(mismatches.is_empty(), "60 物品兜底全字段与 JSON 一致（差异 %d）" % mismatches.size())
 	if _fail == 0:
 		print("[TEST] ALL PASS")
 	else:

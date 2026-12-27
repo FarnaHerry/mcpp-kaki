@@ -1257,10 +1257,12 @@ void GameMenu::_build_travel_page() {
 	};
 	static const NodeLayout LAYOUTS[] = {
 		{ "tianjie",   Vector2(240, 64),  Vector2(66, 26),  Color(0.95f, 0.84f, 0.45f) }, // 天界·金
-		{ "beijulu",   Vector2(330, 102), Vector2(96, 34),  Color(0.55f, 0.78f, 0.95f) }, // 北俱芦洲·冰蓝
-		{ "xiniuhe",   Vector2(104, 148), Vector2(96, 34),  Color(0.95f, 0.62f, 0.45f) }, // 西牛贺洲·赤土
+		{ "beijulu",   Vector2(288, 106), Vector2(96, 34),  Color(0.55f, 0.78f, 0.95f) }, // 北俱芦洲·冰蓝
+		{ "xiniuhe",   Vector2(104, 132), Vector2(96, 34),  Color(0.95f, 0.62f, 0.45f) }, // 西牛贺洲·赤土
 		{ "dongsheng", Vector2(376, 148), Vector2(96, 34),  Color(0.55f, 0.85f, 0.6f) },  // 东胜神洲·青
 		{ "nanzhanbu", Vector2(240, 178), Vector2(96, 34),  Color(0.9f, 0.85f, 0.55f) },  // 南赡部洲·黄土
+		{ "penglai", Vector2(398, 78), Vector2(80, 30), Color(0.45f, 0.88f, 0.82f) }, // 蓬莱仙岛
+		{ "youming_xuehai", Vector2(106, 186), Vector2(96, 30), Color(0.85f, 0.3f, 0.4f) }, // 幽冥血海
 	};
 
 	// ---- 底图：东海云海 + 天界云带 ----
@@ -1269,11 +1271,13 @@ void GameMenu::_build_travel_page() {
 	add_rect(90, 88, 300, 7, Color(1, 1, 1, 0.05f));
 
 	// ---- 云海航线（四洲环渡）+ 北俱南天门登天路 ----
-	add_route(Vector2(376, 148), Vector2(330, 102), route_c);
-	add_route(Vector2(330, 102), Vector2(104, 148), route_c);
-	add_route(Vector2(104, 148), Vector2(240, 178), route_c);
+	add_route(Vector2(376, 148), Vector2(288, 106), route_c);
+	add_route(Vector2(288, 106), Vector2(104, 132), route_c);
+	add_route(Vector2(104, 132), Vector2(240, 178), route_c);
 	add_route(Vector2(240, 178), Vector2(376, 148), route_c);
-	add_route(Vector2(330, 102), Vector2(240, 64), Color(0.8f, 0.8f, 0.85f, 0.3f)); // 登天虚线
+	add_route(Vector2(288, 106), Vector2(240, 64), Color(0.8f, 0.8f, 0.85f, 0.3f)); // 登天虚线
+	add_route(Vector2(376, 148), Vector2(398, 78), route_c);
+	add_route(Vector2(240, 178), Vector2(106, 186), route_c);
 
 	Array list = _continent_mgr->get_continent_list();
 	_travel_sel = CLAMP(_travel_sel, 0, (int)list.size() - 1);

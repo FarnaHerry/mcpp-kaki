@@ -150,5 +150,62 @@
     "min_realm": 9,
     "success_rate": 0.7,
     "desc": "攻击+20% 防御+20% 900s"
+  },
+  {
+    "id": "peng_lai_xian_lu",
+    "name": "蓬莱仙露",
+    "mats": [
+      "qian_nian_zhen_zhu",
+      "bing_xin_lian",
+      null
+    ],
+    "counts": [
+      1,
+      2,
+      0
+    ],
+    "mat_count": 2,
+    "grade": 2,
+    "min_realm": 5,
+    "success_rate": 0.85,
+    "desc": "回血75%+回灵300+修为600"
+  },
+  {
+    "id": "xuan_ming_dan",
+    "name": "玄冥归元丹",
+    "mats": [
+      "xuan_bing_sui",
+      "xuan_bing_shen",
+      null
+    ],
+    "counts": [
+      1,
+      2,
+      0
+    ],
+    "mat_count": 2,
+    "grade": 3,
+    "min_realm": 8,
+    "success_rate": 0.75,
+    "desc": "水寒不侵+护体900s"
+  },
+  {
+    "id": "jiu_zhuan_jin_dan",
+    "name": "九转金丹",
+    "mats": [
+      "tai_qing_huo_lian",
+      "qian_nian_ling_zhi",
+      null
+    ],
+    "counts": [
+      1,
+      2,
+      0
+    ],
+    "mat_count": 2,
+    "grade": 3,
+    "min_realm": 10,
+    "success_rate": 0.7,
+    "desc": "修为+12000 满血满灵"
   }
 ]

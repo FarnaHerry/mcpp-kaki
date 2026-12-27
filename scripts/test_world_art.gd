@@ -1,4 +1,4 @@
-# 世界素材 harness：49 物品 / 9 灵植 / 8 类 NPC + 叙事/商店角色。
+# 世界素材 harness：60 物品 / 9 灵植 / 8 类 NPC + 叙事/商店角色。
 # 覆盖图集坐标、品级光柱、占位回退、item_id/setup 重建、采集枯萎与 UI 子节点保留。
 extends SceneTree
 
@@ -91,7 +91,7 @@ func _spawn_assets() -> void:
 		if not (vis.texture is AtlasTexture) or vis.texture.atlas != sheet or vis.texture.region != want:
 			bad = id + " 图集坐标异常"
 			break
-	_check(bad.is_empty(), "49 种掉落物全部使用独立图标，品级光柱与坐标正确" + ("" if bad.is_empty() else " → " + bad))
+	_check(bad.is_empty(), "60 种掉落物全部使用独立图标，品级光柱与坐标正确" + ("" if bad.is_empty() else " → " + bad))
 
 	var unknown = ClassDB.instantiate("ItemPickup")
 	unknown.set("item_id", "__missing__")

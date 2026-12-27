@@ -16,6 +16,21 @@
       "sky_texture": "bg_beijulu_sky.png",
       "texture": "bg_beijulu.png"
     },
+    "blood_sea": {
+      "mid_texture": "bg_blood_sea_mid.png",
+      "near_texture": "bg_blood_sea_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
+      "size": [
+        480,
+        270
+      ],
+      "sky_texture": "bg_blood_sea_sky.png",
+      "texture": "bg_blood_sea.png"
+    },
     "cave": {
       "mid_texture": "bg_cave_mid.png",
       "near_texture": "bg_cave_near.png",
@@ -76,6 +91,21 @@
       "sky_texture": "bg_dongtian_sky.png",
       "texture": "bg_dongtian.png"
     },
+    "doushuai": {
+      "mid_texture": "bg_doushuai_mid.png",
+      "near_texture": "bg_doushuai_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
+      "size": [
+        480,
+        270
+      ],
+      "sky_texture": "bg_doushuai_sky.png",
+      "texture": "bg_doushuai.png"
+    },
     "fire": {
       "mid_texture": "bg_fire_mid.png",
       "near_texture": "bg_fire_near.png",
@@ -90,6 +120,21 @@
       ],
       "sky_texture": "bg_fire_sky.png",
       "texture": "bg_fire.png"
+    },
+    "leichi": {
+      "mid_texture": "bg_leichi_mid.png",
+      "near_texture": "bg_leichi_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
+      "size": [
+        480,
+        270
+      ],
+      "sky_texture": "bg_leichi_sky.png",
+      "texture": "bg_leichi.png"
     },
     "nanzhanbu": {
       "mid_texture": "bg_nanzhanbu_mid.png",
@@ -120,6 +165,21 @@
       ],
       "sky_texture": "bg_palace_sky.png",
       "texture": "bg_palace.png"
+    },
+    "penglai": {
+      "mid_texture": "bg_penglai_mid.png",
+      "near_texture": "bg_penglai_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
+      "size": [
+        480,
+        270
+      ],
+      "sky_texture": "bg_penglai_sky.png",
+      "texture": "bg_penglai.png"
     },
     "tianjie": {
       "mid_texture": "bg_tianjie_mid.png",
@@ -165,6 +225,21 @@
       ],
       "sky_texture": "bg_xiniuhe_sky.png",
       "texture": "bg_xiniuhe.png"
+    },
+    "xiuluo": {
+      "mid_texture": "bg_xiuluo_mid.png",
+      "near_texture": "bg_xiuluo_near.png",
+      "parallax": [
+        0.0,
+        0.12,
+        0.28
+      ],
+      "size": [
+        480,
+        270
+      ],
+      "sky_texture": "bg_xiuluo_sky.png",
+      "texture": "bg_xiuluo.png"
     },
     "yunhai": {
       "mid_texture": "bg_yunhai_mid.png",

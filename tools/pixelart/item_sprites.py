@@ -238,6 +238,87 @@ def draw_icon(item_id: str) -> Canvas:
     elif item_id == "dan_zha":
         c.ellipse(6, 9, 3.2, 3.0, INK); c.ellipse(10, 9, 3.0, 3.5, (74, 65, 62, 255))
         c.px(5, 7, (126, 105, 83, 255)); c.px(10, 7, RED)
+    elif item_id == "xue_sha_zhu":
+        # 血煞珠：赤血宝珠配黑金煞环
+        _orb(c, (198, 36, 46, 255), "orb")
+        c.ellipse(8, 8, 2.2, 2.2, (255, 118, 92, 255))
+        c.px(7, 7, WHITE)
+        c.hline(3, 12, 11, GOLD)
+        c.px(3, 10, GOLD); c.px(12, 10, GOLD)
+    elif item_id == "jiu_zhuan_jin_dan":
+        # 九转金丹：紫气金纹仙丹，顶泛九转光晕
+        c.ellipse(7.5, 8.8, 4.4, 4.2, GOLD)
+        c.ellipse(7.5, 8.2, 3.2, 3.0, (252, 224, 122, 255))
+        c.hline(4, 11, 8, PURPLE)
+        c.px(6, 6, WHITE); c.px(7, 6, WHITE)
+        c.px(7, 2, PURPLE); c.px(8, 2, WHITE)
+        c.px(4, 4, PURPLE); c.px(11, 4, PURPLE)
+    elif item_id == "tai_qing_huo_lian":
+        # 太清火莲：紫金莲台托起赤白神火莲瓣
+        c.ellipse(7.5, 11.2, 4.6, 2.0, PURPLE)
+        c.blob([(7.5, 3), (10, 7), (9, 10), (6, 10), (5, 7)], (242, 92, 44, 255))
+        c.blob([(3, 7), (6, 8), (6, 11), (4, 10)], (255, 166, 62, 255))
+        c.blob([(12, 7), (9, 8), (9, 11), (11, 10)], (255, 166, 62, 255))
+        c.ellipse(7.5, 7.6, 1.8, 2.4, GOLD)
+        c.px(7, 6, WHITE)
+    elif item_id == "bi_du_zhu":
+        # 碧毒珠：幽绿翡翠毒珠，缭绕紫烟
+        _orb(c, (62, 182, 108, 255), "orb")
+        c.ellipse(7.5, 7.5, 2.0, 2.0, (172, 242, 152, 255))
+        c.px(6, 6, WHITE)
+        c.px(3, 4, PURPLE); c.px(12, 11, PURPLE)
+    elif item_id == "kun_peng_yu":
+        # 鲲鹏羽：青金罡风巨羽，斜向舒展
+        c.line(3, 12, 12, 3, (108, 224, 232, 255), 3)
+        c.line(4, 11, 12, 3, WHITE, 1)
+        c.line(6, 9, 10, 11, GOLD, 1)
+        c.line(8, 7, 12, 8, GOLD, 1)
+        c.line(2, 13, 5, 10, GOLD, 1)
+    elif item_id == "gui_xu_xuan_jia":
+        # 归墟玄甲：玄青龟纹重甲，金边护肩与胸心水纹
+        c.blob([(4, 3), (11, 3), (13, 6), (12, 13), (3, 13), (2, 6)], (44, 136, 138, 255))
+        c.hline(4, 11, 3, GOLD)
+        c.rect(5, 5, 6, 6, (88, 192, 186, 255))
+        c.vline(8, 5, 11, INK); c.hline(5, 10, 8, INK)
+        c.px(6, 6, WHITE)
+    elif item_id == "peng_lai_xian_lu":
+        # 蓬莱仙露：碧玉细颈净瓶，瓶腹泛白玉灵光
+        c.rect(7, 2, 2, 3, GOLD)
+        c.rect(6, 4, 4, 2, CYAN)
+        c.ellipse(7.5, 9.8, 3.8, 3.6, (106, 224, 206, 255))
+        c.ellipse(7.0, 9.2, 2.0, 2.0, WHITE)
+        c.hline(5, 10, 12, GOLD)
+    elif item_id == "huo_lin_bao_jia":
+        # 火麟宝甲：赤金鳞甲配烈焰肩翼与金心护镜
+        c.blob([(3, 3), (12, 3), (13, 7), (12, 13), (4, 13), (2, 7)], (206, 68, 46, 255))
+        c.line(2, 5, 5, 3, GOLD, 1); c.line(13, 5, 10, 3, GOLD, 1)
+        c.rect(6, 6, 4, 4, GOLD)
+        c.px(7, 7, WHITE); c.px(8, 8, RED)
+        c.hline(5, 10, 11, (255, 162, 64, 255))
+    elif item_id == "tai_qing_xian_yi":
+        # 太清仙衣：紫金流仙广袖法衣，胸映冰火太极辉光
+        c.blob([(5, 3), (8, 5), (11, 3), (13, 7), (12, 10), (11, 8),
+                (12, 13), (4, 13), (5, 8), (4, 10), (2, 7)], (176, 132, 228, 255))
+        c.line(5, 4, 9, 9, WHITE, 2)
+        c.line(11, 4, 8, 8, GOLD, 1)
+        c.px(7, 8, CYAN); c.px(9, 8, (255, 152, 64, 255))
+        c.hline(5, 11, 12, GOLD)
+    elif item_id == "zi_xiao_shen_lei_jian":
+        # 紫霄神雷剑：紫电神剑斜指右上，剑脊缠金雷光弧
+        c.line(4, 11, 12, 3, (164, 104, 240, 255), 2)
+        c.line(5, 10, 13, 2, WHITE, 1)
+        c.px(7, 5, GOLD); c.px(10, 8, CYAN); c.px(9, 3, GOLD)
+        c.line(3, 8, 8, 13, GOLD, 2)
+        c.line(3, 13, 5, 10, INK, 2)
+        c.px(2, 13, PURPLE)
+    elif item_id == "zhu_xian_gu_jian":
+        # 诛仙古剑：赤黑凶煞巨剑，血金剑锷与猩红剑芒
+        c.line(4, 11, 12, 3, (222, 54, 58, 255), 3)
+        c.line(5, 10, 13, 2, WHITE, 1)
+        c.line(3, 7, 9, 13, GOLD, 2)
+        c.px(6, 10, RED)
+        c.line(3, 13, 5, 10, INK, 2)
+        c.px(2, 13, GOLD)
     else:
         raise KeyError(f"未覆盖的物品图标: {item_id}")
     return c

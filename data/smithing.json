@@ -49,6 +49,36 @@
 			"mat2_id": "xuan_bing_sui",
 			"mat2_name": "玄冰髓",
 			"mat2_qty": 1
+		},
+		{
+			"result_id": "huo_lin_bao_jia",
+			"result_name": "火麟宝甲",
+			"mat1_id": "long_gu",
+			"mat1_name": "龙骨",
+			"mat1_qty": 2,
+			"mat2_id": "chi_yan_hua",
+			"mat2_name": "赤焰花",
+			"mat2_qty": 3
+		},
+		{
+			"result_id": "tai_qing_xian_yi",
+			"result_name": "太清仙衣",
+			"mat1_id": "tai_qing_huo_lian",
+			"mat1_name": "太清火莲",
+			"mat1_qty": 1,
+			"mat2_id": "xuan_bing_sui",
+			"mat2_name": "玄冰髓",
+			"mat2_qty": 2
+		},
+		{
+			"result_id": "zhu_xian_gu_jian",
+			"result_name": "诛仙古剑",
+			"mat1_id": "tai_qing_huo_lian",
+			"mat1_name": "太清火莲",
+			"mat1_qty": 2,
+			"mat2_id": "long_gu",
+			"mat2_name": "龙骨",
+			"mat2_qty": 3
 		}
 	],
 	"artifact_cast": [

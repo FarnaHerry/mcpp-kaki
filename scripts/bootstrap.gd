@@ -3,12 +3,68 @@
 extends Node2D
 
 const WC = preload("res://scripts/world_common.gd")
+const PENGLAI_SCENE = "res://scenes/continents/penglai.tscn"
+const PENGLAI_SPAWN = Vector2(150, 200)
+const PENGLAI_GATE_POS = Vector2(8900, 210)
+const PENGLAI_PROMPT = "[↑] 乘风赴蓬莱"
+
+var _penglai_inside := false
+var _penglai_flash_t := 0.0
 
 func _ready():
 	call_deferred("_setup_game")
 
 func _input(event):
 	WC.handle_input(self, event)
+
+func _process(delta):
+	if _penglai_flash_t > 0.0:
+		_penglai_flash_t -= delta
+		if _penglai_flash_t <= 0.0:
+			_emit_penglai_prompt(PENGLAI_PROMPT if _penglai_inside else "")
+	if _penglai_inside and Input.is_action_just_pressed("up"):
+		_enter_penglai()
+
+func _emit_penglai_prompt(text: String):
+	var bus = get_node_or_null("SignalBus")
+	if bus:
+		bus.emit_signal("interaction_prompt", text, text != "")
+
+func _on_penglai_entered(body: Node):
+	if body.name != "Player":
+		return
+	if body.global_position.distance_to(PENGLAI_GATE_POS) > 48.0:
+		return
+	_penglai_inside = true
+	_emit_penglai_prompt(PENGLAI_PROMPT)
+
+func _on_penglai_exited(body: Node):
+	if body.name != "Player" or not _penglai_inside:
+		return
+	_penglai_inside = false
+	if body.get_parent() != get_parent():
+		return
+	_emit_penglai_prompt("")
+
+func _enter_penglai():
+	var cm = get_node_or_null("ContinentManager")
+	if cm and bool(cm.call("travel_to_direct", "penglai")):
+		_penglai_inside = false
+		return
+	var gm = get_node_or_null("GameManager")
+	if gm:
+		var p = gm.call("get_player")
+		var realm = -1
+		if p and p.has_method("get_cultivation"):
+			var cult = p.call("get_cultivation")
+			if cult:
+				realm = int(cult.call("get_realm_index"))
+		if realm >= 0 and realm < 5:
+			_emit_penglai_prompt("海雾迷濛，化神方可乘风赴蓬莱")
+			_penglai_flash_t = 2.5
+			return
+		_penglai_inside = false
+		gm.call("request_scene_change", PENGLAI_SCENE, PENGLAI_SPAWN)
 
 func _setup_game():
 	var ctx = WC.setup(self)
@@ -183,6 +239,29 @@ func _setup_game():
 	WC.spawn_item_pickup(self, Vector2(8650, 232), "spirit_stone", 10)
 	# 东海龙宫入口（水下秘境；design/world-map.md 东胜神洲补完）
 	WC.create_portal(self, 8600, "res://scenes/rooms/longgong.tscn", "[↑] 入东海龙宫", player, camera, hint)
+	# 东海尽头蓬莱仙渡（x=8900，不与龙宫 8600/神针礁石 8750/世界尽头墙 9000 重叠）
+	WC.make_landmark(self, 8862, 148, "蓬莱仙渡", Color(0.55, 0.96, 0.88, 1))
+	var pl_gate = Area2D.new()
+	pl_gate.name = "PenglaiGate"
+	pl_gate.position = PENGLAI_GATE_POS
+	pl_gate.set_collision_layer_value(1, false)
+	pl_gate.set_collision_mask_value(3, true)
+	var pls = CollisionShape2D.new()
+	var plr = RectangleShape2D.new()
+	plr.size = Vector2(32, 74)
+	pls.shape = plr
+	pl_gate.add_child(pls)
+	var plv = Polygon2D.new()
+	plv.color = Color(0.32, 0.86, 0.82, 0.92)
+	plv.polygon = PackedVector2Array([Vector2(-7, -18), Vector2(7, -18), Vector2(7, 18), Vector2(-7, 18)])
+	pl_gate.add_child(plv)
+	var plt = Polygon2D.new()
+	plt.color = Color(0.75, 1.0, 0.95, 0.78)
+	plt.polygon = PackedVector2Array([Vector2(-4, -14), Vector2(4, -14), Vector2(4, 14), Vector2(-4, 14)])
+	pl_gate.add_child(plt)
+	pl_gate.connect("body_entered", Callable(self, "_on_penglai_entered"))
+	pl_gate.connect("body_exited", Callable(self, "_on_penglai_exited"))
+	add_child(pl_gate)
 
 	print("东胜神洲 · 落霞山地")
 	print("Open world ready. Walk to portal markers and press X.")

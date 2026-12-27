@@ -734,6 +734,152 @@ void ItemDatabase::_register_items() {
 		scroll.learn_artifact = StringName("ding_feng_zhu");
 		_items[scroll.id] = scroll;
 	}
+
+	// ---- 新版图与新副本秘藏兜底 ----
+	{
+		Item item;
+		item.id = "xue_sha_zhu";
+		item.name = LOC("血煞珠");
+		item.description = LOC("血海修罗王本命所凝的天品煞珠，赤光凛冽、焚血难侵。装备：攻击+18，火元素抗性+25%。");
+		item.type = Item::EQUIPMENT;
+		item.max_stack = 1;
+		item.grade = 3;
+		item.equip_slot = Item::SLOT_ACCESSORY;
+		item.attack_bonus = 18.0f;
+		item.elem_resist[4] = 0.25f;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "jiu_zhuan_jin_dan";
+		item.name = LOC("九转金丹");
+		item.description = LOC("太上老君兜率火府九转丹成，紫气东来。服之修为+12000，回血 100%，回满灵力/仙元。");
+		item.type = Item::CONSUMABLE;
+		item.max_stack = 5;
+		item.grade = 3;
+		item.heal_pct = 1.0f;
+		item.mana_amount = 999999.0f;
+		item.energy_amount = 12000.0f;
+		item.sell_price = 1200;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "tai_qing_huo_lian";
+		item.name = LOC("太清火莲");
+		item.description = LOC("兜率火府炉心凝结的太清神火莲，历经九转不灭，乃炼制仙丹与神器的天品珍材。");
+		item.type = Item::MATERIAL;
+		item.max_stack = 99;
+		item.grade = 3;
+		item.sell_price = 1000;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "bi_du_zhu";
+		item.name = LOC("碧毒珠");
+		item.description = LOC("盘丝古洞盘丝大仙所藏毒瘴灵珠，碧光幽邃、百毒难侵。装备：防御+10，木元素抗性+25%。");
+		item.type = Item::EQUIPMENT;
+		item.max_stack = 1;
+		item.grade = 2;
+		item.equip_slot = Item::SLOT_ACCESSORY;
+		item.defense_bonus = 10.0f;
+		item.elem_resist[2] = 0.25f;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "kun_peng_yu";
+		item.name = LOC("鲲鹏羽");
+		item.description = LOC("北俱芦洲鲲鹏遗墟所遗翎羽，蕴含罡风本源。装备：攻击+12，风元素抗性+30%。");
+		item.type = Item::EQUIPMENT;
+		item.max_stack = 1;
+		item.grade = 3;
+		item.equip_slot = Item::SLOT_ACCESSORY;
+		item.attack_bonus = 12.0f;
+		item.elem_resist[7] = 0.3f;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "gui_xu_xuan_jia";
+		item.name = LOC("归墟玄甲");
+		item.description = LOC("归墟玄龟背甲炼制的玄青宝甲，重水难侵。装备：防御+24，水元素抗性+20%。");
+		item.type = Item::EQUIPMENT;
+		item.max_stack = 1;
+		item.grade = 2;
+		item.equip_slot = Item::SLOT_ARMOR;
+		item.defense_bonus = 24.0f;
+		item.elem_resist[3] = 0.2f;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "peng_lai_xian_lu";
+		item.name = LOC("蓬莱仙露");
+		item.description = LOC("蓬莱仙岛琼花玉蕊凝成的仙露。服之回血 75%，恢复 300 灵力，修为+600。");
+		item.type = Item::CONSUMABLE;
+		item.max_stack = 10;
+		item.grade = 2;
+		item.heal_pct = 0.75f;
+		item.mana_amount = 300.0f;
+		item.energy_amount = 600.0f;
+		item.sell_price = 260;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "huo_lin_bao_jia";
+		item.name = LOC("火麟宝甲");
+		item.description = LOC("以龙骨与赤焰灵华锻就的赤金战甲。装备：防御+32，火元素抗性+20%。");
+		item.type = Item::EQUIPMENT;
+		item.max_stack = 1;
+		item.grade = 2;
+		item.equip_slot = Item::SLOT_ARMOR;
+		item.defense_bonus = 32.0f;
+		item.elem_resist[4] = 0.2f;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "tai_qing_xian_yi";
+		item.name = LOC("太清仙衣");
+		item.description = LOC("太清神火莲与玄冰髓交织而成的天品仙衣，万法莫沾。装备：防御+52，水/火/雷元素抗性各+15%。");
+		item.type = Item::EQUIPMENT;
+		item.max_stack = 1;
+		item.grade = 3;
+		item.equip_slot = Item::SLOT_ARMOR;
+		item.defense_bonus = 52.0f;
+		item.elem_resist[3] = 0.15f;
+		item.elem_resist[4] = 0.15f;
+		item.elem_resist[6] = 0.15f;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "zi_xiao_shen_lei_jian";
+		item.name = LOC("紫霄神雷剑");
+		item.description = LOC("紫霄雷池九天雷尊所掌天品神剑，剑出惊雷万钧。装备：攻击+68，雷元素抗性+25%。");
+		item.type = Item::EQUIPMENT;
+		item.max_stack = 1;
+		item.grade = 3;
+		item.equip_slot = Item::SLOT_WEAPON;
+		item.attack_bonus = 68.0f;
+		item.elem_resist[6] = 0.25f;
+		_items[item.id] = item;
+	}
+	{
+		Item item;
+		item.id = "zhu_xian_gu_jian";
+		item.name = LOC("诛仙古剑");
+		item.description = LOC("以太清火莲与上古龙骨熔铸的无上天品凶剑，锋芒破尽仙凡。装备：攻击+80。");
+		item.type = Item::EQUIPMENT;
+		item.max_stack = 1;
+		item.grade = 3;
+		item.equip_slot = Item::SLOT_WEAPON;
+		item.attack_bonus = 80.0f;
+		_items[item.id] = item;
+	}
 }
 
 const Item *ItemDatabase::get_item(const StringName &p_id) const {

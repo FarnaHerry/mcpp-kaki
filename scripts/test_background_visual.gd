@@ -1,4 +1,4 @@
-# 背景层 harness：主场景 / 12 套资源 / 真实 Portal 进房远景。
+# 背景层 harness：主场景 / 17 套资源 / 真实 Portal 进房远景。
 extends SceneTree
 
 var _t := 0.0
@@ -53,7 +53,7 @@ func _process(delta: float) -> bool:
 					bad = style
 					break
 				host.queue_free()
-			_check(bad.is_empty(), "12 套 480×270 三层背景全部可挂载且不拦截输入" + ("" if bad.is_empty() else " → " + bad))
+			_check(bad.is_empty(), "17 套 480×270 三层背景全部可挂载且不拦截输入" + ("" if bad.is_empty() else " → " + bad))
 			var mid = bg.get_node("BackgroundMid")
 			var near = bg.get_node("BackgroundNear")
 			mid.call("update_scroll", 500.0)

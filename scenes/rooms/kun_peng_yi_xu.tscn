@@ -1,0 +1,211 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/kun_peng_yi_xu.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(480, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(16, 270)
+
+[sub_resource type="RectangleShape2D" id="plat_64"]
+size = Vector2(64, 6)
+
+[sub_resource type="RectangleShape2D" id="plat_72"]
+size = Vector2(72, 6)
+
+[sub_resource type="RectangleShape2D" id="plat_78"]
+size = Vector2(78, 6)
+
+[sub_resource type="RectangleShape2D" id="plat_60"]
+size = Vector2(60, 6)
+
+[node name="KunPengYiXu" type="Node2D"]
+script = ExtResource("1")
+
+; 天空底色（高天遗墟：冷青石青渐变感）
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.08, 0.16, 0.22, 1)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 270, 0, 270)
+
+; 苍穹浅青天幕带
+[node name="UpperSkyGlow" type="Polygon2D" parent="."]
+color = Color(0.45, 0.78, 0.85, 0.24)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 128, 0, 152)
+
+; 淡金古日光晕（遗墟祭坛方向）
+[node name="SunHaze" type="Polygon2D" parent="."]
+color = Color(0.95, 0.84, 0.50, 0.16)
+polygon = PackedVector2Array(290, 0, 480, 0, 480, 185, 360, 145, 255, 80)
+
+; 远景流云带
+[node name="CloudBankLow" type="Polygon2D" parent="."]
+color = Color(0.76, 0.90, 0.94, 0.26)
+polygon = PackedVector2Array(0, 206, 84, 194, 168, 208, 260, 190, 356, 204, 434, 192, 480, 202, 480, 270, 0, 270)
+
+[node name="CloudWisp1" type="Polygon2D" parent="."]
+color = Color(0.84, 0.94, 0.96, 0.20)
+polygon = PackedVector2Array(28, 62, 126, 54, 164, 66, 98, 76, 18, 72)
+
+[node name="CloudWisp2" type="Polygon2D" parent="."]
+color = Color(0.88, 0.92, 0.86, 0.18)
+polygon = PackedVector2Array(290, 48, 412, 38, 456, 50, 388, 62, 272, 58)
+
+; 青色罡风流带（横贯云墟的风痕视觉）
+[node name="WindRibbon1" type="Polygon2D" parent="."]
+color = Color(0.55, 0.92, 0.96, 0.30)
+polygon = PackedVector2Array(0, 96, 175, 82, 315, 76, 480, 62, 480, 68, 315, 83, 175, 90, 0, 106)
+
+[node name="WindRibbon2" type="Polygon2D" parent="."]
+color = Color(0.46, 0.86, 0.92, 0.26)
+polygon = PackedVector2Array(0, 148, 145, 138, 285, 128, 480, 114, 480, 120, 285, 134, 145, 145, 0, 156)
+
+[node name="WindRibbon3" type="Polygon2D" parent="."]
+color = Color(0.72, 0.95, 0.98, 0.22)
+polygon = PackedVector2Array(18, 198, 160, 188, 320, 176, 470, 168, 470, 172, 320, 181, 160, 193, 18, 203)
+
+; 断折浮空古石柱 ×3（带淡金嵌纹）
+[node name="FloatPillar1" type="Polygon2D" parent="."]
+position = Vector2(96, 104)
+color = Color(0.52, 0.64, 0.68, 0.92)
+polygon = PackedVector2Array(-9, -46, 7, -54, 10, -10, 6, 36, -2, 46, -8, 28, -11, -12)
+
+[node name="GoldTrim1" type="Polygon2D" parent="FloatPillar1"]
+color = Color(0.88, 0.74, 0.36, 0.82)
+polygon = PackedVector2Array(-10, -18, 9, -20, 9, -14, -10, -12)
+
+[node name="FloatPillar2" type="Polygon2D" parent="."]
+position = Vector2(214, 88)
+rotation = -0.10
+color = Color(0.56, 0.66, 0.70, 0.88)
+polygon = PackedVector2Array(-8, -38, 8, -34, 10, 18, 2, 38, -7, 26, -10, -8)
+
+[node name="GoldTrim2" type="Polygon2D" parent="FloatPillar2"]
+color = Color(0.90, 0.76, 0.40, 0.78)
+polygon = PackedVector2Array(-9, 2, 9, 0, 9, 6, -9, 8)
+
+[node name="FloatPillar3" type="Polygon2D" parent="."]
+position = Vector2(358, 108)
+rotation = 0.06
+color = Color(0.50, 0.62, 0.66, 0.90)
+polygon = PackedVector2Array(-10, -52, 9, -44, 12, 24, 5, 48, -6, 34, -11, -6)
+
+[node name="GoldTrim3" type="Polygon2D" parent="FloatPillar3"]
+color = Color(0.88, 0.74, 0.36, 0.82)
+polygon = PackedVector2Array(-10, -24, 10, -20, 10, -14, -10, -18)
+
+; 鲲鹏遗墟古门残拱（祭坛后景）
+[node name="RuinArchLeft" type="Polygon2D" parent="."]
+position = Vector2(404, 178)
+color = Color(0.46, 0.56, 0.60, 0.95)
+polygon = PackedVector2Array(-6, -54, 6, -58, 8, 52, -8, 52)
+
+[node name="RuinArchRight" type="Polygon2D" parent="."]
+position = Vector2(456, 178)
+color = Color(0.46, 0.56, 0.60, 0.95)
+polygon = PackedVector2Array(-6, -58, 6, -54, 8, 52, -8, 52)
+
+[node name="RuinArchTop" type="Polygon2D" parent="."]
+position = Vector2(430, 120)
+color = Color(0.62, 0.70, 0.72, 0.95)
+polygon = PackedVector2Array(-36, -6, 36, -6, 30, 8, -30, 8)
+
+[node name="RuinArchGold" type="Polygon2D" parent="RuinArchTop"]
+color = Color(0.92, 0.78, 0.38, 0.88)
+polygon = PackedVector2Array(-20, -2, 20, -2, 16, 4, -16, 4)
+
+; 浮空云石踏台（单向跳台）
+[node name="CloudPlat1" type="StaticBody2D" parent="."]
+position = Vector2(152, 186)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CloudPlat1"]
+shape = SubResource("plat_64")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="CloudPlat1"]
+color = Color(0.64, 0.76, 0.80, 1)
+polygon = PackedVector2Array(-32, -3, 32, -3, 28, 3, -28, 3)
+
+[node name="Trim" type="Polygon2D" parent="CloudPlat1"]
+color = Color(0.90, 0.76, 0.40, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 24, -1, -24, -1)
+
+[node name="CloudPlat2" type="StaticBody2D" parent="."]
+position = Vector2(228, 152)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CloudPlat2"]
+shape = SubResource("plat_72")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="CloudPlat2"]
+color = Color(0.64, 0.76, 0.80, 1)
+polygon = PackedVector2Array(-36, -3, 36, -3, 31, 3, -31, 3)
+
+[node name="Trim" type="Polygon2D" parent="CloudPlat2"]
+color = Color(0.90, 0.76, 0.40, 0.85)
+polygon = PackedVector2Array(-30, -3, 30, -3, 28, -1, -28, -1)
+
+[node name="CloudPlat3" type="StaticBody2D" parent="."]
+position = Vector2(316, 120)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CloudPlat3"]
+shape = SubResource("plat_78")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="CloudPlat3"]
+color = Color(0.68, 0.80, 0.82, 1)
+polygon = PackedVector2Array(-39, -3, 39, -3, 34, 3, -34, 3)
+
+[node name="Trim" type="Polygon2D" parent="CloudPlat3"]
+color = Color(0.94, 0.80, 0.42, 0.90)
+polygon = PackedVector2Array(-32, -3, 32, -3, 30, -1, -30, -1)
+
+[node name="CloudPlat4" type="StaticBody2D" parent="."]
+position = Vector2(384, 166)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CloudPlat4"]
+shape = SubResource("plat_60")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="CloudPlat4"]
+color = Color(0.64, 0.76, 0.80, 1)
+polygon = PackedVector2Array(-30, -3, 30, -3, 26, 3, -26, 3)
+
+[node name="Trim" type="Polygon2D" parent="CloudPlat4"]
+color = Color(0.90, 0.76, 0.40, 0.85)
+polygon = PackedVector2Array(-24, -3, 24, -3, 22, -1, -22, -1)
+
+; 遗墟石台地面（淡青灰石面 + 淡金镶边）
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(240, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground"]
+color = Color(0.46, 0.56, 0.60, 1)
+polygon = PackedVector2Array(-240, -8, 240, -8, 240, 12, -240, 12)
+
+[node name="GroundTrim" type="Polygon2D" parent="Ground"]
+color = Color(0.86, 0.74, 0.38, 0.85)
+polygon = PackedVector2Array(-240, -8, 240, -8, 240, -5, -240, -5)
+
+[node name="WallL" type="StaticBody2D" parent="."]
+position = Vector2(8, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallL"]
+shape = SubResource("wall_shape")
+
+[node name="WallR" type="StaticBody2D" parent="."]
+position = Vector2(472, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallR"]
+shape = SubResource("wall_shape")
+
+; 入口（从北俱芦洲高天断崖进入遗墟）
+[node name="SpawnEntrance" type="Marker2D" parent="."]
+position = Vector2(48, 200)

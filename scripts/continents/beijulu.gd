@@ -106,6 +106,7 @@ func _setup():
 			"冰鸾盘旋高处，留意头顶。",
 		]},
 	])
+	WC.spawn_quest_npc(self, Vector2(2465, 210), "kun_peng_trial")
 
 	# ===== 玄冰高原（1300~2600）：极寒通道 + 玄冰窟秘境 =====
 	WC.make_landmark(self, 1500, 60, "玄冰高原 · 玄冰窟", Color(0.5, 0.75, 0.95, 1))
@@ -165,6 +166,13 @@ func _setup():
 	tj_gate.add_child(tj_shape)
 	add_child(tj_gate)
 	WC.create_checkpoint(self, 3450)
+
+	# ===== 鲲鹏遗墟入口（x=4050，上古荒原与北方海域之间的高天断崖空带）=====
+	WC.make_landmark(self, 3990, 60, "鲲鹏遗墟", Color(0.68, 0.94, 0.98, 1))
+	WC.create_portal(self, 4050, "res://scenes/rooms/kun_peng_yi_xu.tscn", "[↑] 进入鲲鹏遗墟", player, camera, hint)
+	for c in get_children():
+		if c.get_class() == "Portal" and abs(c.position.x - 4050.0) < 1.0:
+			c.set("room_bounds", Rect2(0, 0, 480, 270))
 
 	# ===== 北方海域（4300~5000）：北海之滨——寒墨行宫旧魔宫入口（南天门之后，飞升往还地）=====
 	# 北海即《逍遥游》北冥：玄冥所掌极北之海。冰海浮冰岸线，魔罗残部沉宫于此。

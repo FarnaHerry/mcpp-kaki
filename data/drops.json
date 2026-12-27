@@ -630,6 +630,147 @@
         "max": 1,
         "chance": 0.6
       }
+    ],
+    "xiuluo_xuedian": [
+      {
+        "item": "xue_sha_zhu",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "spirit_stone_peak",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "spirit_stone_high",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0,
+        "min_realm": 7
+      },
+      {
+        "item": "da_huan_dan",
+        "min": 1,
+        "max": 2,
+        "chance": 0.7
+      }
+    ],
+    "doushuai_huofu": [
+      {
+        "item": "jiu_zhuan_jin_dan",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "tai_qing_huo_lian",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "spirit_stone_peak",
+        "min": 1,
+        "max": 2,
+        "chance": 0.8,
+        "min_realm": 10
+      },
+      {
+        "item": "da_huan_dan",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6
+      }
+    ],
+    "pan_si_dong": [
+      {
+        "item": "bi_du_zhu",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "spirit_stone_mid",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "healing_pill",
+        "min": 1,
+        "max": 2,
+        "chance": 0.6
+      }
+    ],
+    "kun_peng_yi_xu": [
+      {
+        "item": "kun_peng_yu",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "spirit_stone_peak",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "da_huan_dan",
+        "min": 1,
+        "max": 1,
+        "chance": 0.5
+      }
+    ],
+    "guixu_haiyan": [
+      {
+        "item": "gui_xu_xuan_jia",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "peng_lai_xian_lu",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "qian_nian_zhen_zhu",
+        "min": 1,
+        "max": 1,
+        "chance": 0.7
+      },
+      {
+        "item": "spirit_stone_mid",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      }
+    ],
+    "zixiao_leichi": [
+      {
+        "item": "zi_xiao_shen_lei_jian",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "spirit_stone_peak",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0,
+        "min_realm": 10
+      },
+      {
+        "item": "jiu_zhuan_jin_dan",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6
+      }
     ]
   }
 }

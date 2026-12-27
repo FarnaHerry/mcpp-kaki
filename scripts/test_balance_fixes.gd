@@ -86,7 +86,7 @@ func _process(delta) -> bool:
 			var p = _player()
 			var al = p.call("get_alchemy")
 			var list = al.call("get_recipe_list")
-			_check(list.size() == 8, "alchemy: 8 配方（含玄龙丹）")
+			_check(list.size() == 11, "alchemy: 11 配方（含玄龙丹）")
 			var dl = root.find_child("DataLoader", true, false)
 			var dl_ids = {}
 			for d in dl.call("get_all_recipes"):

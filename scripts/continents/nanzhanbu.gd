@@ -52,6 +52,7 @@ func _setup():
 		]},
 		{"name": "悦来客栈", "color": Color(0.5, 0.48, 0.38), "dx": 55, "heal": true},
 	], 238.0)
+	WC.spawn_quest_npc(self, Vector2(1425, 210), "changan_demon_hunt")
 
 	# ===== 大雁塔：地宫秘境入口（长安战斗秘境，守塔金刚 Boss + 舍利子秘藏）=====
 	WC.make_landmark(self, 1615, 120, "大雁塔", Color(1.0, 0.85, 0.4, 1))

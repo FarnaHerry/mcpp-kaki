@@ -1,4 +1,4 @@
-# GridList 物品图标 harness：49 图标全显示 + 背包实际格子 + 非物品回退。
+# GridList 物品图标 harness：全部物品图标全显示 + 背包实际格子 + 非物品回退。
 extends SceneTree
 
 var _t := 0.0
@@ -30,22 +30,22 @@ func _process(delta: float) -> bool:
 	_done = true
 	var grid = ClassDB.instantiate("GridList")
 	grid.position = Vector2(600, 300)
-	grid.size = Vector2(140, 140)
 	_scene.add_child(grid)
 	grid.call("set_columns", 7)
 	grid.call("set_cell_size", Vector2(20, 20))
 	var entries: Array = []
 	for def in JSON.parse_string(FileAccess.get_file_as_string("res://data/items.json")):
 		entries.append({"text": def["name"], "item_id": def["id"]})
+	grid.size = Vector2(140, 20 * ceili(entries.size() / 7.0))
 	grid.call("set_items", entries)
 	var bad := ""
-	for i in range(49):
+	for i in range(entries.size()):
 		var frame = grid.get_child(i)
 		var icon = frame.find_child("Icon", true, false)
 		if icon == null or not icon.visible or not (icon.texture is Texture2D) or icon.texture.get_size() != Vector2(16, 16):
 			bad = "cell %d" % i
 			break
-	_check(bad.is_empty(), "GridList 49 个物品格全部显示独立 16×16 图标" + ("" if bad.is_empty() else " → " + bad))
+	_check(bad.is_empty(), "GridList %d 个物品格全部显示独立 16×16 图标" % entries.size() + ("" if bad.is_empty() else " → " + bad))
 
 	grid.call("set_items", [{"text": "纯文字技能"}])
 	var text_frame = grid.get_child(0)

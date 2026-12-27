@@ -1,0 +1,190 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/pan_si_dong.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(480, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(16, 270)
+
+[sub_resource type="RectangleShape2D" id="platform_shape"]
+size = Vector2(84, 6)
+
+[node name="PanSiDong" type="Node2D"]
+script = ExtResource("1")
+
+; 背景（幽绿暮紫蛛丝溶洞）
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.05, 0.055, 0.085, 1)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 270, 0, 270)
+
+; 苔雾幽光带（洞窟中下层苔绿雾气与上层暮紫瘴霭）
+[node name="MossMist" type="Polygon2D" parent="."]
+color = Color(0.09, 0.22, 0.16, 0.35)
+polygon = PackedVector2Array(0, 152, 480, 144, 480, 232, 0, 232)
+
+[node name="VioletHaze" type="Polygon2D" parent="."]
+color = Color(0.24, 0.11, 0.32, 0.28)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 112, 0, 102)
+
+[node name="CavernGlow" type="Polygon2D" parent="."]
+color = Color(0.32, 0.68, 0.48, 0.12)
+polygon = PackedVector2Array(215, 0, 325, 0, 365, 185, 175, 185)
+
+; 洞顶钟乳石（暗苔灰岩）
+[node name="Stalactite1" type="Polygon2D" parent="."]
+color = Color(0.11, 0.15, 0.14, 1)
+polygon = PackedVector2Array(42, 0, 74, 0, 62, 34, 56, 52, 49, 28)
+
+[node name="Stalactite2" type="Polygon2D" parent="."]
+color = Color(0.13, 0.14, 0.19, 1)
+polygon = PackedVector2Array(132, 0, 168, 0, 154, 40, 147, 64, 140, 34)
+
+[node name="Stalactite3" type="Polygon2D" parent="."]
+color = Color(0.11, 0.16, 0.15, 1)
+polygon = PackedVector2Array(244, 0, 274, 0, 263, 30, 258, 48, 251, 26)
+
+[node name="Stalactite4" type="Polygon2D" parent="."]
+color = Color(0.14, 0.12, 0.2, 1)
+polygon = PackedVector2Array(348, 0, 386, 0, 372, 38, 364, 62, 356, 32)
+
+[node name="Stalactite5" type="Polygon2D" parent="."]
+color = Color(0.1, 0.14, 0.13, 1)
+polygon = PackedVector2Array(426, 0, 464, 0, 452, 46, 444, 70, 434, 34)
+
+; 苔石洞柱（深浅错落）
+[node name="MossPillar1" type="Polygon2D" parent="."]
+position = Vector2(126, 134)
+color = Color(0.09, 0.14, 0.13, 0.92)
+polygon = PackedVector2Array(-9, -134, 9, -134, 6, 98, -7, 98)
+
+[node name="MossPillar2" type="Polygon2D" parent="."]
+position = Vector2(368, 134)
+color = Color(0.11, 0.11, 0.17, 0.9)
+polygon = PackedVector2Array(-10, -134, 10, -134, 7, 98, -6, 98)
+
+; 蛛丝索带（斜拉丝缕，淡青紫半透明）
+[node name="SilkStrand1" type="Polygon2D" parent="."]
+color = Color(0.76, 0.72, 0.88, 0.32)
+polygon = PackedVector2Array(12, 10, 14, 12, 118, 96, 116, 94)
+
+[node name="SilkStrand2" type="Polygon2D" parent="."]
+color = Color(0.68, 0.86, 0.78, 0.28)
+polygon = PackedVector2Array(12, 54, 13, 57, 148, 22, 147, 19)
+
+[node name="SilkStrand3" type="Polygon2D" parent="."]
+color = Color(0.78, 0.74, 0.9, 0.34)
+polygon = PackedVector2Array(147, 62, 149, 64, 258, 46, 256, 44)
+
+[node name="SilkStrand4" type="Polygon2D" parent="."]
+color = Color(0.72, 0.88, 0.8, 0.3)
+polygon = PackedVector2Array(258, 46, 260, 48, 364, 60, 362, 58)
+
+[node name="SilkStrand5" type="Polygon2D" parent="."]
+color = Color(0.8, 0.7, 0.92, 0.36)
+polygon = PackedVector2Array(364, 60, 366, 62, 466, 126, 464, 124)
+
+[node name="SilkStrand6" type="Polygon2D" parent="."]
+color = Color(0.7, 0.86, 0.78, 0.3)
+polygon = PackedVector2Array(398, 20, 400, 22, 466, 212, 464, 210)
+
+; 悬垂丝茧（洞顶垂丝吊挂的蛛茧）
+[node name="Cocoon1Cord" type="Polygon2D" parent="."]
+color = Color(0.76, 0.78, 0.86, 0.45)
+polygon = PackedVector2Array(94, 0, 96, 0, 96, 78, 94, 78)
+
+[node name="Cocoon1" type="Polygon2D" parent="."]
+position = Vector2(95, 92)
+color = Color(0.68, 0.64, 0.76, 0.85)
+polygon = PackedVector2Array(0, -16, 8, -8, 10, 4, 6, 16, 0, 20, -6, 16, -10, 4, -8, -8)
+
+[node name="Cocoon2Cord" type="Polygon2D" parent="."]
+color = Color(0.74, 0.86, 0.8, 0.45)
+polygon = PackedVector2Array(228, 0, 230, 0, 230, 62, 228, 62)
+
+[node name="Cocoon2" type="Polygon2D" parent="."]
+position = Vector2(229, 75)
+color = Color(0.62, 0.74, 0.7, 0.82)
+polygon = PackedVector2Array(0, -14, 7, -7, 8, 4, 5, 14, 0, 17, -5, 14, -8, 4, -7, -7)
+
+[node name="Cocoon3Cord" type="Polygon2D" parent="."]
+color = Color(0.8, 0.7, 0.88, 0.48)
+polygon = PackedVector2Array(406, 0, 408, 0, 408, 86, 406, 86)
+
+[node name="Cocoon3" type="Polygon2D" parent="."]
+position = Vector2(407, 100)
+color = Color(0.72, 0.6, 0.78, 0.88)
+polygon = PackedVector2Array(0, -16, 8, -8, 10, 4, 6, 16, 0, 20, -6, 16, -10, 4, -8, -8)
+
+; 蛛网高台×2（单向跳台）
+[node name="WebPlat1" type="StaticBody2D" parent="."]
+position = Vector2(185, 162)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WebPlat1"]
+shape = SubResource("platform_shape")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="WebPlat1"]
+color = Color(0.56, 0.74, 0.68, 0.92)
+polygon = PackedVector2Array(-42, -3, 42, -3, 42, 3, -42, 3)
+
+[node name="WebTrim" type="Polygon2D" parent="WebPlat1"]
+color = Color(0.78, 0.68, 0.88, 0.55)
+polygon = PackedVector2Array(-40, 3, 40, 3, 30, 8, 12, 5, -6, 9, -26, 6)
+
+[node name="WebPlat2" type="StaticBody2D" parent="."]
+position = Vector2(315, 120)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WebPlat2"]
+shape = SubResource("platform_shape")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="WebPlat2"]
+color = Color(0.62, 0.56, 0.78, 0.94)
+polygon = PackedVector2Array(-42, -3, 42, -3, 42, 3, -42, 3)
+
+[node name="WebTrim" type="Polygon2D" parent="WebPlat2"]
+color = Color(0.68, 0.88, 0.78, 0.55)
+polygon = PackedVector2Array(-40, 3, 40, 3, 28, 9, 8, 5, -14, 10, -32, 6)
+
+; 洞底（苔岩地面）
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(240, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground"]
+color = Color(0.11, 0.16, 0.14, 1)
+polygon = PackedVector2Array(-240, -8, 240, -8, 240, 12, -240, 12)
+
+[node name="MossTop" type="Polygon2D" parent="Ground"]
+color = Color(0.22, 0.42, 0.3, 0.75)
+polygon = PackedVector2Array(-240, -8, 240, -8, 240, -4, -240, -4)
+
+[node name="WallL" type="StaticBody2D" parent="."]
+position = Vector2(8, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallL"]
+shape = SubResource("wall_shape")
+
+[node name="WallVisualL" type="Polygon2D" parent="WallL"]
+color = Color(0.09, 0.12, 0.13, 1)
+polygon = PackedVector2Array(-8, -135, 8, -135, 8, 135, -8, 135)
+
+[node name="WallR" type="StaticBody2D" parent="."]
+position = Vector2(472, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallR"]
+shape = SubResource("wall_shape")
+
+[node name="WallVisualR" type="Polygon2D" parent="WallR"]
+color = Color(0.09, 0.12, 0.13, 1)
+polygon = PackedVector2Array(-8, -135, 8, -135, 8, 135, -8, 135)
+
+; 入口（从西牛贺洲入洞）
+[node name="SpawnEntrance" type="Marker2D" parent="."]
+position = Vector2(48, 200)

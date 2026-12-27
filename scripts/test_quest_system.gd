@@ -97,7 +97,7 @@ func _process(delta: float) -> bool:
 
 	match _step:
 		0:
-			_check(q.call("get_quest_list", false).size() == 2, "quests.json 加载两条任务定义")
+			_check(q.call("get_quest_list", false).size() == 10, "quests.json 加载 10 条任务定义")
 			_check(q.call("get_quest_state", "luoxia_exterminate") == 0, "任务初始为未接取")
 			var npc = _scene.get_node_or_null("Quest_luoxia_exterminate")
 			_check(npc != null and npc.get_node_or_null("QuestMarker") != null, "落霞村真实任务 NPC 与状态标记已创建")

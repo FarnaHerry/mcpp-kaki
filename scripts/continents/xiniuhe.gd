@@ -74,6 +74,8 @@ func _setup():
 			"流沙河弱水，飞行亦要小心。",
 		]},
 	])
+	WC.spawn_quest_npc(self, Vector2(1665, 210), "pan_si_bounty")
+	WC.spawn_quest_npc(self, Vector2(1818, 210), "herb_lingzhi")
 
 	# ===== 火焰山（0~1500）：赤岩台地 + 岩浆池（环境火伤）=====
 	WC.make_platform(self, 500, 180, 90)
@@ -114,6 +116,13 @@ func _setup():
 	# 方寸山守山小妖（平衡：原默认 HP1 一击秒，realm3 抬到 2 击量级）
 	for i in range(2):
 		WC.spawn_enemy_by_id(self, Vector2(2050 + i * 120, 210), "fang_cun_yao", "FangCunYao%d" % i)
+
+	# 盘丝古洞入口（灵台方寸山与流沙河之间；Portal 房间模式，realm 4）
+	WC.make_landmark(self, 2318, 84, "盘丝古洞", Color(0.62, 0.92, 0.72, 1))
+	WC.create_portal(self, 2350, "res://scenes/rooms/pan_si_dong.tscn", "[↑] 进入盘丝古洞", player, camera, hint)
+	for c in get_children():
+		if c.get_class() == "Portal" and abs(c.position.x - 2350.0) < 1.0:
+			c.set("room_bounds", Rect2(0, 0, 480, 270))
 
 	# ===== 流沙河（2550~3500）：弱水禁飞 + 石墩过河 + 沙怪 =====
 	WC.make_landmark(self, 2700, 60, "流沙河 · 弱水", Color(0.3, 0.5, 0.7, 1))

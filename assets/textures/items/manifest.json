@@ -10,196 +10,240 @@
       "col": 1,
       "row": 0
     },
-    "bi_shui_zhu": {
+    "bi_du_zhu": {
       "col": 2,
+      "row": 0
+    },
+    "bi_shui_zhu": {
+      "col": 3,
       "row": 0
     },
     "bing_xin_dan": {
-      "col": 3,
+      "col": 4,
       "row": 0
     },
     "bing_xin_lian": {
-      "col": 4,
+      "col": 5,
       "row": 0
     },
     "brown_rice": {
-      "col": 5,
+      "col": 6,
       "row": 0
     },
     "chi_yan_dan": {
-      "col": 6,
-      "row": 0
+      "col": 0,
+      "row": 1
     },
     "chi_yan_hua": {
-      "col": 0,
+      "col": 1,
       "row": 1
     },
     "da_huan_dan": {
-      "col": 1,
+      "col": 2,
       "row": 1
     },
     "dan_zha": {
-      "col": 2,
+      "col": 3,
       "row": 1
     },
     "ding_feng_zhu": {
-      "col": 3,
+      "col": 4,
       "row": 1
     },
     "ding_hai_shen_zhen": {
-      "col": 4,
+      "col": 5,
       "row": 1
     },
     "ding_hai_zhu": {
-      "col": 5,
+      "col": 6,
       "row": 1
     },
     "dry_ration": {
-      "col": 6,
-      "row": 1
+      "col": 0,
+      "row": 2
     },
     "flying_sword": {
-      "col": 0,
+      "col": 1,
       "row": 2
     },
     "foundation_pill": {
-      "col": 1,
+      "col": 2,
+      "row": 2
+    },
+    "gui_xu_xuan_jia": {
+      "col": 3,
       "row": 2
     },
     "healing_pill": {
-      "col": 2,
+      "col": 4,
+      "row": 2
+    },
+    "huo_lin_bao_jia": {
+      "col": 5,
       "row": 2
     },
     "iron_sword": {
-      "col": 3,
+      "col": 6,
       "row": 2
     },
     "jin_gang_dan": {
-      "col": 4,
-      "row": 2
+      "col": 0,
+      "row": 3
     },
     "jin_gang_teng": {
-      "col": 5,
-      "row": 2
+      "col": 1,
+      "row": 3
+    },
+    "jiu_zhuan_jin_dan": {
+      "col": 2,
+      "row": 3
     },
     "ju_ling_cao": {
-      "col": 6,
-      "row": 2
+      "col": 3,
+      "row": 3
+    },
+    "kun_peng_yu": {
+      "col": 4,
+      "row": 3
     },
     "kun_xian_sheng": {
-      "col": 0,
+      "col": 5,
       "row": 3
     },
     "lei_wen_pei": {
-      "col": 1,
+      "col": 6,
       "row": 3
     },
     "li_huo_zhu": {
-      "col": 2,
-      "row": 3
+      "col": 0,
+      "row": 4
     },
     "long_gu": {
-      "col": 3,
-      "row": 3
+      "col": 1,
+      "row": 4
     },
     "pan_tao": {
-      "col": 4,
-      "row": 3
+      "col": 2,
+      "row": 4
+    },
+    "peng_lai_xian_lu": {
+      "col": 3,
+      "row": 4
     },
     "protect_robe": {
-      "col": 5,
-      "row": 3
+      "col": 4,
+      "row": 4
     },
     "pu_ti_xin_fa_juan": {
-      "col": 6,
-      "row": 3
+      "col": 5,
+      "row": 4
     },
     "qi_pill": {
-      "col": 0,
+      "col": 6,
       "row": 4
     },
     "qian_nian_ling_zhi": {
-      "col": 1,
-      "row": 4
+      "col": 0,
+      "row": 5
     },
     "qian_nian_zhen_zhu": {
-      "col": 2,
-      "row": 4
+      "col": 1,
+      "row": 5
     },
     "qing_feng_gu_jian": {
-      "col": 3,
-      "row": 4
+      "col": 2,
+      "row": 5
     },
     "ren_shen_guo": {
-      "col": 4,
-      "row": 4
+      "col": 3,
+      "row": 5
     },
     "she_li_zi": {
-      "col": 5,
-      "row": 4
+      "col": 4,
+      "row": 5
     },
     "shen_wai_can_juan": {
-      "col": 6,
-      "row": 4
+      "col": 5,
+      "row": 5
     },
     "spirit_rice": {
-      "col": 0,
+      "col": 6,
       "row": 5
     },
     "spirit_stone": {
-      "col": 1,
-      "row": 5
-    },
-    "spirit_stone_high": {
-      "col": 2,
-      "row": 5
-    },
-    "spirit_stone_mid": {
-      "col": 3,
-      "row": 5
-    },
-    "spirit_stone_peak": {
-      "col": 4,
-      "row": 5
-    },
-    "wu_dao_cha": {
-      "col": 5,
-      "row": 5
-    },
-    "wu_dao_dan": {
-      "col": 6,
-      "row": 5
-    },
-    "xian_tao": {
       "col": 0,
       "row": 6
     },
-    "xuan_bing_shen": {
+    "spirit_stone_high": {
       "col": 1,
       "row": 6
     },
-    "xuan_bing_sui": {
+    "spirit_stone_mid": {
       "col": 2,
       "row": 6
     },
-    "xuan_long_dan": {
+    "spirit_stone_peak": {
       "col": 3,
       "row": 6
     },
-    "xuan_ming_dan": {
+    "tai_qing_huo_lian": {
       "col": 4,
       "row": 6
     },
-    "zhan_tan_gong_de_xiang": {
+    "tai_qing_xian_yi": {
       "col": 5,
       "row": 6
     },
-    "zhi_xue_cao": {
+    "wu_dao_cha": {
       "col": 6,
       "row": 6
+    },
+    "wu_dao_dan": {
+      "col": 0,
+      "row": 7
+    },
+    "xian_tao": {
+      "col": 1,
+      "row": 7
+    },
+    "xuan_bing_shen": {
+      "col": 2,
+      "row": 7
+    },
+    "xuan_bing_sui": {
+      "col": 3,
+      "row": 7
+    },
+    "xuan_long_dan": {
+      "col": 4,
+      "row": 7
+    },
+    "xuan_ming_dan": {
+      "col": 5,
+      "row": 7
+    },
+    "xue_sha_zhu": {
+      "col": 6,
+      "row": 7
+    },
+    "zhan_tan_gong_de_xiang": {
+      "col": 0,
+      "row": 8
+    },
+    "zhi_xue_cao": {
+      "col": 1,
+      "row": 8
+    },
+    "zhu_xian_gu_jian": {
+      "col": 2,
+      "row": 8
+    },
+    "zi_xiao_shen_lei_jian": {
+      "col": 3,
+      "row": 8
     }
   },
   "sheet": "item_sheet.png",
   "sheet_cols": 7,
-  "sheet_rows": 7
+  "sheet_rows": 9
 }
