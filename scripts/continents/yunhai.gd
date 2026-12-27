@@ -164,6 +164,10 @@ func _on_arrive_entered(body: Node) -> void:
 	if _arrived or body == null or body.name != "Player":
 		return
 	_arrived = true
+	# 物理回调结束后再切场景，避免在碰撞检测过程中移除玩家。
+	_complete_arrival.call_deferred()
+
+func _complete_arrival() -> void:
 	if _cm == null or not _cm.call("complete_travel"):
 		# 目的地丢失（不应发生：travel_dest 随档持久化）——保底留在云海
 		print("[云海] 登岸失败：目的洲不明")
