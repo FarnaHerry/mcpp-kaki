@@ -9,11 +9,11 @@
 # 2. **占位方块用「清空多边形」而非 visible=false 来停画**：Godot 的 visible 会被子节点继承，
 #    visible=false 会把挂上去的素材一起藏掉。清空 polygon 保留节点、保留 scale/color 语义
 #    （test_elite 断言 scale ×1.15、心魔镜像读玩家 Polygon2D 颜色都不受影响）。
-# 3. **按定义尺寸等比缩放**：素材是 48×48 统一帧格、四个原型各自身高不同；运行期用
+# 3. **按定义尺寸等比缩放**：素材是 48×48 统一帧格、八个原型各自身高不同；运行期用
 #    `定义尺寸.y / manifest.sil_height` 把素材身高对齐到碰撞块高度，视觉大小与碰撞一致。
 #
 # 色相来自定义色：素材是**中性灰阶**（形状靠明度读），这里按 `get_def_color()` 染色
-# （0.45 中性底 + 0.55×定义色，保住明暗层次），68 个敌人定义因此共用 4 套素材仍有区分。
+# （0.45 中性底 + 0.55×定义色，保住明暗层次），全部敌人定义共用 8 套素材兼具剪影与色相区分。
 #
 # 素材缺失/原型缺失 → attach() 返回 null，程序化方块原样保留（零行为变化）。
 extends Sprite2D
@@ -38,6 +38,83 @@ const STATE_MAP := {
 const FALLBACK_ANIM := "idle"
 # 中性底 + 定义色：纯定义色乘上去会压死明暗，纯灰又丢色相
 const TINT_BASE := 0.45
+
+# ---- 8 原型路由表（运行期与测试唯一事实源：archetype_for_id）----
+const BOSS_BEAST_IDS := {
+	"chi_tong_mo_lang": true,
+	"you_gu_chi_long": true,
+	"di_xin_huo_lin": true,
+	"wan_nian_bing_po": true,
+	"xuan_ming": true,
+	"kun_peng_can_ling": true,
+	"gui_xu_xuan_gui": true,
+}
+const BOSS_LORD_IDS := {
+	"jian_zhong_shou_ling": true,
+	"zhen_shou_jiang": true,
+	"shou_ta_jin_gang": true,
+	"xin_yuan_shi_xiang": true,
+	"long_wang_san_tai_zi": true,
+	"han_yuan_jun": true,
+	"tian_fa_shi": true,
+	"ju_ling_shen": true,
+	"xue_hai_xiu_luo_wang": true,
+	"tai_qing_lu_ling": true,
+	"pan_si_da_xian": true,
+	"jiu_tian_lei_zun": true,
+}
+const BOSS_LORD_SUFFIXES := [
+	"_shen", "_jun", "_wang", "_zun", "_shi", "_jiang", "_xian",
+]
+
+const SERPENT_IDS := {
+	"han_mo_jiao": true,
+	"xun_zhen_jiao_wei": true,
+	"xia_bing": true,
+	"xie_jiang": true,
+	"shui_yao": true,
+	"han_chi": true,
+}
+const SERPENT_TOKENS := ["jiao", "long", "she", "yu", "mang", "qiu", "xia"]
+const SERPENT_SUBSTRS := ["shui_yao", "hai_yao", "xie_jiang", "xia_bing", "chi_long"]
+
+const GOLEM_IDS := {
+	"yan_gui": true,
+	"han_yuan_gui": true,
+	"zhen_ge_ju_yuan": true,
+	"xiu_jian_kui_lei": true,
+	"rong_yan_kui_lei": true,
+	"hu_fa_jin_gang": true,
+	"tong_lu_wei": true,
+	"bing_jia_yuan": true,
+	"jing_ying_bing_jia": true,
+	"lei_ling_zhan_ou": true,
+}
+const GOLEM_SUBSTRS := [
+	"kui_lei", "shi_xiang", "jin_gang", "ju_yuan", "tong_lu",
+	"yuan_gui", "yan_gui", "xuan_gui", "shi_gui", "ling_gui", "ju_gui",
+	"rong_yan", "xiu_jian", "zhan_ou", "mo_ou", "bing_jia",
+]
+
+const HUMANOID_IDS := {
+	"shan_zei": true,
+	"tian_bing": true,
+	"tian_bing_shou_jiang": true,
+	"tian_jiang": true,
+	"sao_di_seng_kui": true,
+	"xiu_luo_zhan_jiang": true,
+	"xue_sha_gui": true,
+	"bing_shi": true,
+	"zi_dian_xian_wei": true,
+	"xuan_jia_hai_wei": true,
+	"jian_ling": true,
+}
+const HUMANOID_SUBSTRS := [
+	"shan_zei", "dao_zei", "tian_bing", "tian_jiang", "seng",
+	"xiu_luo", "zhan_jiang", "shou_jiang", "shen_jiang", "mo_jiang",
+	"xue_sha_gui", "bing_shi", "jiang_shi", "xian_wei", "hai_wei",
+	"jin_wei", "hu_wei", "shou_wei", "jian_xiu", "mo_xiu", "dao_bing",
+]
 
 var _enemy: Node = null
 var _placeholder: Node2D = null
@@ -129,22 +206,82 @@ func _setup(enemy: Node, placeholder: Node2D, manifest_path: String, sheet_path:
 	return true
 
 
-func _flag(enemy: Node, prop: String) -> bool:
+static func _flag(enemy: Node, prop: String) -> bool:
 	# 类型安全取值：非 Enemy 节点（测试里的假敌人）没有这些属性，get() 返回 null，
 	# 而 bool(null) 在本版 Godot 会抛 "Nonexistent 'bool' constructor"。
 	var v: Variant = enemy.get(prop)
 	return v is bool and bool(v)
 
 
-func _archetype_of(enemy: Node) -> String:
-	# boss > flying > ranged > melee（Boss 常同时带 ranged/flying 标志，故优先级最高）
-	if _flag(enemy, "is_boss"):
+static func _str_prop(enemy: Node, prop: String) -> String:
+	var v: Variant = enemy.get(prop)
+	if v is String:
+		return v
+	if v is StringName:
+		return String(v)
+	return ""
+
+
+static func archetype_for_id(enemy_id: String, is_boss: bool, is_flying: bool, is_ranged: bool) -> String:
+	# 空 enemy_id（裸 ClassDB.instantiate("Enemy") 或测试假节点）严格回退四基础原型
+	if enemy_id.is_empty():
+		if is_boss:
+			return "boss"
+		if is_flying:
+			return "flying"
+		if is_ranged:
+			return "ranged"
+		return "melee"
+
+	if is_boss:
+		if BOSS_BEAST_IDS.has(enemy_id):
+			return "boss"
+		if BOSS_LORD_IDS.has(enemy_id):
+			return "boss_lord"
+		for suf in BOSS_LORD_SUFFIXES:
+			if enemy_id.ends_with(suf):
+				return "boss_lord"
 		return "boss"
-	if _flag(enemy, "is_flying"):
+
+	if is_flying:
 		return "flying"
-	if _flag(enemy, "is_ranged"):
+	if is_ranged:
 		return "ranged"
+
+	var toks: PackedStringArray = enemy_id.split("_")
+	if SERPENT_IDS.has(enemy_id) or enemy_id.ends_with("_chi"):
+		return "serpent"
+	for tok in SERPENT_TOKENS:
+		if toks.has(tok):
+			return "serpent"
+	for sub in SERPENT_SUBSTRS:
+		if enemy_id.contains(sub):
+			return "serpent"
+
+	if GOLEM_IDS.has(enemy_id):
+		return "golem"
+	for sub in GOLEM_SUBSTRS:
+		if enemy_id.contains(sub):
+			return "golem"
+
+	if HUMANOID_IDS.has(enemy_id):
+		return "humanoid"
+	for sub in HUMANOID_SUBSTRS:
+		if enemy_id.contains(sub):
+			return "humanoid"
+
+	if enemy_id.contains("gui_xu"):
+		return "serpent"
 	return "melee"
+
+
+func _archetype_of(enemy: Node) -> String:
+	return archetype_for_id(
+		_str_prop(enemy, "enemy_id"),
+		_flag(enemy, "is_boss"),
+		_flag(enemy, "is_flying"),
+		_flag(enemy, "is_ranged")
+	)
 
 
 func _process(delta: float) -> void:

@@ -39,6 +39,45 @@
         }
       }
     },
+    "boss_lord": {
+      "anchor": {
+        "x": 24,
+        "y": 43
+      },
+      "sil_height": 36,
+      "states": {
+        "attack": {
+          "count": 5,
+          "fps": 12,
+          "loop": false,
+          "row": 37
+        },
+        "death": {
+          "count": 5,
+          "fps": 7,
+          "loop": false,
+          "row": 39
+        },
+        "hurt": {
+          "count": 2,
+          "fps": 10,
+          "loop": true,
+          "row": 38
+        },
+        "idle": {
+          "count": 4,
+          "fps": 5,
+          "loop": true,
+          "row": 35
+        },
+        "walk": {
+          "count": 4,
+          "fps": 8,
+          "loop": true,
+          "row": 36
+        }
+      }
+    },
     "flying": {
       "anchor": {
         "x": 24,
@@ -75,6 +114,84 @@
           "fps": 8,
           "loop": true,
           "row": 11
+        }
+      }
+    },
+    "golem": {
+      "anchor": {
+        "x": 24,
+        "y": 42
+      },
+      "sil_height": 37,
+      "states": {
+        "attack": {
+          "count": 5,
+          "fps": 12,
+          "loop": false,
+          "row": 32
+        },
+        "death": {
+          "count": 5,
+          "fps": 7,
+          "loop": false,
+          "row": 34
+        },
+        "hurt": {
+          "count": 2,
+          "fps": 10,
+          "loop": true,
+          "row": 33
+        },
+        "idle": {
+          "count": 4,
+          "fps": 5,
+          "loop": true,
+          "row": 30
+        },
+        "walk": {
+          "count": 4,
+          "fps": 8,
+          "loop": true,
+          "row": 31
+        }
+      }
+    },
+    "humanoid": {
+      "anchor": {
+        "x": 24,
+        "y": 41
+      },
+      "sil_height": 36,
+      "states": {
+        "attack": {
+          "count": 5,
+          "fps": 12,
+          "loop": false,
+          "row": 22
+        },
+        "death": {
+          "count": 5,
+          "fps": 7,
+          "loop": false,
+          "row": 24
+        },
+        "hurt": {
+          "count": 2,
+          "fps": 10,
+          "loop": true,
+          "row": 23
+        },
+        "idle": {
+          "count": 4,
+          "fps": 5,
+          "loop": true,
+          "row": 20
+        },
+        "walk": {
+          "count": 4,
+          "fps": 8,
+          "loop": true,
+          "row": 21
         }
       }
     },
@@ -155,6 +272,45 @@
           "row": 6
         }
       }
+    },
+    "serpent": {
+      "anchor": {
+        "x": 24,
+        "y": 41
+      },
+      "sil_height": 38,
+      "states": {
+        "attack": {
+          "count": 5,
+          "fps": 12,
+          "loop": false,
+          "row": 27
+        },
+        "death": {
+          "count": 5,
+          "fps": 7,
+          "loop": false,
+          "row": 29
+        },
+        "hurt": {
+          "count": 2,
+          "fps": 10,
+          "loop": true,
+          "row": 28
+        },
+        "idle": {
+          "count": 4,
+          "fps": 5,
+          "loop": true,
+          "row": 25
+        },
+        "walk": {
+          "count": 4,
+          "fps": 8,
+          "loop": true,
+          "row": 26
+        }
+      }
     }
   },
   "frame_size": 48,
@@ -181,7 +337,27 @@
     "boss/walk",
     "boss/attack",
     "boss/hurt",
-    "boss/death"
+    "boss/death",
+    "humanoid/idle",
+    "humanoid/walk",
+    "humanoid/attack",
+    "humanoid/hurt",
+    "humanoid/death",
+    "serpent/idle",
+    "serpent/walk",
+    "serpent/attack",
+    "serpent/hurt",
+    "serpent/death",
+    "golem/idle",
+    "golem/walk",
+    "golem/attack",
+    "golem/hurt",
+    "golem/death",
+    "boss_lord/idle",
+    "boss_lord/walk",
+    "boss_lord/attack",
+    "boss_lord/hurt",
+    "boss_lord/death"
   ],
-  "sheet_rows": 20
+  "sheet_rows": 40
 }

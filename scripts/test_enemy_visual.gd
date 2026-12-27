@@ -1,11 +1,11 @@
 # 敌人动作素材 harness（assets/textures/enemy 图集 → EnemyVisual 接线）。
-# ①manifest/sheet 契约（4 原型 × 5 状态 / 行号唯一 / sil_height / anchor）
-# ②原型判定（boss > flying > ranged > melee，读 is_boss/is_flying/is_ranged 属性）
+# ①manifest/sheet 契约（8 原型 × 5 状态 / 行号唯一 0..39 / sil_height / anchor）
+# ②原型判定（EV.archetype_for_id 统一事实源；空 enemy_id 回退 boss > flying > ranged > melee）
 # ③占位方块「清空多边形」停画：节点/scale/color 保留（test_elite 的 ×1.15 契约不破）
 # ④素材挂在 Polygon2D 子节点下 → 精英放大/场景缩放/根 modulate 全部自动继承
 # ⑤定义尺寸等比缩放（素材身高对齐碰撞块）+ 锚点对齐块底边  ⑥FSM 态名 → 动画映射
 # ⑦朝向 flip_h 随 C++ facing  ⑧定义色染色保留明暗  ⑨素材缺失/无原型回退方块  ⑩幂等
-# ⑪全部 enemies.json 定义挂载且可见  ⑫全原型全状态帧直接引用同一图集（禁止 AtlasTexture 嵌套）
+# ⑪全部 enemies.json 定义挂载且可见、8 原型均有真实定义覆盖  ⑫全原型全状态帧直接引用同一图集
 extends SceneTree
 
 const EV = preload("res://scripts/art/enemy_visual.gd")
@@ -13,12 +13,16 @@ const WC = preload("res://scripts/world_common.gd")
 const MANIFEST_PATH := "res://assets/textures/enemy/manifest.json"
 const SHEET_PATH := "res://assets/textures/enemy/enemy_sheet.png"
 
-# 原型 → (样本 enemy_id, 期望动画数)
+# 8 原型 → 样本 enemy_id
 const SAMPLES := {
 	"melee": "shan_xiao",
 	"ranged": "qing_yi_gong_shou",
 	"flying": "zi_fu",
 	"boss": "chi_tong_mo_lang",
+	"humanoid": "tian_bing",
+	"serpent": "han_mo_jiao",
+	"golem": "rong_yan_kui_lei",
+	"boss_lord": "ju_ling_shen",
 }
 const EXPECT_STATES := ["idle", "walk", "attack", "hurt", "death"]
 
@@ -68,7 +72,7 @@ func _check_atlas_contract() -> void:
 				break
 		if not bad.is_empty():
 			break
-	_check(bad.is_empty(), "4 原型 × 5 状态全帧直接引用原图集（无 AtlasTexture 嵌套）" + ("" if bad.is_empty() else " → " + bad))
+	_check(bad.is_empty(), "8 原型 × 5 状态全帧直接引用原图集（无 AtlasTexture 嵌套）" + ("" if bad.is_empty() else " → " + bad))
 
 
 func _check_all_definitions() -> void:
@@ -79,12 +83,16 @@ func _check_all_definitions() -> void:
 	var ids: Array = defs.keys()
 	ids.sort()
 	var sheet = load(SHEET_PATH)
+	var counts := {}
+	for k in SAMPLES:
+		counts[k] = 0
 	var bad := ""
 	for i in range(ids.size()):
 		var id: String = ids[i]
 		var def: Dictionary = defs[id]
 		var flags: Array = def.get("flags", [])
-		var want := "boss" if "boss" in flags else ("flying" if "flying" in flags else ("ranged" if "ranged" in flags else "melee"))
+		var want := EV.archetype_for_id(id, "boss" in flags, "flying" in flags, "ranged" in flags)
+		counts[want] = int(counts.get(want, 0)) + 1
 		var e = WC.spawn_enemy_by_id(_scene, Vector2(10000 + i * 60, -300), id, "Coverage_%s" % id)
 		_coverage.append(e)
 		e.set_physics_process(false)
@@ -92,9 +100,15 @@ func _check_all_definitions() -> void:
 		var vis = EV.find_visual(e)
 		if vis == null or not vis.is_visible_in_tree() or String(vis.call("get_archetype")) != want \
 				or not (vis.texture is AtlasTexture) or vis.texture.atlas != sheet:
-			bad = "%s：原型/可见性/图集引用异常" % id
+			bad = "%s：原型/可见性/图集引用异常（期望 %s）" % [id, want]
 			break
 	_check(bad.is_empty(), "%d 个敌人定义全部挂载可见素材且原型正确" % ids.size() + ("" if bad.is_empty() else " → " + bad))
+	var under := ""
+	for k in SAMPLES:
+		if int(counts.get(k, 0)) < 2:
+			under = "%s 仅匹配 %d 个" % [k, int(counts.get(k, 0))]
+			break
+	_check(under.is_empty(), "8 原型在 enemies.json 均有多个真实定义覆盖" + ("" if under.is_empty() else " → " + under))
 
 
 func _process(delta: float) -> bool:
@@ -113,7 +127,7 @@ func _process(delta: float) -> bool:
 			_check(mres != null and mres is JSON, "manifest.json 可加载为 JSON")
 			_manifest = mres.data if mres is JSON else {}
 			var arch: Dictionary = _manifest.get("archetypes", {})
-			_check(arch.size() == 4, "收录 4 原型（实得 %d）" % arch.size())
+			_check(arch.size() == 8, "收录 8 原型（实得 %d）" % arch.size())
 			_check(int(_manifest.get("frame_size", 0)) == 48, "帧格 48")
 			var rows := {}
 			var bad := ""
@@ -133,17 +147,21 @@ func _process(delta: float) -> bool:
 					bad = "%s sil_height 非法" % name
 					break
 			_check(bad.is_empty(), "每原型 5 状态 + sil_height 齐备" + ("" if bad.is_empty() else " → " + bad))
-			_check(rows.size() == 20, "行号唯一且铺满 0..19（实得 %d 个唯一行）" % rows.size())
+			_check(rows.size() == 40, "行号唯一且铺满 0..39（实得 %d 个唯一行）" % rows.size())
 			var sheet = load(SHEET_PATH)
 			_check(sheet is Texture2D, "enemy_sheet.png 可加载")
 			if sheet is Texture2D:
-				_check(sheet.get_size() == Vector2(240, 960), "图集 5 列 × 20 行 = 240×960（实得 %s）" % sheet.get_size())
+				_check(sheet.get_size() == Vector2(240, 1920), "图集 5 列 × 40 行 = 240×1920（实得 %s）" % sheet.get_size())
 			_step = 2
 
-		2: # 四原型各生成一只，核对挂载/原型/停画/缩放/锚点
+		2: # 八原型各生成一只，核对挂载/原型/停画/缩放/锚点
 			_next = _t + 0.3
 			for kind in SAMPLES:
-				var e = WC.spawn_enemy_by_id(_scene, Vector2(300 + 40 * _spawned.size(), 200), SAMPLES[kind], "T_%s" % kind)
+				# melee 放玩家附近地面跑活体 FSM；其余放远端防误入落霞村 TownTransitionZone 或秒杀凡人玩家
+				var pos := Vector2(300, 200) if kind == "melee" else Vector2(9000 + 80 * _spawned.size(), -300)
+				var e = WC.spawn_enemy_by_id(_scene, pos, SAMPLES[kind], "T_%s" % kind)
+				if kind != "melee" and e != null:
+					e.set_physics_process(false)
 				_spawned[kind] = e
 				var vis = EV.find_visual(e)
 				_check(vis != null, "%s：挂上 EnemyVisual" % kind)
@@ -240,6 +258,29 @@ func _process(delta: float) -> bool:
 					ph_count += 1
 			_check(r3 == null and ph_count == 1, "重复 attach 幂等（不叠节点）")
 			fake.free()
+			# 空 enemy_id 裸 Enemy 实例回退契约：boss > flying > ranged > melee
+			for pair in [
+				[{"is_boss": true, "is_flying": true}, "boss"],
+				[{"is_flying": true, "is_ranged": true}, "flying"],
+				[{"is_ranged": true}, "ranged"],
+				[{}, "melee"],
+			]:
+				var raw_e: Node = ClassDB.instantiate("Enemy")
+				var fdict: Dictionary = pair[0]
+				var expect_k: String = pair[1]
+				for fk in fdict:
+					raw_e.set(fk, fdict[fk])
+				raw_e.position = Vector2(8800, -300)
+				var rph := Polygon2D.new()
+				rph.name = "Polygon2D"
+				rph.polygon = PackedVector2Array([Vector2(-10, -14), Vector2(10, -14), Vector2(10, 14), Vector2(-10, 14)])
+				raw_e.add_child(rph)
+				var rvis = EV.attach(raw_e)
+				_scene.add_child(raw_e)
+				raw_e.set_physics_process(false)
+				_check(rvis != null and String(rvis.call("get_archetype")) == expect_k,
+					"空 enemy_id 裸 Enemy 回退契约 → %s（实得 %s）" % [expect_k, rvis.call("get_archetype") if rvis else "null"])
+				raw_e.queue_free()
 			_check_all_definitions()
 			_step = 9
 
