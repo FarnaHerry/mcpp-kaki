@@ -334,8 +334,8 @@ public:
 	Element element = ELEM_NONE;
 	Color visual_color = Color(1.0f, 0.4f, 0.2f, 0.9f);
 
-	void set_source(Node *p_source) { _source = p_source; }
-	Node *get_source() const { return _source; }
+	void set_source(Node *p_source) { _source_id = p_source ? p_source->get_instance_id() : 0; }
+	Node *get_source() const;
 
 	// 结算口径只读访问（测试/调试断言用；数值字段本体保持 public 直装配）
 	float get_damage() const { return damage; }
@@ -351,7 +351,7 @@ protected:
 	static void _bind_methods();
 
 private:
-	Node *_source = nullptr;
+	uint64_t _source_id = 0;
 	double _age = 0.0;
 
 	void _create_visual();

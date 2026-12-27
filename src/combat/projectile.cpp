@@ -87,17 +87,23 @@ void Projectile::_physics_process(double p_delta) {
 	set_rotation(direction.angle());
 }
 
+Node *Projectile::get_source() const {
+	// 发射者可能在弹体命中前已被释放。
+	return _source_id ? Object::cast_to<Node>(ObjectDB::get_instance(_source_id)) : nullptr;
+}
+
 void Projectile::_on_body_entered(Node2D *p_body) {
 	if (!p_body) return;
 
 	// Don't hit our own source
-	if (p_body == _source) return;
+	Node *source = get_source();
+	if (p_body == source) return;
 
 	// 类型化伤害入口优先（DamageCalculator 统一结算），退回旧 take_damage（物理）
 	if (p_body->has_method("take_damage_typed")) {
-		p_body->call("take_damage_typed", damage, int(damage_category), int(element), _source);
+		p_body->call("take_damage_typed", damage, int(damage_category), int(element), source);
 	} else if (p_body->has_method("take_damage")) {
-		p_body->call("take_damage", damage, _source);
+		p_body->call("take_damage", damage, source);
 	}
 
 	queue_free();

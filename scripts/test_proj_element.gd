@@ -27,7 +27,23 @@ var _yecha_hits: Array = []
 var _puti_learned := false
 var _hit_mode := "" # "lei" / "yecha" / ""（tfs 阶段不断言受击额，只看弹体口径）
 
+class HitTarget extends Node2D:
+	var hit_without_source := false
+
+	func take_damage_typed(_damage, _category, _element, source):
+		hit_without_source = source == null
+
 func _initialize():
+	var source := Node2D.new()
+	var target := HitTarget.new()
+	var projectile = ClassDB.instantiate("Projectile")
+	projectile.call("set_source", source)
+	_check(projectile.call("get_source") == source, "投射物保留有效发射者")
+	source.free()
+	projectile.call("_on_body_entered", target)
+	_check(target.hit_without_source, "发射者已释放时，投射物仍以空来源结算伤害")
+	target.free()
+
 	var scene = load("res://scenes/main.tscn").instantiate()
 	root.add_child(scene)
 	current_scene = scene
